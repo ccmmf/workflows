@@ -19,6 +19,16 @@ options <- list(
       "path to a CSV file mapping crop codes to PFTs.",
       "Must have columns 'crop_code' and 'pft'"
     )
+  ),
+  optparse::make_option(c("--design_from"),
+    default = NULL,
+    help = paste(
+      "output directory of an earlier run whose input_design.csv and",
+      "samples.Rdata are reused unchanged, so that paired runs (a practice",
+      "and its control) share every draw: weather, initial conditions,",
+      "management member and parameters. Only the files that each index",
+      "points to may differ between the runs."
+    )
   )
 ) |>
   # Show default values in help message
@@ -73,16 +83,82 @@ PEcAn.utils::status.start("DESIGN")
 # but if some inputs want to be passed through unchanged (soil physics files?),
 # we'd instead need to load old and new designs and choose the appropriate
 # column from each one.
+#
+# With --design_from, the earlier run's whole design is reused instead:
+# row i of input_design.csv picks the same weather, initial condition,
+# management member and parameter draw in both runs.
 sample_file <- file.path(settings$outdir, "samples.Rdata")
 samples <- NULL
-if (file.exists(sample_file)) {
-  samples <- PEcAn.utils::load_local(sample_file)
+if (is.null(args$design_from)) {
+  if (file.exists(sample_file)) {
+    samples <- PEcAn.utils::load_local(sample_file)
+  }
+  ens_design <- PEcAn.uncertainty::generate_joint_ensemble_design(
+    settings = settings[[1]],
+    ensemble_size = settings$ensemble$size,
+    samples = samples
+  )
+} else {
+  prev_design_file <- file.path(args$design_from, "input_design.csv")
+  prev_sample_file <- file.path(args$design_from, "samples.Rdata")
+  if (!all(file.exists(c(prev_design_file, prev_sample_file)))) {
+    PEcAn.logger::logger.severe(
+      "--design_from needs both input_design.csv and samples.Rdata in",
+      args$design_from
+    )
+  }
+  samples <- PEcAn.utils::load_local(prev_sample_file)
+  design <- utils::read.csv(prev_design_file, row.names = 1, check.names = FALSE)
+
+  # Every index must exist in this run's settings, or a site would
+  # silently get a different member than in the earlier run.
+  # ensemble.samples is a list of one data frame per PFT, one row per draw
+  n_ens <- as.numeric(settings$ensemble$size)
+  pft_names <- purrr::map_chr(settings$pfts, "name")
+  sampled_pfts <- intersect(pft_names, names(samples$ensemble.samples))
+  n_param <- purrr::map_int(samples$ensemble.samples[sampled_pfts], nrow)
+  input_tags <- setdiff(names(design), "param")
+  problems <- c(
+    if (nrow(design) != n_ens) {
+      paste("design has", nrow(design), "rows but ensemble size is", n_ens)
+    },
+    if (length(sampled_pfts) < length(pft_names)) {
+      paste(
+        "settings PFTs missing from the reused parameter samples:",
+        paste(setdiff(pft_names, sampled_pfts), collapse = ", ")
+      )
+    },
+    if (!"param" %in% names(design) || max(design$param) > min(n_param)) {
+      "param column missing or larger than the reused parameter samples"
+    },
+    unlist(PEcAn.settings::papply(settings, \(s) {
+      purrr::map_chr(input_tags, \(tag) {
+        n_paths <- length(s$run$inputs[[tag]]$path)
+        if (max(design[[tag]]) <= n_paths) {
+          return(NA_character_)
+        }
+        paste0(
+          "site ", s$run$site$id, ": design uses ", tag, " ",
+          max(design[[tag]]), " but settings list ", n_paths
+        )
+      })
+    }))
+  )
+  problems <- problems[!is.na(problems)]
+  if (length(problems) > 0) {
+    PEcAn.logger::logger.severe(
+      "Cannot reuse design from", args$design_from, ":",
+      paste(problems, collapse = "; ")
+    )
+  }
+  # write.configs reads the parameter draws from this run's own outdir
+  if (normalizePath(prev_sample_file) !=
+    normalizePath(sample_file, mustWork = FALSE) &&
+    !file.copy(prev_sample_file, sample_file, overwrite = TRUE)) {
+    PEcAn.logger::logger.severe("Could not copy", prev_sample_file)
+  }
+  ens_design <- list(design_matrix = design, X = design, samples = samples)
 }
-ens_design <- PEcAn.uncertainty::generate_joint_ensemble_design(
-  settings = settings[[1]],
-  ensemble_size = settings$ensemble$size,
-  samples = samples
-)
 write.csv(ens_design$X, file.path(settings$outdir, "input_design.csv"))
 if (is.null(samples)) {
   sample_env <- list2env(ens_design$samples)
