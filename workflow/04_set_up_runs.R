@@ -27,7 +27,9 @@ options <- list(
       "samples.Rdata are reused unchanged, so that paired runs (a practice",
       "and its control) share every draw: weather, initial conditions,",
       "management member and parameters. Only the files that each index",
-      "points to may differ between the runs."
+      "points to may differ between the runs, so list each input's paths",
+      "in the same order in both settings files. This run's samplingspace",
+      "and PFT posteriors are not used for the reused draws."
     )
   )
 ) |>
@@ -118,6 +120,13 @@ if (is.null(args$design_from)) {
   sampled_pfts <- intersect(pft_names, names(samples$ensemble.samples))
   n_param <- purrr::map_int(samples$ensemble.samples[sampled_pfts], nrow)
   input_tags <- setdiff(names(design), "param")
+  # An input this run samples (or one a sampled input follows as its parent)
+  # that the reused design has no column for would give every member path 1.
+  space <- settings$ensemble$samplingspace
+  sampled_tags <- setdiff(
+    union(names(space), unlist(purrr::map(space, "parent"))),
+    "parameters"
+  )
   problems <- c(
     if (nrow(design) != n_ens) {
       paste("design has", nrow(design), "rows but ensemble size is", n_ens)
@@ -128,21 +137,28 @@ if (is.null(args$design_from)) {
         paste(setdiff(pft_names, sampled_pfts), collapse = ", ")
       )
     },
+    if (length(setdiff(sampled_tags, input_tags)) > 0) {
+      paste(
+        "inputs sampled in this run but not in the reused design:",
+        paste(setdiff(sampled_tags, input_tags), collapse = ", ")
+      )
+    },
+    if (anyNA(design)) "design has missing indices",
     if (!"param" %in% names(design) || max(design$param) > min(n_param)) {
       "param column missing or larger than the reused parameter samples"
     },
     unlist(PEcAn.settings::papply(settings, \(s) {
       purrr::map_chr(input_tags, \(tag) {
         n_paths <- length(s$run$inputs[[tag]]$path)
-        if (max(design[[tag]]) <= n_paths) {
+        if (isTRUE(max(design[[tag]], na.rm = TRUE) <= n_paths)) {
           return(NA_character_)
         }
         paste0(
           "site ", s$run$site$id, ": design uses ", tag, " ",
-          max(design[[tag]]), " but settings list ", n_paths
+          max(design[[tag]], na.rm = TRUE), " but settings list ", n_paths
         )
       })
-    }))
+    }, stop.on.error = TRUE))
   )
   problems <- problems[!is.na(problems)]
   if (length(problems) > 0) {
@@ -151,7 +167,7 @@ if (is.null(args$design_from)) {
       paste(problems, collapse = "; ")
     )
   }
-  # write.configs reads the parameter draws from this run's own outdir
+  # Keep the draws with this run's outputs, where later analysis looks for them
   if (normalizePath(prev_sample_file) !=
     normalizePath(sample_file, mustWork = FALSE) &&
     !file.copy(prev_sample_file, sample_file, overwrite = TRUE)) {
