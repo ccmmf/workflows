@@ -14,6 +14,8 @@
 #   3. a reused design with an index of 0 stops before writing anything
 #   4. reusing a different design into trt's output directory, which was
 #      already set up from ctl's design, stops and leaves trt unchanged
+#   5. reusing ctl's design into trt's output directory once its
+#      input_design.csv is gone, so its configs cannot be checked, stops
 #
 # Run it from the run directory (the settings paths are relative to it),
 # once the settings file and its inputs exist, for example:
@@ -242,6 +244,19 @@ record(
       trt_design_md5),
   file.path("logs", "trt_again.log")
 )
+
+# --- 5. Configs with no input_design.csv to check them against are refused ---
+trt_design <- file.path(arm_dir("trt"), "input_design.csv")
+file.rename(trt_design, file.path(work, "trt_input_design.csv"))
+res <- run_setup("trt_no_design", trt_settings, design_from = arm_dir("ctl"))
+record(
+  "rerun into trt without its input_design.csv is refused",
+  res$status != 0 &&
+    grepl("configs with no input_design.csv", res$log, fixed = TRUE) &&
+    !file.exists(trt_design),
+  file.path("logs", "trt_no_design.log")
+)
+file.rename(file.path(work, "trt_input_design.csv"), trt_design)
 
 print(results, right = FALSE)
 if (!all(results$ok)) quit(status = 1)

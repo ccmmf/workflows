@@ -178,9 +178,10 @@ if (is.null(args$design_from)) {
     )
   }
   # The output directory must not already hold a different design or
-  # different samples: CONFIG is skipped once it is done, so the configs
-  # there would stay from the old design while these files were replaced.
+  # different samples: CONFIG is skipped when STATUS marks it done, so
+  # configs from another design would stay next to the replaced files.
   dest_design_file <- file.path(settings$outdir, "input_design.csv")
+  status_file <- file.path(settings$outdir, "STATUS")
   is_same_file <- \(a, b) normalizePath(a) == normalizePath(b, mustWork = FALSE)
   conflicts <- c(
     if (file.exists(dest_design_file) &&
@@ -197,7 +198,10 @@ if (is.null(args$design_from)) {
       "a different samples.Rdata"
     },
     if (!file.exists(dest_design_file) &&
-      PEcAn.utils::status.check("CONFIG", file = settings$outdir) == 1L) {
+      any(grepl(
+        "^CONFIG\t[^\t]*\t[^\t]*\tDONE\t",
+        readLines(status_file, warn = FALSE)
+      ))) {
       "configs with no input_design.csv to check them against"
     }
   )
@@ -210,8 +214,7 @@ if (is.null(args$design_from)) {
     )
   }
   # Keep the draws with this run's outputs, where later analysis looks for them
-  if (normalizePath(prev_sample_file) !=
-    normalizePath(sample_file, mustWork = FALSE) &&
+  if (!is_same_file(prev_sample_file, sample_file) &&
     !file.copy(prev_sample_file, sample_file, overwrite = TRUE)) {
     PEcAn.logger::logger.severe("Could not copy", prev_sample_file)
   }
