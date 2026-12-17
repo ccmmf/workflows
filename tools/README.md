@@ -16,5 +16,6 @@ See each script file for a more detailed description, but briefly they are:
 * `install_sipnet.sh`, `install_pecan.sh`: What the names say
 * `make_site_info_csv.R`: Regenerates `site_info.csv` from design points
 * `run_extract_ERA5_met.R`: Wrapper for `extract_ERA5_met.R` using BU cluster's scheduler settings
+* `test_design_from.R`: Checks a paired treatment and control setup (`04_set_up_runs.R --design_from`) end to end on a prepared run
 * `read_mapped_planting_year.R`: Creates `data/site_planting_years.csv`
 * `write_sipnet_event_file.R`: Creates `data/events.in` with a fixed 1500-mm-per-year irrigation schedule
