@@ -29,7 +29,9 @@ options <- list(
       "management member and parameters. Only the files that each index",
       "points to may differ between the runs, so list each input's paths",
       "in the same order in both settings files. This run's samplingspace",
-      "and PFT posteriors are not used for the reused draws."
+      "and PFT posteriors are not used for the reused draws. Stops if this",
+      "run's output directory already holds a different design or samples.",
+      "tools/test_design_from.R checks a paired setup end to end."
     )
   )
 ) |>
@@ -119,6 +121,7 @@ if (is.null(args$design_from)) {
   pft_names <- purrr::map_chr(settings$pfts, "name")
   sampled_pfts <- intersect(pft_names, names(samples$ensemble.samples))
   n_param <- purrr::map_int(samples$ensemble.samples[sampled_pfts], nrow)
+  n_draws <- if (length(n_param) > 0) min(n_param) else 0L
   input_tags <- setdiff(names(design), "param")
   # An input this run samples (or one a sampled input follows as its parent)
   # that the reused design has no column for would give every member path 1.
@@ -143,19 +146,26 @@ if (is.null(args$design_from)) {
         paste(setdiff(sampled_tags, input_tags), collapse = ", ")
       )
     },
-    if (anyNA(design)) "design has missing indices",
-    if (!"param" %in% names(design) || max(design$param) > min(n_param)) {
-      "param column missing or larger than the reused parameter samples"
+    # Indices must be whole numbers from 1 to the number of choices;
+    # %in% also rejects NA, 0, negative and fractional values
+    if (!"param" %in% names(design)) {
+      "design has no param column"
+    } else if (!all(design$param %in% seq_len(n_draws))) {
+      paste(
+        "param indices must be whole numbers from 1 to", n_draws,
+        "(the reused parameter draws)"
+      )
     },
     unlist(PEcAn.settings::papply(settings, \(s) {
       purrr::map_chr(input_tags, \(tag) {
         n_paths <- length(s$run$inputs[[tag]]$path)
-        if (isTRUE(max(design[[tag]], na.rm = TRUE) <= n_paths)) {
+        if (all(design[[tag]] %in% seq_len(n_paths))) {
           return(NA_character_)
         }
         paste0(
-          "site ", s$run$site$id, ": design uses ", tag, " ",
-          max(design[[tag]], na.rm = TRUE), " but settings list ", n_paths
+          "site ", s$run$site$id, ": ", tag,
+          " indices must be whole numbers from 1 to ", n_paths,
+          " (the paths its settings list)"
         )
       })
     }, stop.on.error = TRUE))
@@ -165,6 +175,38 @@ if (is.null(args$design_from)) {
     PEcAn.logger::logger.severe(
       "Cannot reuse design from", args$design_from, ":",
       paste(problems, collapse = "; ")
+    )
+  }
+  # The output directory must not already hold a different design or
+  # different samples: CONFIG is skipped once it is done, so the configs
+  # there would stay from the old design while these files were replaced.
+  dest_design_file <- file.path(settings$outdir, "input_design.csv")
+  is_same_file <- \(a, b) normalizePath(a) == normalizePath(b, mustWork = FALSE)
+  conflicts <- c(
+    if (file.exists(dest_design_file) &&
+      !is_same_file(prev_design_file, dest_design_file) &&
+      !isTRUE(all.equal(
+        utils::read.csv(dest_design_file, row.names = 1, check.names = FALSE),
+        design
+      ))) {
+      "a different input_design.csv"
+    },
+    if (file.exists(sample_file) &&
+      !is_same_file(prev_sample_file, sample_file) &&
+      !identical(PEcAn.utils::load_local(sample_file), samples)) {
+      "a different samples.Rdata"
+    },
+    if (!file.exists(dest_design_file) &&
+      PEcAn.utils::status.check("CONFIG", file = settings$outdir) == 1L) {
+      "configs with no input_design.csv to check them against"
+    }
+  )
+  if (length(conflicts) > 0) {
+    PEcAn.logger::logger.severe(
+      "Output directory", settings$outdir, "was set up before and holds",
+      paste0(paste(conflicts, collapse = " and "), "."),
+      "Use a new output directory, or remove this one, before reusing",
+      "the design from", args$design_from
     )
   }
   # Keep the draws with this run's outputs, where later analysis looks for them
