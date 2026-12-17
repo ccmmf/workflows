@@ -1,0 +1,40 @@
+[1] TRUE TRUE TRUE TRUE TRUE TRUE TRUE TRUE
+Treatment: removed 12 irrig lines from 4 event files of site 328163
+PASS  control setup runs  logs/ctl.log
+PASS  treatment setup runs  logs/trt.log
+PASS  input_design.csv identical in both arms  
+PASS  samples.Rdata identical in both arms  
+PASS  same config files in both arms  51 files
+PASS  only the site's events.in differ  
+PASS  every events.in of the site differs  5 of 5
+[1] TRUE
+PASS  design with index 0 is refused  logs/bad_index.log
+[1] TRUE
+PASS  rerun into trt with another design is refused  logs/trt_again.log
+[1] TRUE
+PASS  rerun into trt without its input_design.csv is refused  logs/trt_no_design.log
+[1] TRUE
+   check                                                  ok  
+1  control setup runs                                     TRUE
+2  treatment setup runs                                   TRUE
+3  input_design.csv identical in both arms                TRUE
+4  samples.Rdata identical in both arms                   TRUE
+5  same config files in both arms                         TRUE
+6  only the site's events.in differ                       TRUE
+7  every events.in of the site differs                    TRUE
+8  design with index 0 is refused                         TRUE
+9  rerun into trt with another design is refused          TRUE
+10 rerun into trt without its input_design.csv is refused TRUE
+   detail                
+1  logs/ctl.log          
+2  logs/trt.log          
+3                        
+4                        
+5  51 files              
+6                        
+7  5 of 5                
+8  logs/bad_index.log    
+9  logs/trt_again.log    
+10 logs/trt_no_design.log
+All 10 checks passed. Runs are in {run-worktree}/.nmtest/run/test_design_from
+exit=0

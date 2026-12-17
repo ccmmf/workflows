@@ -1,0 +1,52 @@
+### ctl/input_design.csv (reused verbatim by trt via --design_from ctl)
+"","events","met","poolinitcond","crop_changes","param"
+"1",1,1,3,1,1
+"2",2,3,1,2,2
+"3",1,1,3,1,3
+"4",1,2,2,1,4
+"5",3,3,3,3,5
+
+### md5 of design and samples in both arms
+7464077ea1b6e80fdebc4691ddd6690f  ctl/input_design.csv
+7464077ea1b6e80fdebc4691ddd6690f  trt/input_design.csv
+8f80a1c2a86af9ce4718c0d331e8ae37  ctl/samples.Rdata
+8f80a1c2a86af9ce4718c0d331e8ae37  trt/samples.Rdata
+
+### diff -r ctl/run trt/run (paths normalised; README ensemble id lines dropped)
+--- differs: ./ENS-00001-328163/events.in
+1,3d0
+< 2016 120 irrig 3.0 1
+< 2016 150 irrig 3.0 1
+< 2016 180 irrig 3.0 1
+--- differs: ./ENS-00002-328163/events.in
+1,3d0
+< 2016 120 irrig 4.0 1
+< 2016 150 irrig 4.0 1
+< 2016 180 irrig 4.0 1
+--- differs: ./ENS-00003-328163/events.in
+1,3d0
+< 2016 120 irrig 3.0 1
+< 2016 150 irrig 3.0 1
+< 2016 180 irrig 3.0 1
+--- differs: ./ENS-00004-328163/events.in
+1,3d0
+< 2016 120 irrig 3.0 1
+< 2016 150 irrig 3.0 1
+< 2016 180 irrig 3.0 1
+--- differs: ./ENS-00005-328163/events.in
+1,3d0
+< 2016 120 irrig 5.0 1
+< 2016 150 irrig 5.0 1
+< 2016 180 irrig 5.0 1
+
+### events.in of ENS-00001 at the untreated site 26336 (identical in both arms)
+identical
+
+### logs/bad_index.log (refusal message, whitespace collapsed)
+Cannot reuse design from <workdir>/design_bad_index : param indices must be whole numbers from 1 to 5 (the reused parameter draws) 
+
+### logs/trt_again.log (refusal message, whitespace collapsed)
+Output directory <workdir>/trt was set up before and holds a different input_design.csv. Use a new output directory, or remove this one, before reusing the design from <workdir>/design_other 
+
+### logs/trt_no_design.log (refusal message, whitespace collapsed)
+Output directory <workdir>/trt was set up before and holds configs with no input_design.csv to check them against. Use a new output directory, or remove this one, before reusing the design from <workdir>/ctl 

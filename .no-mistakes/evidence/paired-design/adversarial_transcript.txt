@@ -1,0 +1,47 @@
+== Bad index designs (each should stop, exit!=0, nothing written) ==
+neg_param              exit=1  nothing written
+    msg: Cannot reuse design from {run-worktree}/.nmtest/run/adv/d_neg_param : param indices must be whole numbers from 1 to 5 (the reused parameter draws) 
+frac_param             exit=1  nothing written
+    msg: Cannot reuse design from {run-worktree}/.nmtest/run/adv/d_frac_param : param indices must be whole numbers from 1 to 5 (the reused parameter draws) 
+na_param               exit=1  nothing written
+    msg: Cannot reuse design from {run-worktree}/.nmtest/run/adv/d_na_param : param indices must be whole numbers from 1 to 5 (the reused parameter draws) 
+big_param              exit=1  nothing written
+    msg: Cannot reuse design from {run-worktree}/.nmtest/run/adv/d_big_param : param indices must be whole numbers from 1 to 5 (the reused parameter draws) 
+met_oob                exit=1  nothing written
+    msg: Cannot reuse design from {run-worktree}/.nmtest/run/adv/d_met_oob : site 328163: met indices must be whole numbers from 1 to 3 (the paths its settings list); site 26336: met indices must be whole numbers from 1 to 3 (the paths its settings list) 
+ic_zero                exit=1  nothing written
+    msg: Cannot reuse design from {run-worktree}/.nmtest/run/adv/d_ic_zero : site 328163: poolinitcond indices must be whole numbers from 1 to 3 (the paths its settings list); site 26336: poolinitcond indices must be whole numbers from 1 to 3 (the paths its settings list) 
+ev_frac                exit=1  nothing written
+    msg: Cannot reuse design from {run-worktree}/.nmtest/run/adv/d_ev_frac : site 328163: events indices must be whole numbers from 1 to 4 (the paths its settings list); site 26336: events indices must be whole numbers from 1 to 4 (the paths its settings list) 
+ev_na                  exit=1  nothing written
+    msg: Cannot reuse design from {run-worktree}/.nmtest/run/adv/d_ev_na : site 328163: events indices must be whole numbers from 1 to 4 (the paths its settings list); site 26336: events indices must be whole numbers from 1 to 4 (the paths its settings list) 
+short                  exit=1  nothing written
+    msg: Cannot reuse design from {run-worktree}/.nmtest/run/adv/d_short : design has 4 rows but ensemble size is 5 
+no_param               exit=1  nothing written
+    msg: Cannot reuse design from {run-worktree}/.nmtest/run/adv/d_no_param : design has no param column 
+no_met                 exit=1  nothing written
+    msg: Cannot reuse design from {run-worktree}/.nmtest/run/adv/d_no_met : inputs sampled in this run but not in the reused design: met 
+missing                exit=1  nothing written
+    msg: --design_from needs both input_design.csv and samples.Rdata in {run-worktree}/.nmtest/run/adv/d_missing 
+
+== Valid permuted design (indices within range, should pass and be used verbatim) ==
+perm exit=0 design_identical=yes
+
+== Different samples.Rdata already in outdir (should stop, leave it unchanged) ==
+ds exit=1 samples_unchanged=yes design_written=no
+    msg: Output directory {run-worktree}/.nmtest/run/adv/ds was set up before and holds a different samples.Rdata. Use a new output directory, or remove this one, before reusing the design from {run-worktree}/.nmtest/run/test_design_from/ctl 
+
+== Resume: same --design_from into the same outdir twice ==
+first exit=0 second exit=1
+second-run conflict message: 
+second-run last error: Error in utils::read.table(file, row.names = 1, header = FALSE, sep = "\t", : duplicate 'row.names' are not allowed Calls: <Anonymous
+STATUS after resume:
+DESIGN	2026-12-17 21:48:32	2026-12-17 21:48:32	DONE	
+CONFIG	2026-12-17 21:48:32	2026-12-17 21:48:33	DONE	
+CONFIG_SEGMENTS	2026-12-17 21:48:33	2026-12-17 21:48:33	DONE	
+DESIGN	2026-12-17 21:48:39	2026-12-17 21:48:39	DONE	
+	2026-12-17 21:48:39	ERROR	
+
+== design_from pointing at the outdir itself (fresh copy of ctl) ==
+self exit=0 design_unchanged=yes samples_unchanged=yes
+    msg: 
