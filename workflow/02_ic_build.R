@@ -450,6 +450,16 @@ if ("soil_c_to_n" %in% additional_params$varname) {
 }
 
 
+# A bare start (annual crop or no vegetation, force_zero_agb) has no plant, so
+# it has no plant storage N either. Without this SIPNET would start it with the
+# template's plantStorageNInit, N that counts as available for growth and goes
+# to litter when the first harvest kills the plant. Replicates with plants keep
+# the template value.
+bare_start <- ic_samples |>
+  dplyr::ungroup() |>
+  dplyr::filter(force_zero_agb) |>
+  dplyr::select("site_id", "replicate")
+
 ic_names <- colnames(ic_samples)
 std_names <- c("site_id", "replicate", PEcAn.utils::standard_vars$Variable.Name)
 nonstd_names <- ic_names[!ic_names %in% std_names]
@@ -477,6 +487,27 @@ ic_samples |>
       ens = .y$replicate
     )
   )
+
+# plantStorageNInit is SIPNET specific, not a PEcAn standard variable, so
+# pool_ic_list2netcdf cannot write it; add it afterwards. In SIPNET v2 runs
+# PEcAn.SIPNET::write.config.SIPNET uses it as is (g N m-2) in place of the
+# template value.
+add_zero_storage_n <- function(site_id, replicate) {
+  path <- file.path(
+    args$ic_outdir, site_id,
+    paste0("IC_site_", site_id, "_", replicate, ".nc")
+  )
+  nc <- ncdf4::nc_open(path, write = TRUE)
+  on.exit(ncdf4::nc_close(nc))
+  var <- ncdf4::ncvar_def(
+    name = "plantStorageNInit", units = "g N m-2",
+    dim = nc$dim[["time"]], missval = -999, prec = "double",
+    longname = "SIPNET initial plant storage nitrogen"
+  )
+  nc <- ncdf4::ncvar_add(nc, var)
+  ncdf4::ncvar_put(nc, "plantStorageNInit", 0)
+}
+purrr::pwalk(bare_start, add_zero_storage_n)
 
 PEcAn.logger::logger.info("IC files written to", args$ic_outdir)
 PEcAn.logger::logger.info("Done")
