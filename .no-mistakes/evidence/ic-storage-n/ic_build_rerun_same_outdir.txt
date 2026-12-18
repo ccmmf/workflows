@@ -1,0 +1,18 @@
+Re-run of target 02_ic_build.R into an ic_outdir that already holds its IC files: exit 0
+2026-12-19 04:20:56.526677 INFO   [console] : 
+   IC files written to /tmp/icsn.NC0GnQ/IC_rerun 
+2026-12-19 04:20:56.52788 INFO   [console] : Done 
+
+    sPeren/IC_site_sPeren_6.nc  sPeren 1.947 2.295        FALSE                                      NA             
+    sPeren/IC_site_sPeren_7.nc  sPeren 1.594 2.301        FALSE                                      NA             
+    sPeren/IC_site_sPeren_8.nc  sPeren 1.878 2.359        FALSE                                      NA             
+    sPeren/IC_site_sPeren_9.nc  sPeren 1.889 2.233        FALSE                                      NA             
+
+variables in base files: LAI, SoilMoistFrac, soil_organic_carbon_content, AbvGrndWood, leaf_carbon_content, wood_carbon_content, soil_organic_nitrogen_content 
+files: 40  existing values compared: 280  differing: 0 
+bare by data (wood==0 & LAI==0): 27 
+files with plantStorageNInit: 27 
+sPeren bare? FALSE ; sAnnual all bare? TRUE ; sNoveg all bare? TRUE ; sMixed bare/plant: 7 / 3 
+no_existing_value_changed            no_var_removed       design_matches_data  every_bare_file_has_zero     no_plant_file_has_var              units_g_N_m2           sMixed_has_both 
+                     TRUE                      TRUE                      TRUE                      TRUE                      TRUE                      TRUE                      TRUE 
+compare exit 0

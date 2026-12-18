@@ -1,0 +1,16 @@
+installed_2.2.0 : PEcAn.SIPNET from ~/R/x86_64-pc-linux-gnu-library/4.5/PEcAn.SIPNET  revision 2.2.0 
+                      ic_file plantWoodInit_target laiInit_target storageN_base_IC storageN_target_IC params_differing
+   sPeren/IC_site_sPeren_1.nc                 2827              0         (absent)           (absent)           (none)
+   sMixed/IC_site_sMixed_4.nc                 2499              0         (absent)           (absent)           (none)
+ sAnnual/IC_site_sAnnual_1.nc                    0              0         (absent)           (absent)           (none)
+   sNoveg/IC_site_sNoveg_1.nc                    0              0         (absent)           (absent)           (none)
+   sMixed/IC_site_sMixed_1.nc                    0              0         (absent)           (absent)           (none)
+exit 0
+installed_git : PEcAn.SIPNET from ~/R/x86_64-pc-linux-gnu-library/4.5/PEcAn.SIPNET  revision git 
+                      ic_file plantWoodInit_target laiInit_target storageN_base_IC storageN_target_IC params_differing
+   sPeren/IC_site_sPeren_1.nc                 2827              0         (absent)           (absent)           (none)
+   sMixed/IC_site_sMixed_4.nc                 2499              0         (absent)           (absent)           (none)
+ sAnnual/IC_site_sAnnual_1.nc                    0              0         (absent)           (absent)           (none)
+   sNoveg/IC_site_sNoveg_1.nc                    0              0         (absent)           (absent)           (none)
+   sMixed/IC_site_sMixed_1.nc                    0              0         (absent)           (absent)           (none)
+exit 0

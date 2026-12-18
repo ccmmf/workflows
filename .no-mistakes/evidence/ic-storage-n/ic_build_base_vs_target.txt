@@ -1,0 +1,49 @@
+                          file    site  wood   LAI bare_by_data        extra_vars missing_vars storageN   units dims
+  sAnnual/IC_site_sAnnual_1.nc sAnnual 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+ sAnnual/IC_site_sAnnual_10.nc sAnnual 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+  sAnnual/IC_site_sAnnual_2.nc sAnnual 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+  sAnnual/IC_site_sAnnual_3.nc sAnnual 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+  sAnnual/IC_site_sAnnual_4.nc sAnnual 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+  sAnnual/IC_site_sAnnual_5.nc sAnnual 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+  sAnnual/IC_site_sAnnual_6.nc sAnnual 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+  sAnnual/IC_site_sAnnual_7.nc sAnnual 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+  sAnnual/IC_site_sAnnual_8.nc sAnnual 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+  sAnnual/IC_site_sAnnual_9.nc sAnnual 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+    sMixed/IC_site_sMixed_1.nc  sMixed 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+   sMixed/IC_site_sMixed_10.nc  sMixed 1.950 1.756        FALSE                                      NA             
+    sMixed/IC_site_sMixed_2.nc  sMixed 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+    sMixed/IC_site_sMixed_3.nc  sMixed 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+    sMixed/IC_site_sMixed_4.nc  sMixed 1.500 2.045        FALSE                                      NA             
+    sMixed/IC_site_sMixed_5.nc  sMixed 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+    sMixed/IC_site_sMixed_6.nc  sMixed 1.647 2.196        FALSE                                      NA             
+    sMixed/IC_site_sMixed_7.nc  sMixed 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+    sMixed/IC_site_sMixed_8.nc  sMixed 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+    sMixed/IC_site_sMixed_9.nc  sMixed 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+    sNoveg/IC_site_sNoveg_1.nc  sNoveg 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+   sNoveg/IC_site_sNoveg_10.nc  sNoveg 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+    sNoveg/IC_site_sNoveg_2.nc  sNoveg 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+    sNoveg/IC_site_sNoveg_3.nc  sNoveg 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+    sNoveg/IC_site_sNoveg_4.nc  sNoveg 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+    sNoveg/IC_site_sNoveg_5.nc  sNoveg 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+    sNoveg/IC_site_sNoveg_6.nc  sNoveg 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+    sNoveg/IC_site_sNoveg_7.nc  sNoveg 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+    sNoveg/IC_site_sNoveg_8.nc  sNoveg 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+    sNoveg/IC_site_sNoveg_9.nc  sNoveg 0.000 0.000         TRUE plantStorageNInit                     0 g N m-2 time
+    sPeren/IC_site_sPeren_1.nc  sPeren 1.696 2.463        FALSE                                      NA             
+   sPeren/IC_site_sPeren_10.nc  sPeren 1.681 2.306        FALSE                                      NA             
+    sPeren/IC_site_sPeren_2.nc  sPeren 2.004 2.723        FALSE                                      NA             
+    sPeren/IC_site_sPeren_3.nc  sPeren 1.931 2.251        FALSE                                      NA             
+    sPeren/IC_site_sPeren_4.nc  sPeren 1.768 2.888        FALSE                                      NA             
+    sPeren/IC_site_sPeren_5.nc  sPeren 1.538 2.921        FALSE                                      NA             
+    sPeren/IC_site_sPeren_6.nc  sPeren 1.947 2.295        FALSE                                      NA             
+    sPeren/IC_site_sPeren_7.nc  sPeren 1.594 2.301        FALSE                                      NA             
+    sPeren/IC_site_sPeren_8.nc  sPeren 1.878 2.359        FALSE                                      NA             
+    sPeren/IC_site_sPeren_9.nc  sPeren 1.889 2.233        FALSE                                      NA             
+
+variables in base files: LAI, SoilMoistFrac, soil_organic_carbon_content, AbvGrndWood, leaf_carbon_content, wood_carbon_content, soil_organic_nitrogen_content 
+files: 40  existing values compared: 280  differing: 0 
+bare by data (wood==0 & LAI==0): 27 
+files with plantStorageNInit: 27 
+sPeren bare? FALSE ; sAnnual all bare? TRUE ; sNoveg all bare? TRUE ; sMixed bare/plant: 7 / 3 
+no_existing_value_changed            no_var_removed       design_matches_data  every_bare_file_has_zero     no_plant_file_has_var              units_g_N_m2           sMixed_has_both 
+                     TRUE                      TRUE                      TRUE                      TRUE                      TRUE                      TRUE                      TRUE 

@@ -1,0 +1,45 @@
+== bare start (annual crop) IC file built by target 02_ic_build.R ==
+File /tmp/icsn.NC0GnQ/IC_target/sAnnual/IC_site_sAnnual_1.nc (NC_FORMAT_CLASSIC):
+
+     8 variables (excluding dimension variables):
+        double LAI[time]   
+            units: m2 m-2
+            _FillValue: -999
+            long_name: Leaf Area Index
+        double SoilMoistFrac[time]   
+            units: 1
+            _FillValue: -999
+            long_name: Average Layer Fraction of Saturation
+        double soil_organic_carbon_content[time]   
+            units: kg C m-2
+            _FillValue: -999
+            long_name: Soil Organic Carbon Content by Layer
+        double AbvGrndWood[time]   
+            units: kg C m-2
+            _FillValue: -999
+            long_name: Above ground woody biomass
+        double leaf_carbon_content[time]   
+            units: kg C m-2
+            _FillValue: -999
+            long_name: Leaf Carbon Content
+        double wood_carbon_content[time]   
+            units: kg C m-2
+            _FillValue: -999
+            long_name: Wood Carbon Content
+        double soil_organic_nitrogen_content[time]   
+            units: kg N m-2
+            _FillValue: -999
+            long_name: Soil Organic Nitrogen Content by Layer
+        double plantStorageNInit[time]   
+            units: g N m-2
+            _FillValue: -999
+            long_name: SIPNET initial plant storage nitrogen
+
+     1 dimensions:
+        time  Size:1   *** is unlimited *** 
+            units: days since [year]-01-01 00:00:00 UTC
+            long_name: Time middle averaging period
+plantStorageNInit = 0 
+
+== plant (perennial) IC file ==
+variables: LAI SoilMoistFrac soil_organic_carbon_content AbvGrndWood leaf_carbon_content wood_carbon_content soil_organic_nitrogen_content 
