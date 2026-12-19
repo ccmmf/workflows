@@ -491,7 +491,7 @@ ic_samples |>
 # plantStorageNInit is SIPNET specific, not a PEcAn standard variable, so
 # pool_ic_list2netcdf cannot write it; add it afterwards. In SIPNET v2 runs
 # PEcAn.SIPNET::write.config.SIPNET uses it as is (g N m-2) in place of the
-# template value.
+# template value (PEcAn after pecan#4117; older writers ignore it).
 add_zero_storage_n <- function(site_id, replicate) {
   path <- file.path(
     args$ic_outdir, site_id,
@@ -508,6 +508,9 @@ add_zero_storage_n <- function(site_id, replicate) {
   ncdf4::ncvar_put(nc, "plantStorageNInit", 0)
 }
 purrr::pwalk(bare_start, add_zero_storage_n)
+PEcAn.logger::logger.info(
+  "Set plantStorageNInit = 0 in", nrow(bare_start), "bare start IC files"
+)
 
 PEcAn.logger::logger.info("IC files written to", args$ic_outdir)
 PEcAn.logger::logger.info("Done")
