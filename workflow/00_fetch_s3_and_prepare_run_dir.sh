@@ -294,6 +294,20 @@ echo "00_fetch_s3_and_prepare_run_dir: Copying sipnet.default.param -> $(report_
 mkdir -p "$(dirname "$param_template_dest")"
 cp -f "${inv_extract_dir}/magic-inventory-inputs-20260921/sipnet.default.param" "$param_template_dest"
 
+# The 20260921 bundle sets plantStorageNInit to 0. Use PEcAn's template.param_v2
+# default of 5 g N m-2 instead; it is only a fallback, since 02_ic_build.R writes
+# plantStorageNInit into every IC file. TODO: set this in the next inputs bundle
+# and drop this step.
+storage_n_default=5
+storage_n_old=$(awk '$1 == "plantStorageNInit" {print $2}' "$param_template_dest")
+awk -v v="$storage_n_default" '
+  $1 == "plantStorageNInit" {$2 = v; found = 1}
+  {print}
+  END {if (!found) print "plantStorageNInit", v}
+' "$param_template_dest" > "${param_template_dest}.tmp"
+mv "${param_template_dest}.tmp" "$param_template_dest"
+echo "00_fetch_s3_and_prepare_run_dir: Set plantStorageNInit ${storage_n_old:-(absent)} -> ${storage_n_default} in $(report_path "$param_template_dest")"
+
 pft_map_value=$(yq eval '.paths.pft_map' "$MANIFEST")
 pft_map_dest=$(resolve_run_path "$pft_map_value")
 echo "00_fetch_s3_and_prepare_run_dir: Copying crop2pft.csv -> $(report_path "$pft_map_dest")"
