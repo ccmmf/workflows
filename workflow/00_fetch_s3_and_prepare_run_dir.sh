@@ -300,13 +300,16 @@ cp -f "${inv_extract_dir}/magic-inventory-inputs-20260921/sipnet.default.param" 
 # and drop this step.
 storage_n_default=5
 storage_n_old=$(awk '$1 == "plantStorageNInit" {print $2}' "$param_template_dest")
+if [[ -z "$storage_n_old" ]]; then
+  echo "00_fetch_s3_and_prepare_run_dir: No plantStorageNInit line in $(report_path "$param_template_dest")" >&2
+  exit 1
+fi
 awk -v v="$storage_n_default" '
-  $1 == "plantStorageNInit" {$2 = v; found = 1}
+  $1 == "plantStorageNInit" {$2 = v}
   {print}
-  END {if (!found) print "plantStorageNInit", v}
 ' "$param_template_dest" > "${param_template_dest}.tmp"
 mv "${param_template_dest}.tmp" "$param_template_dest"
-echo "00_fetch_s3_and_prepare_run_dir: Set plantStorageNInit ${storage_n_old:-(absent)} -> ${storage_n_default} in $(report_path "$param_template_dest")"
+echo "00_fetch_s3_and_prepare_run_dir: Set plantStorageNInit ${storage_n_old} -> ${storage_n_default} in $(report_path "$param_template_dest")"
 
 pft_map_value=$(yq eval '.paths.pft_map' "$MANIFEST")
 pft_map_dest=$(resolve_run_path "$pft_map_value")
