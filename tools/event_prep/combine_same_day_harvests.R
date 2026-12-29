@@ -27,6 +27,14 @@
 # Two terminating rows on one day are ambiguous (two different crops ending on
 # the same date): the first in that order wins, the others act on nothing, and
 # a warning lists them.
+#
+# Precision: PEcAn.data.land::event_parquet_to_json() writes the events JSON
+# with jsonlite's default of 4 decimals. The V5.5 inventory has rows whose
+# fractions add to slightly more than 1 at full precision (woody removal
+# 0.9608 + 0.03922 = 1.00002 below ground), which that rounding brings back to
+# 1. Sums within 1e-4 of 1 therefore count as 1. Combined rows are written at
+# 4 decimals, with the transferred part taken as the rounded total minus the
+# rounded removal, so rounding each fraction separately cannot push a sum over 1.
 
 harvest_fraction_cols <- c(
   "frac_above_removed_0to1",
@@ -39,10 +47,10 @@ harvest_fraction_cols <- c(
 #'
 #' @param harvest data frame with `site_id`, `date` and the four harvest
 #'   fraction columns. Other columns are kept from the first row applied.
-#' @param tol tolerance for fraction sums, matching SIPNET's `TINY`.
+#' @param tol tolerance for fraction sums: the 4 decimals of the events JSON.
 #' @return `harvest` with one row per `site_id` and `date`, ordered by both.
 #'   Rows that were alone on their day are returned unchanged.
-combine_same_day_harvests <- function(harvest, tol = 1e-6) {
+combine_same_day_harvests <- function(harvest, tol = 1e-4) {
   missing_cols <- setdiff(c("site_id", "date", harvest_fraction_cols), colnames(harvest))
   if (length(missing_cols) > 0) {
     stop("harvest table lacks column(s): ", paste(missing_cols, collapse = ", "))
@@ -101,8 +109,10 @@ combine_same_day_harvests <- function(harvest, tol = 1e-6) {
         transferred <- transferred + left * harvest[[t_col]][j]
         left <- left * max(0, 1 - harvest[[r_col]][j] - harvest[[t_col]][j])
       }
-      out[[r_col]] <- round(removed, 12)
-      out[[t_col]] <- round(transferred, 12)
+      total <- min(1, round(removed + transferred, 4))
+      removed <- round(removed, 4)
+      out[[r_col]] <- removed
+      out[[t_col]] <- round(total - removed, 4)
     }
     out
   })

@@ -36,8 +36,20 @@ test_that("the result does not depend on row order", {
   ba <- suppressMessages(combine_same_day_harvests(rbind(b, a)))
   expect_equal(ab, ba)
   left <- 1 - 0.2061 - 0.1335
-  expect_equal(fracs(ab), c(0.2061 + left * 0.715, 0.9608, 0.1335 + left * 0.285, 0.0392))
+  # written at 4 decimals: 0.678286 and 0.321714 above
+  expect_equal(fracs(ab), round(c(0.2061 + left * 0.715, 0.9608, 0.1335 + left * 0.285, 0.0392), 4))
   expect_equal(sum(fracs(ab)[c(1, 3)]), 1)
+})
+
+test_that("inventory rows a hair over 1 pass and are left as they are", {
+  # V5.5 woody removal at site 285241, 2019-11-17: below ground adds to 1.00002
+  v <- harv(285241, "2019-11-17", 0.715, 0.9608, 0.285, 0.03922)
+  expect_silent(out <- combine_same_day_harvests(v))
+  expect_equal(fracs(out), c(0.715, 0.9608, 0.285, 0.03922))
+  # with a cut on the same day the combined row comes back to exactly 1
+  out <- suppressMessages(combine_same_day_harvests(rbind(v, harv(285241, "2019-11-17", 0.2061, 0, 0.1335, 0))))
+  expect_equal(fracs(out), c(0.6783, 0.9608, 0.3217, 0.0392))
+  expect_lte(out$frac_below_removed_0to1 + out$frac_below_to_litter_0to1, 1)
 })
 
 test_that("two partial cuts compound instead of adding", {
@@ -56,16 +68,16 @@ test_that("removed plus transferred is 1 minus the product of what each row leav
     x <- do.call(rbind, lapply(seq_len(n), \(i) harv(9, "2020-02-21", r[i, 1], r[i, 2], r[i, 3], r[i, 4])))
     out <- suppressMessages(combine_same_day_harvests(x))
     expect_equal(nrow(out), 1)
-    expect_equal(
-      out$frac_above_removed_0to1 + out$frac_above_to_litter_0to1,
-      1 - prod(1 - r[, 1] - r[, 3]),
-      tolerance = 1e-10
-    )
-    expect_equal(
-      out$frac_below_removed_0to1 + out$frac_below_to_litter_0to1,
-      1 - prod(1 - r[, 2] - r[, 4]),
-      tolerance = 1e-10
-    )
+    above <- out$frac_above_removed_0to1 + out$frac_above_to_litter_0to1
+    below <- out$frac_below_removed_0to1 + out$frac_below_to_litter_0to1
+    expect_equal(above, round(1 - prod(1 - r[, 1] - r[, 3]), 4))
+    expect_equal(below, round(1 - prod(1 - r[, 2] - r[, 4]), 4))
+    # applied in order of decreasing above ground removal (none of these rows ends the stand)
+    o <- r[order(-r[, 1]), , drop = FALSE]
+    expect_equal(fracs(out)[1], round(sum(o[, 1] * cumprod(c(1, 1 - o[, 1] - o[, 3]))[seq_len(n)]), 4))
+    # 4 decimals, as the events JSON writes them, and never over 1 after that rounding
+    expect_equal(fracs(out), round(fracs(out), 4))
+    expect_true(above <= 1 && below <= 1)
     expect_true(all(fracs(out) >= 0))
   }
 })
@@ -99,6 +111,7 @@ test_that("two terminating rows warn and still stay within the pool", {
 
 test_that("invalid rows stop instead of being clipped", {
   expect_error(combine_same_day_harvests(harv(1, "2016-01-01", 0.8, 0, 0.3, 0)), "more\\s+than the whole pool")
+  expect_error(combine_same_day_harvests(harv(1, "2016-01-01", 0.5, 0, 0.5002, 0)), "more\\s+than the whole pool")
   expect_error(combine_same_day_harvests(harv(1, "2016-01-01", NA, 0, 0, 0)), "missing or negative")
   expect_error(combine_same_day_harvests(data.frame(site_id = 1, date = Sys.Date())), "lacks column")
 })
