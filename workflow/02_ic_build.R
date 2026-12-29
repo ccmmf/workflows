@@ -4,6 +4,123 @@
 # using values from data_dir if they are already present,
 # or looking them up and writing them to data_dir if they are not.
 
+
+## ---------------------------------------------------------
+# Functions
+
+# Median of a distribution as given in a PFT's post.distns.Rdata,
+# using the same parameterization as sample_distn() below.
+distn_median <- function(distn, parama, paramb) {
+  if (distn == "exp") {
+    return(stats::qexp(0.5, parama))
+  }
+  qfn <- get(paste0("q", distn))
+  qfn(0.5, parama, paramb)
+}
+
+# Values of the Sipnet parameters in `param_map` for one PFT.
+# Where the PFT has the trait that write.config.SIPNET maps to a parameter,
+# use that trait's posterior median; otherwise use the value from the Sipnet
+# parameter file, as write.config.SIPNET does.
+pft_sipnet_params <- function(path, param_map, param_file_values) {
+  e <- new.env()
+  load(file.path(path, "post.distns.Rdata"), envir = e)
+  medians <- e$post.distns |>
+    tibble::rownames_to_column("trait") |>
+    dplyr::filter(trait %in% param_map$trait) |>
+    dplyr::mutate(
+      posterior_median = purrr::pmap_dbl(
+        list(distn, parama, paramb),
+        distn_median
+      )
+    ) |>
+    dplyr::select("trait", "posterior_median")
+
+  param_map |>
+    dplyr::left_join(medians, by = "trait") |>
+    dplyr::left_join(param_file_values, by = "sipnet_name") |>
+    dplyr::mutate(value = dplyr::coalesce(posterior_median, file_value))
+}
+
+# Initial plant storage N (g N m-2) for a plant that starts with wood:
+# the extra N needed for one carbon limited leaf flush, i.e. the N in the new
+# leaf C beyond what the reallocated wood C already carries. Sipnet takes the
+# smaller of its C and N limits at leaf on, so this removes N limitation of
+# the first flush without adding surplus N.
+# This is the calculation PEcAn.SIPNET::write.config.SIPNET made for every
+# v2 run until PecanProject/pecan#4117, including its conversion of IC wood
+# to Sipnet's plantWoodInit, which counts fine and coarse roots as wood.
+# Arguments are Sipnet parameter names; wood_carbon_content is in kg C m-2.
+leaf_flush_storage_n <- function(wood_carbon_content,
+                                 leafGrowth, leafOnReallocFrac,
+                                 leafCN, woodCN,
+                                 fineRootFrac, coarseRootFrac) {
+  plant_wood_init <- PEcAn.utils::ud_convert(
+    wood_carbon_content, "kg m-2", "g m-2"
+  ) / (1 - fineRootFrac - coarseRootFrac)
+  available_carbon <- plant_wood_init * (1 - fineRootFrac) * leafOnReallocFrac
+  leaf_carbon <- pmin(leafGrowth, available_carbon)
+  leaf_carbon * pmax(0, 1 / leafCN - 1 / woodCN)
+}
+
+# netCDF dimension and variable definitions taking units and long names from
+# `var_map`, a data frame laid out like PEcAn.utils::standard_vars.
+# Same definitions as PEcAn.utils::to_ncdim() and to_ncvar() except that
+# var_map may hold variables outside standard_vars and that every variable
+# takes all the file's dimensions.
+# TODO: switch to PEcAn.utils::to_ncvar(var_map = ) once
+#   PecanProject/pecan#4384 is released.
+ic_ncdim <- function(dimname, vals, var_map) {
+  dim <- var_map[var_map$Variable.Name == dimname, ]
+  stopifnot(nrow(dim) == 1, dim$Category == "Dimension")
+  ncdf4::ncdim_def(
+    name = dimname,
+    units = as.character(dim$Units),
+    vals = vals,
+    longname = as.character(dim$Long.name)
+  )
+}
+ic_ncvar <- function(varname, dims, var_map) {
+  var <- var_map[var_map$Variable.Name == varname, ]
+  if (nrow(var) != 1) {
+    PEcAn.logger::logger.severe(
+      "IC variable", varname, "needs exactly one row in var_map"
+    )
+  }
+  ncdf4::ncvar_def(
+    name = varname,
+    units = as.character(var$Units),
+    dim = dims,
+    missval = -999,
+    longname = as.character(var$Long.name),
+    prec = "double"
+  )
+}
+
+# Write all IC variables for one site and replicate in a single netCDF,
+# named as PEcAn.data.land::pool_ic_list2netcdf() names it.
+# `vals` is a one row data frame with one column per variable.
+write_ic_netcdf <- function(vals, site_id, replicate, lat, lon,
+                            outdir, var_map) {
+  dims <- list(
+    ic_ncdim("lon", lon, var_map),
+    ic_ncdim("lat", lat, var_map),
+    ic_ncdim("time", 1, var_map)
+  )
+  ncvars <- lapply(colnames(vals), ic_ncvar, dims = dims, var_map = var_map)
+  path <- file.path(outdir, paste0("IC_site_", site_id, "_", replicate, ".nc"))
+  nc <- ncdf4::nc_create(path, ncvars)
+  on.exit(ncdf4::nc_close(nc))
+  for (v in ncvars) {
+    ncdf4::ncvar_put(nc, v, vals[[v$name]])
+  }
+  invisible(path)
+}
+
+
+## ---------------------------------------------------------
+# Configuration
+
 options <- list(
   optparse::make_option("--site_info_path",
     default = "site_info.csv",
@@ -47,6 +164,14 @@ options <- list(
   optparse::make_option("--params_read_from_pft",
     default = "SLA,leafC,leafGrowth", # Units: SLA m2/kg, leafC percent, leafGrowth g C/m2
     help = "Parameters to read from the PFT file, comma separated"
+  ),
+  optparse::make_option("--sipnet_parameter_file",
+    default = "sipnet.default.param",
+    help = paste(
+      "Sipnet parameter file the runs will use as defaults.",
+      "Supplies the parameters for initial plant storage N",
+      "that the PFT files do not set."
+    )
   ),
   optparse::make_option("--agb_file",
     default = "data_raw/IC/landtrendr_2016_biomass_by_dwr_parcel.parquet",
@@ -97,6 +222,12 @@ op <- options(parallelly.fork.enable = FALSE)
 on.exit(options(op))
 
 if (!dir.exists(args$data_dir)) dir.create(args$data_dir, recursive = TRUE)
+
+if (!file.exists(args$sipnet_parameter_file)) {
+  PEcAn.logger::logger.severe(
+    "Sipnet parameter file", args$sipnet_parameter_file, "not found"
+  )
+}
 
 # split up comma-separated options
 params_read_from_pft <- strsplit(args$params_read_from_pft, ",")[[1]]
@@ -450,67 +581,150 @@ if ("soil_c_to_n" %in% additional_params$varname) {
 }
 
 
-# A bare start (annual crop or no vegetation, force_zero_agb) has no plant, so
-# it has no plant storage N either. Without this SIPNET would start it with the
-# template's plantStorageNInit, N that counts as available for growth and goes
-# to litter when the first harvest kills the plant. Replicates with plants keep
-# the template value.
-bare_start <- ic_samples |>
-  dplyr::ungroup() |>
-  dplyr::filter(force_zero_agb) |>
-  dplyr::select("site_id", "replicate")
+# Initial plant storage N, set at every site.
+# A bare start (annual crop or no vegetation, force_zero_agb) has no plant,
+# so it has no storage N either; N given to it would count as available for
+# growth and go to litter when the first harvest kills the plant.
+# A start with plants gets the N for one leaf flush from its initial wood,
+# using posterior medians of its PFT's parameters.
+# Sipnet v2 runs read the value from the IC file as is (g N m-2) in place of
+# the parameter file's plantStorageNInit.
+storage_n_param_map <- tibble::tribble(
+  # trait: the PFT trait write.config.SIPNET sets the parameter from;
+  # NA where it only takes the parameter file's value
+  ~sipnet_name,        ~trait,
+  "leafGrowth",        "leafGrowth",
+  "leafOnReallocFrac", "leafOnReallocFrac",
+  "leafCN",            "c2n_leaf",
+  "woodCN",            "c2n_wood",
+  "fineRootFrac",      NA,
+  "coarseRootFrac",    NA
+)
+# Read as write.config.SIPNET reads it: name in column 1, value in column 2
+sipnet_param_file_values <- utils::read.table(args$sipnet_parameter_file) |>
+  dplyr::select(sipnet_name = 1, file_value = 2)
+
+storage_n_params <- site_info |>
+  dplyr::distinct(site.pft) |>
+  dplyr::mutate(
+    params = purrr::map(
+      file.path(args$pft_dir, site.pft),
+      pft_sipnet_params,
+      param_map = storage_n_param_map,
+      param_file_values = sipnet_param_file_values
+    )
+  ) |>
+  tidyr::unnest("params")
+if (anyNA(storage_n_params$value)) {
+  PEcAn.logger::logger.severe(
+    "Storage N parameters missing from both the PFT and the parameter file:",
+    storage_n_params |>
+      dplyr::filter(is.na(value)) |>
+      with(paste(site.pft, sipnet_name, sep = ":"))
+  )
+}
+storage_n_params |>
+  dplyr::group_by(site.pft) |>
+  dplyr::group_walk(\(p, key) PEcAn.logger::logger.info(
+    "Storage N parameters for", key$site.pft, ":",
+    paste(p$sipnet_name, signif(p$value, 4), sep = " = ", collapse = ", ")
+  ))
+
+site_storage_n_params <- storage_n_params |>
+  dplyr::select("site.pft", "sipnet_name", "value") |>
+  tidyr::pivot_wider(
+    names_from = "sipnet_name",
+    values_from = "value",
+    names_prefix = "sipnet_"
+  ) |>
+  dplyr::inner_join(
+    site_info |> dplyr::distinct(site_id = id, site.pft),
+    by = "site.pft"
+  ) |>
+  dplyr::select(-"site.pft")
+
+ic_samples <- ic_samples |>
+  dplyr::left_join(site_storage_n_params, by = "site_id") |>
+  dplyr::mutate(
+    plantStorageNInit = dplyr::if_else(
+      force_zero_agb,
+      0,
+      leaf_flush_storage_n(
+        wood_carbon_content = wood_carbon_content,
+        leafGrowth = sipnet_leafGrowth,
+        leafOnReallocFrac = sipnet_leafOnReallocFrac,
+        leafCN = sipnet_leafCN,
+        woodCN = sipnet_woodCN,
+        fineRootFrac = sipnet_fineRootFrac,
+        coarseRootFrac = sipnet_coarseRootFrac
+      )
+    )
+  ) |>
+  dplyr::select(-dplyr::starts_with("sipnet_"))
+
+PEcAn.logger::logger.info(
+  "Set plantStorageNInit = 0 in", sum(ic_samples$force_zero_agb),
+  "bare start IC files"
+)
+veg_storage_n <- ic_samples$plantStorageNInit[!ic_samples$force_zero_agb]
+if (length(veg_storage_n) > 0) {
+  PEcAn.logger::logger.info(
+    "Set plantStorageNInit from initial wood in", length(veg_storage_n),
+    "vegetated start IC files: median",
+    signif(stats::median(veg_storage_n, na.rm = TRUE), 3), "g N m-2, range",
+    paste(signif(range(veg_storage_n, na.rm = TRUE), 3), collapse = " to ")
+  )
+}
+if (anyNA(veg_storage_n)) {
+  PEcAn.logger::logger.warn(
+    sum(is.na(veg_storage_n)), "vegetated start IC files have no wood estimate",
+    "and so no plantStorageNInit; their runs will use the parameter file value"
+  )
+}
+
+
+# Units and long names for the variables written to the IC files:
+# PEcAn standard variables plus Sipnet parameters that
+# write.config.SIPNET reads from the IC file as is.
+ic_var_map <- PEcAn.utils::standard_vars |>
+  dplyr::select("Variable.Name", "Units", "Long.name", "Category") |>
+  dplyr::bind_rows(tibble::tribble(
+    ~Variable.Name,      ~Units,    ~Long.name,                       ~Category,
+    "plantStorageNInit", "g N m-2", "Initial plant storage nitrogen", "Sipnet"
+  ))
 
 ic_names <- colnames(ic_samples)
-std_names <- c("site_id", "replicate", PEcAn.utils::standard_vars$Variable.Name)
-nonstd_names <- ic_names[!ic_names %in% std_names]
-if (length(nonstd_names) > 0) {
+written_names <- c("site_id", "replicate", ic_var_map$Variable.Name)
+unwritten_names <- ic_names[!ic_names %in% written_names]
+if (length(unwritten_names) > 0) {
   PEcAn.logger::logger.debug(
-    "Not writing these nonstandard variables to the IC files:", nonstd_names
+    "Not writing these nonstandard variables to the IC files:", unwritten_names
   )
-  ic_samples <- ic_samples |> dplyr::select(-any_of(nonstd_names))
+  ic_samples <- ic_samples |> dplyr::select(-any_of(unwritten_names))
 }
 
 file.path(args$ic_outdir, site_info$id) |>
   unique() |>
   purrr::walk(dir.create, recursive = TRUE)
 
+site_coords <- site_info |>
+  dplyr::distinct(site_id = id, lat, lon)
+stopifnot(!anyDuplicated(site_coords$site_id))
+
 ic_samples |>
   dplyr::group_by(site_id, replicate) |>
-  dplyr::group_walk(
-    ~ PEcAn.SIPNET::veg2model.SIPNET(
-      outfolder = file.path(args$ic_outdir, .y$site_id),
-      poolinfo = list(
-        dims = list(time = 1),
-        vals = .x
-      ),
-      siteid = .y$site_id,
-      ens = .y$replicate
+  dplyr::group_walk(\(vals, key) {
+    coords <- site_coords[site_coords$site_id == key$site_id, ]
+    write_ic_netcdf(
+      vals = vals,
+      site_id = key$site_id,
+      replicate = key$replicate,
+      lat = coords$lat,
+      lon = coords$lon,
+      outdir = file.path(args$ic_outdir, key$site_id),
+      var_map = ic_var_map
     )
-  )
-
-# plantStorageNInit is SIPNET specific, not a PEcAn standard variable, so
-# pool_ic_list2netcdf cannot write it; add it afterwards. In SIPNET v2 runs
-# PEcAn.SIPNET::write.config.SIPNET uses it as is (g N m-2) in place of the
-# template value (PEcAn after pecan#4117; older writers ignore it).
-add_zero_storage_n <- function(site_id, replicate) {
-  path <- file.path(
-    args$ic_outdir, site_id,
-    paste0("IC_site_", site_id, "_", replicate, ".nc")
-  )
-  nc <- ncdf4::nc_open(path, write = TRUE)
-  on.exit(ncdf4::nc_close(nc))
-  var <- ncdf4::ncvar_def(
-    name = "plantStorageNInit", units = "g N m-2",
-    dim = nc$dim[["time"]], missval = -999, prec = "double",
-    longname = "SIPNET initial plant storage nitrogen"
-  )
-  nc <- ncdf4::ncvar_add(nc, var)
-  ncdf4::ncvar_put(nc, "plantStorageNInit", 0)
-}
-purrr::pwalk(bare_start, add_zero_storage_n)
-PEcAn.logger::logger.info(
-  "Set plantStorageNInit = 0 in", nrow(bare_start), "bare start IC files"
-)
+  })
 
 PEcAn.logger::logger.info("IC files written to", args$ic_outdir)
 PEcAn.logger::logger.info("Done")

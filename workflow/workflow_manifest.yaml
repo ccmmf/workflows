@@ -122,6 +122,7 @@ steps:
               pft_dir: pft_dir
               data_dir: data_dir
               agb_file: landtrendr_agb_file
+              sipnet_parameter_file: param_template
           params:
               ic_ensemble_size: n_ic
               run_start_date: start_date
@@ -307,6 +308,7 @@ steps:
               data_dir: data_dir
               pft_dir: pft_dir
               agb_file: landtrendr_agb_file
+              sipnet_parameter_file: param_template
           params:
               ic_ensemble_size: n_ic
               run_start_date: start_date
