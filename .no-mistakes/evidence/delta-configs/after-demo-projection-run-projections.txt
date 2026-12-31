@@ -1,0 +1,26 @@
+$ ./magic-ensemble run-projections --config examples/projection/projection-config.yaml
+magic-ensemble: Rscript: /tmp/nm-delta-3n0Z6a/fakebin/Rscript
+[logger] Rscript step recorded
+2026-12-31 19:17:30 INFO : step 'set-up-runs': slurm disabled via step_dispatch_configuration in your config -- running it unwrapped, as configured.
+magic-ensemble: Rscript: /tmp/nm-delta-3n0Z6a/fakebin/Rscript
+[logger] Rscript step recorded
+magic-ensemble: Rscript: /tmp/nm-delta-3n0Z6a/fakebin/Rscript
+[logger] Rscript step recorded
+2026-12-31 19:17:30 INFO : step 'run-model': slurm disabled via step_dispatch_configuration in your config -- running it unwrapped, as configured.
+magic-ensemble: Rscript: /tmp/nm-delta-3n0Z6a/fakebin/Rscript
+[logger] Rscript step recorded
+magic-ensemble: output logged to /tmp/nm-delta-3n0Z6a/after/run-projections/run-projections_20261231_191730.log.
+[exit status: 0]
+--- logger record of step invocations (Rscript/srun stand-ins) ---
+RSCRIPT /tmp/nm-delta-3n0Z6a/after/workflow/06a_projection_copy_prev_samples.R
+    --prev_run_dir /tmp/nm-delta-3n0Z6a/after/run-projections/run-inventory-output [exists]
+    --settings /tmp/nm-delta-3n0Z6a/after/run-projections/settings.xml [MISSING]
+RSCRIPT /tmp/nm-delta-3n0Z6a/after/workflow/04_set_up_runs.R
+    --settings /tmp/nm-delta-3n0Z6a/after/run-projections/settings.xml [MISSING]
+    --crop_pft_lookup /tmp/nm-delta-3n0Z6a/after/run-projections/data_raw/crop2pft.csv [exists]
+RSCRIPT /tmp/nm-delta-3n0Z6a/after/workflow/06b_projection_copy_prev_restarts.R
+    --prev_run_dir /tmp/nm-delta-3n0Z6a/after/run-projections/run-inventory-output [exists]
+    --new_run_dir /tmp/nm-delta-3n0Z6a/after/run-projections/. [exists]
+RSCRIPT /tmp/nm-delta-3n0Z6a/after/workflow/05_run_model.R
+    --settings /tmp/nm-delta-3n0Z6a/after/run-projections/output/pecan.CONFIGS.xml [MISSING]
+    --check_interval 60

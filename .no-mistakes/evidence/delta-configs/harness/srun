@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Logger stand-in for srun: records its flags, then runs the wrapped command locally.
+LOG="${FAKE_LOG:-/dev/stderr}"
+args=("$@"); i=0
+while [[ $i -lt ${#args[@]} ]]; do
+  case "${args[i]}" in Rscript|bash|apptainer) break ;; esac
+  i=$((i+1))
+done
+printf 'SRUN %s\n' "${args[*]:0:i}" >> "$LOG"
+exec "${args[@]:i}"

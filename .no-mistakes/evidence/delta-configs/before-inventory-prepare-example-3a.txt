@@ -1,0 +1,30 @@
+$ ./magic-ensemble prepare-example-3a --config /tmp/nm-delta-3n0Z6a/cfg/before/inventory.yaml
+magic-ensemble: Unknown command: prepare-example-3a
+Usage: ./magic-ensemble <command> [global options]
+
+Commands:
+  help                  Print this usage and help (no scripts run).
+  get-demo-data         Fetch demo data from S3 and create run directory (for users without local data).
+  prepare               Run canonical preparation steps using workflow/ scripts.
+  prepare-example-1b    Run preparation steps using the 1b statewide woody crops example scripts.
+  prepare-example-2a    Run preparation steps using the 2a grass example scripts.
+  prepare-example-3     Run preparation steps using the 3 row crop example scripts (adds a management-events step).
+  prepare-projections   Run preparation steps for runs using future projected climate and management.
+  run-ensembles         Run step 04 (run model) using existing settings.xml and prepared inputs.
+  run-projections       Set up run directory and run model using a previous ensemble output and prepared inputs.
+
+Global options (after command):
+  --verbose       Echo each command before running (including apptainer run when use_apptainer is true).
+  --config <path> REQUIRED. Path to user YAML config (overridable scalar keys only; fixed paths are in workflow manifest).
+                  Config may set use_apptainer: true to run prepare inside Apptainer (pull-if-not-present; apptainer only).
+
+Examples:
+  ./magic-ensemble help
+  ./magic-ensemble get-demo-data --config my_config.yaml
+  ./magic-ensemble prepare --config my_config.yaml --verbose
+  ./magic-ensemble prepare-example-2a --config examples/2a_grass/example_user_config.yaml
+  ./magic-ensemble prepare-example-1b --config examples/1b_statewide_woody/example_user_config.yaml
+  ./magic-ensemble prepare-example-3 --config examples/3_rowcrop/example_user_config.yaml
+  ./magic-ensemble run-ensembles --config my_config.yaml
+[exit status: 1]
+--- logger record of step invocations (Rscript/srun stand-ins) ---

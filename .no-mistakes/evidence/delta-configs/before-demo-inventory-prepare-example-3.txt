@@ -1,0 +1,4 @@
+$ ./magic-ensemble prepare-example-3 --config examples/projection/inventory-config.yaml
+magic-ensemble: step 'convert-clim' is marked slurm: true in the manifest but has no step_dispatch_configuration entry in your config (/tmp/nm-delta-3n0Z6a/before/examples/projection/inventory-config.yaml). Add one (see workflow_manifest.yaml / magic-ensemble-DEVELOPERS.md) or the manifest cannot dispatch this step.
+[exit status: 1]
+--- logger record of step invocations (Rscript/srun stand-ins) ---

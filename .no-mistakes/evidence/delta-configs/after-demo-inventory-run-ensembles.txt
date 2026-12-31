@@ -1,0 +1,16 @@
+$ ./magic-ensemble run-ensembles --config examples/projection/inventory-config.yaml
+2026-12-31 19:17:28 INFO : step 'set-up-runs': slurm disabled via step_dispatch_configuration in your config -- running it unwrapped, as configured.
+magic-ensemble: Rscript: /tmp/nm-delta-3n0Z6a/fakebin/Rscript
+[logger] Rscript step recorded
+2026-12-31 19:17:28 INFO : step 'run-model': slurm disabled via step_dispatch_configuration in your config -- running it unwrapped, as configured.
+magic-ensemble: Rscript: /tmp/nm-delta-3n0Z6a/fakebin/Rscript
+[logger] Rscript step recorded
+magic-ensemble: output logged to /tmp/nm-delta-3n0Z6a/after/run-inventory/run-ensembles_20261231_191728.log.
+[exit status: 0]
+--- logger record of step invocations (Rscript/srun stand-ins) ---
+RSCRIPT /tmp/nm-delta-3n0Z6a/after/workflow/04_set_up_runs.R
+    --settings /tmp/nm-delta-3n0Z6a/after/run-inventory/settings.xml [MISSING]
+    --crop_pft_lookup /tmp/nm-delta-3n0Z6a/after/run-inventory/data_raw/crop2pft.csv [exists]
+RSCRIPT /tmp/nm-delta-3n0Z6a/after/workflow/05_run_model.R
+    --settings /tmp/nm-delta-3n0Z6a/after/run-inventory/output/pecan.CONFIGS.xml [MISSING]
+    --check_interval 60

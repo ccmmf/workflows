@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Logger stand-in for Rscript: records the step script and its arguments; no R runs.
+LOG="${FAKE_LOG:-/dev/stderr}"
+if [[ "${1:-}" == "--version" ]]; then echo "Rscript (logger stand-in) version 0.0.0"; exit 0; fi
+if [[ "${1:-}" == "-e" ]]; then exit 0; fi
+{
+  printf 'RSCRIPT %s\n' "$1"; shift
+  while [[ $# -gt 0 ]]; do
+    a="$1"; v="${2:-}"
+    if [[ "$a" == --* ]]; then
+      if [[ "$v" == /* ]]; then
+        if [[ -e "$v" ]]; then st="exists"; else st="MISSING"; fi
+        printf '    %s %s [%s]\n' "$a" "$v" "$st"
+      else
+        printf '    %s %s\n' "$a" "$v"
+      fi
+      shift 2 || shift
+    else
+      printf '    %s\n' "$a"; shift
+    fi
+  done
+} >> "$LOG"
+echo "[logger] Rscript step recorded"

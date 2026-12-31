@@ -1,0 +1,127 @@
+$ ./magic-ensemble prepare-example-3 --config /tmp/nm-delta-3n0Z6a/cfg/after/inventory.yaml
+magic-ensemble: prepare-example-3 step 1 of 5: workflow/00_stage_external_inputs.sh
+00_stage_external_inputs: Ensuring run directory exists
+00_stage_external_inputs: Run directory: /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925
+00_stage_external_inputs: Staging external inputs into run directory
+00_stage_external_inputs: Copying ./workflow/template.xml -> /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/template.xml
+00_stage_external_inputs: Copying /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-ensemble-configs-20260925/site_info.csv -> /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/site_info.csv
+00_stage_external_inputs: Copying /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/data_raw/IC/1000_sites -> /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data/IC_prep
+00_stage_external_inputs: Copying /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/data_raw/pfts/magic_v1.2/crop2pft.csv -> /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data_raw/crop2pft.csv
+00_stage_external_inputs: Copying /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/data_raw/pfts/magic_v1.2/sipnet.default.param -> /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data_raw/sipnet.default.param
+00_stage_external_inputs: linking /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/data_raw/management/phenology/v5.0 -> /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data_raw/management/phenology
+00_stage_external_inputs: linking /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/data_raw/management/planting/v5.0 -> /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data_raw/management/planting
+00_stage_external_inputs: linking /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/data_raw/management/harvest/v5.0 -> /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data_raw/management/harvest
+00_stage_external_inputs: linking /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/data_raw/management/tillage/v5.0 -> /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data_raw/management/tillage
+00_stage_external_inputs: linking /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/data_raw/management/irrigation/v5.0 -> /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data_raw/management/irrigation
+00_stage_external_inputs: linking /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/data_raw/management/fertilization/v5.0 -> /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data_raw/management/fertilization
+00_stage_external_inputs: linking /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/data_raw/management/ncc/v5.0 -> /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data_raw/management/ncc
+00_stage_external_inputs: linking /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/data_raw/ERA5_CA_nc -> /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data_raw/ERA5_CA_nc
+00_stage_external_inputs: linking /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/data_raw/IC/landtrendr_2016_biomass_by_dwr_parcel.parquet -> /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data_raw/IC/landtrendr_2016_biomass_by_dwr_parcel.parquet
+00_stage_external_inputs: linking /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/data_raw/pfts/magic_v1.2/pfts -> /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data_raw/pfts
+00_stage_external_inputs: Done.
+magic-ensemble: patching template.xml with dispatch: slurm-sbatch
+magic-ensemble: ensuring SIPNET binary in /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925
+install_sipnet: cloning SIPNET into /tmp/nm-delta-3n0Z6a/after/tools/sipnet_src
+Cloning into '/tmp/nm-delta-3n0Z6a/after/tools/sipnet_src'...
+install_sipnet: compiling SIPNET revision 3ccc41c
+System info
+ARCH: x86_64
+CC: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0 Copyright (C) 2023 Free Software Foundation, Inc. This is free software; see the source for copying conditions.  There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+gcc -Wall -Werror -g -Isrc -Wno-c2x-extensions -DGIT_HASH='v2.2.0'   -c -o src/sipnet/sipnet.o src/sipnet/sipnet.c
+gcc -Wall -Werror -g -Isrc -Wno-c2x-extensions -DGIT_HASH='v2.2.0'   -c -o src/sipnet/cli.o src/sipnet/cli.c
+gcc -Wall -Werror -g -Isrc -Wno-c2x-extensions -DGIT_HASH='v2.2.0'   -c -o src/sipnet/debug_log.o src/sipnet/debug_log.c
+gcc -Wall -Werror -g -Isrc -Wno-c2x-extensions -DGIT_HASH='v2.2.0'   -c -o src/sipnet/depeffects.o src/sipnet/depeffects.c
+gcc -Wall -Werror -g -Isrc -Wno-c2x-extensions -DGIT_HASH='v2.2.0'   -c -o src/sipnet/events.o src/sipnet/events.c
+gcc -Wall -Werror -g -Isrc -Wno-c2x-extensions -DGIT_HASH='v2.2.0'   -c -o src/sipnet/frontend.o src/sipnet/frontend.c
+gcc -Wall -Werror -g -Isrc -Wno-c2x-extensions -DGIT_HASH='v2.2.0'   -c -o src/sipnet/limitations.o src/sipnet/limitations.c
+gcc -Wall -Werror -g -Isrc -Wno-c2x-extensions -DGIT_HASH='v2.2.0'   -c -o src/sipnet/nitrogen.o src/sipnet/nitrogen.c
+gcc -Wall -Werror -g -Isrc -Wno-c2x-extensions -DGIT_HASH='v2.2.0'   -c -o src/sipnet/outputItems.o src/sipnet/outputItems.c
+gcc -Wall -Werror -g -Isrc -Wno-c2x-extensions -DGIT_HASH='v2.2.0'   -c -o src/sipnet/restart.o src/sipnet/restart.c
+gcc -Wall -Werror -g -Isrc -Wno-c2x-extensions -DGIT_HASH='v2.2.0'   -c -o src/sipnet/runmean.o src/sipnet/runmean.c
+gcc -Wall -Werror -g -Isrc -Wno-c2x-extensions -DGIT_HASH='v2.2.0'   -c -o src/sipnet/state.o src/sipnet/state.c
+gcc -Wall -Werror -g -Isrc -Wno-c2x-extensions -DGIT_HASH='v2.2.0'   -c -o src/sipnet/balance.o src/sipnet/balance.c
+gcc -Wall -Werror -g -Isrc -Wno-c2x-extensions -DGIT_HASH='v2.2.0'   -c -o src/common/context.o src/common/context.c
+gcc -Wall -Werror -g -Isrc -Wno-c2x-extensions -DGIT_HASH='v2.2.0'   -c -o src/common/logging.o src/common/logging.c
+gcc -Wall -Werror -g -Isrc -Wno-c2x-extensions -DGIT_HASH='v2.2.0'   -c -o src/common/modelParams.o src/common/modelParams.c
+gcc -Wall -Werror -g -Isrc -Wno-c2x-extensions -DGIT_HASH='v2.2.0'   -c -o src/common/util.o src/common/util.c
+ar -rs ./libs/libsipnet_common.a src/common/context.o src/common/logging.o src/common/modelParams.o src/common/util.o
+ar: creating ./libs/libsipnet_common.a
+gcc -L./libs -o sipnet src/sipnet/sipnet.o src/sipnet/cli.o src/sipnet/debug_log.o src/sipnet/depeffects.o src/sipnet/events.o src/sipnet/frontend.o src/sipnet/limitations.o src/sipnet/nitrogen.o src/sipnet/outputItems.o src/sipnet/restart.o src/sipnet/runmean.o src/sipnet/state.o src/sipnet/balance.o -lm -lsipnet_common
+install_sipnet: binary stored at /tmp/nm-delta-3n0Z6a/after/tools/sipnet_binaries/sipnet_3ccc41c
+install_sipnet: symlink /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/sipnet.git -> /tmp/nm-delta-3n0Z6a/after/tools/sipnet_binaries/sipnet_3ccc41c
+magic-ensemble: prepare-example-3 step 1 completed
+magic-ensemble: prepare-example-3 step 2 of 5: workflow/01_ERA5_nc_to_clim.R
+magic-ensemble: Rscript: /tmp/nm-delta-3n0Z6a/fakebin/Rscript, via srun
+[logger] Rscript step recorded
+magic-ensemble: prepare-example-3 step 2 completed
+magic-ensemble: prepare-example-3 step 3 of 5: workflow/02_ic_build.R
+magic-ensemble: Rscript: /tmp/nm-delta-3n0Z6a/fakebin/Rscript, via srun
+[logger] Rscript step recorded
+magic-ensemble: prepare-example-3 step 3 completed
+magic-ensemble: prepare-example-3 step 4 of 5: workflow/02a_build_events.R
+magic-ensemble: Rscript: /tmp/nm-delta-3n0Z6a/fakebin/Rscript, via srun
+[logger] Rscript step recorded
+magic-ensemble: prepare-example-3 step 4 completed
+magic-ensemble: prepare-example-3 step 5 of 5: examples/3_rowcrop/03_xml_build.R
+magic-ensemble: Rscript: /tmp/nm-delta-3n0Z6a/fakebin/Rscript, via srun
+[logger] Rscript step recorded
+magic-ensemble: prepare-example-3 step 5 completed
+magic-ensemble: prepare-example-3 finished (5 steps)
+magic-ensemble: output logged to /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/prepare-example-3_20261231_191643.log.
+2026-12-31 19:17:07 INFO : sipnet version: SIPNET version 2.2.0 (v2.2.0)
+2026-12-31 19:17:07 INFO : R version: Rscript (logger stand-in) version 0.0.0
+[exit status: 0]
+--- logger record of step invocations (Rscript/srun stand-ins) ---
+SRUN --job-name Magic-convert-clim --account=bgat-delta-cpu --partition=cpu --mem=0 --tasks=1 --cpus-per-task=24 --time=01:00:00
+RSCRIPT /tmp/nm-delta-3n0Z6a/after/workflow/01_ERA5_nc_to_clim.R
+    --site_era5_path /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data_raw/ERA5_CA_nc [exists]
+    --site_info_file /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/site_info.csv [exists]
+    --site_sipnet_met_path /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data/ERA5_SIPNET [exists]
+    --start_date 2016-01-01
+    --end_date 2023-12-31
+    --n_cores 24
+    --parallel_strategy multisession
+SRUN --job-name Magic-build-ic --account=bgat-delta-cpu --partition=cpu --mem=0 --tasks=1 --cpus-per-task=24 --time=02:00:00
+RSCRIPT /tmp/nm-delta-3n0Z6a/after/workflow/02_ic_build.R
+    --site_info_path /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/site_info.csv [exists]
+    --data_dir /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data/IC_prep [exists]
+    --pft_dir /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data_raw/pfts [exists]
+    --agb_file /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data_raw/IC/landtrendr_2016_biomass_by_dwr_parcel.parquet [exists]
+    --ic_outdir /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/IC_files [exists]
+    --ic_ensemble_size 50
+    --run_start_date 2016-01-01
+    --run_LAI_date 2016-07-01
+    --params_read_from_pft SLA,leafC,leafGrowth
+    --additional_params varname=wood_carbon_fraction,distn=norm,parama=0.48,paramb=0.005;varname=soil_c_to_n,distn=norm,parama=10,paramb=2
+SRUN --job-name Magic-build-events --account=bgat-delta-cpu --partition=cpu --mem=0 --tasks=1 --cpus-per-task=1 --time=04:00:00
+RSCRIPT /tmp/nm-delta-3n0Z6a/after/workflow/02a_build_events.R
+    --site_info_path /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/site_info.csv [exists]
+    --phenology_path /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data_raw/management/phenology [exists]
+    --planting_path /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data_raw/management/planting [exists]
+    --harvest_path /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data_raw/management/harvest [exists]
+    --tillage_path /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data_raw/management/tillage [exists]
+    --irrigation_path /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data_raw/management/irrigation [exists]
+    --fert_path /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data_raw/management/fertilization [exists]
+    --ncc_path /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data_raw/management/ncc [exists]
+    --clean_parquet_dir /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data/management_ensembles [exists]
+    --event_outdir /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data/events [exists]
+    --start_date 2016-01-01
+    --end_date 2023-12-31
+SRUN --job-name Magic-build-xml --account=bgat-delta-cpu --partition=cpu --mem=4GB --tasks=1 --cpus-per-task=1 --time=01:00:00
+RSCRIPT /tmp/nm-delta-3n0Z6a/after/examples/3_rowcrop/03_xml_build.R
+    --site_file /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/site_info.csv [exists]
+    --template_file /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/template.xml [exists]
+    --ic_dir /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/IC_files [exists]
+    --met_dir /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data/ERA5_SIPNET [exists]
+    --event_dir /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data/events [exists]
+    --pft_dir /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data_raw/pfts [exists]
+    --sipnet_parameter_file /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/data_raw/sipnet.default.param [exists]
+    --output_file /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/settings.xml [MISSING]
+    --output_dir /tmp/nm-delta-3n0Z6a/mock/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/output [exists]
+    --n_ens 20
+    --n_met 10
+    --n_ic 50
+    --n_event 20
+    --start_date 2016-01-01
+    --end_date 2023-12-31

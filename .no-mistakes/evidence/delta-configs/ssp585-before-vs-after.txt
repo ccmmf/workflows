@@ -1,0 +1,41 @@
+### SSP585 template.xml <host> after prepare-projections, imported config (fca5142)
+<host>
+ <name>localhost</name>
+ <outdir>output/out</outdir>
+ <rundir>output/run</rundir>
+ <prerun>@BINARY@ --version</prerun>
+ <qstat>squeue -j @JOBID@ || echo DONE</qstat>
+ <modellauncher>
+  <binary>parallel --will-cite -j 24 --skip-first-line ' {}/job.sh' ::::</binary>
+  <Njobmax>1000</Njobmax>
+ </modellauncher>
+</host>
+### step wrapping, imported config: srun calls recorded = 0
+(re-ran fixed SSP585 prepare-projections: exit 0)
+### SSP585 template.xml <host> after prepare-projections, fixed config (HEAD)
+<host>
+ <name>localhost</name>
+ <outdir>output/out</outdir>
+ <rundir>output/run</rundir>
+ <prerun>@BINARY@ --version</prerun>
+ <qsub>sbatch -J @NAME@ -o @STDOUT@ -e @STDERR@ --account=bgat-delta-cpu --partition=cpu --tasks=1 --cpus-per-task=1 --mem=2GB --time=00:05:00 </qsub>
+ <qsub.jobid>Submitted batch job ([0-9]+)</qsub.jobid>
+ <qstat>if test -z "$(squeue -h -j @JOBID@)"; then echo "DONE"; fi</qstat>
+</host>
+### BAU template.xml <host> (HEAD)
+<host>
+ <name>localhost</name>
+ <outdir>output/out</outdir>
+ <rundir>output/run</rundir>
+ <prerun>@BINARY@ --version</prerun>
+ <qsub>sbatch -J @NAME@ -o @STDOUT@ -e @STDERR@ --account=bgat-delta-cpu --partition=cpu --tasks=1 --cpus-per-task=1 --mem=2GB --time=00:05:00 </qsub>
+ <qsub.jobid>Submitted batch job ([0-9]+)</qsub.jobid>
+ <qstat>if test -z "$(squeue -h -j @JOBID@)"; then echo "DONE"; fi</qstat>
+</host>
+### srun flags BAU vs SSP585 (HEAD, prepare + run):
+identical:
+SRUN --job-name Magic-convert-clim --account=bgat-delta-cpu --partition=cpu --mem=0 --tasks=1 --cpus-per-task=24 --time=01:00:00
+SRUN --job-name Magic-build-events --account=bgat-delta-cpu --partition=cpu --mem=0 --tasks=1 --cpus-per-task=1 --time=04:00:00
+SRUN --job-name Magic-build-xml --account=bgat-delta-cpu --partition=cpu --mem=4GB --tasks=1 --cpus-per-task=1 --time=01:00:00
+SRUN --job-name Magic-set-up-runs --account=bgat-delta-cpu --partition=cpu --mem=8GB --tasks=1 --cpus-per-task=1 --time=24:00:00
+SRUN --job-name Magic-run-model --account=bgat-delta-cpu --partition=cpu --mem=2GB --tasks=1 --cpus-per-task=1 --time=12:00:00

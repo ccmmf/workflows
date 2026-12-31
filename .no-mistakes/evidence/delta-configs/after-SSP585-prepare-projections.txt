@@ -1,0 +1,85 @@
+$ ./magic-ensemble prepare-projections --config /tmp/nm-delta-3n0Z6a/cfg/after/SSP585.yaml
+magic-ensemble: prepare-projections step 1 of 4: workflow/00_stage_external_inputs.sh
+00_stage_external_inputs: Ensuring run directory exists
+00_stage_external_inputs: Run directory: /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925
+00_stage_external_inputs: Staging external inputs into run directory
+00_stage_external_inputs: Copying ./workflow/template.xml -> /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/template.xml
+00_stage_external_inputs: Copying /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-ensemble-configs-20260925/site_info.csv -> /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/site_info.csv
+00_stage_external_inputs: Copying /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/data_raw/pfts/magic_v1.2/crop2pft.csv -> /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data_raw/crop2pft.csv
+00_stage_external_inputs: Copying /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/data_raw/pfts/magic_v1.2/sipnet.default.param -> /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data_raw/sipnet.default.param
+00_stage_external_inputs: linking /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/data_raw/management/phenology/projections/v5/BAU_Targets -> /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data_raw/management/phenology
+00_stage_external_inputs: linking /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/data_raw/management/planting/projections/v5/BAU_Targets -> /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data_raw/management/planting
+00_stage_external_inputs: linking /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/data_raw/management/harvest/projections/v5/BAU_Targets -> /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data_raw/management/harvest
+00_stage_external_inputs: linking /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/data_raw/management/tillage/projections/v5/BAU_Targets -> /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data_raw/management/tillage
+00_stage_external_inputs: linking /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/data_raw/management/irrigation/projections/v5/BAU_Targets -> /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data_raw/management/irrigation
+00_stage_external_inputs: linking /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/data_raw/management/fertilization/projections/v5/BAU_Targets -> /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data_raw/management/fertilization
+00_stage_external_inputs: linking /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/data_raw/management/ncc/projections/v5/BAU_Targets -> /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data_raw/management/ncc
+00_stage_external_inputs: linking /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/data_raw/pfts/magic_v1.2/pfts -> /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data_raw/pfts
+00_stage_external_inputs: linking /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/data_raw/met/wrf_45km -> /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data_raw/met/wrf_45km
+00_stage_external_inputs: linking /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-inventory-end-restarts-20260925 -> /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/run-inventory-output
+00_stage_external_inputs: Done.
+magic-ensemble: patching template.xml with dispatch: slurm-sbatch
+magic-ensemble: ensuring SIPNET binary in /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925
+magic-ensemble: prepare-projections step 1 completed
+magic-ensemble: prepare-projections step 2 of 4: workflow/01_WRF_nc_to_clim.R
+magic-ensemble: Rscript: /tmp/nm-delta-3n0Z6a/fakebin/Rscript, via srun
+[logger] Rscript step recorded
+magic-ensemble: prepare-projections step 2 completed
+magic-ensemble: prepare-projections step 3 of 4: workflow/02a_build_events.R
+magic-ensemble: Rscript: /tmp/nm-delta-3n0Z6a/fakebin/Rscript, via srun
+[logger] Rscript step recorded
+magic-ensemble: prepare-projections step 3 completed
+magic-ensemble: prepare-projections step 4 of 4: workflow/06_xml_build_proj.R
+magic-ensemble: Rscript: /tmp/nm-delta-3n0Z6a/fakebin/Rscript, via srun
+[logger] Rscript step recorded
+magic-ensemble: prepare-projections step 4 completed
+magic-ensemble: prepare-projections finished (4 steps)
+magic-ensemble: output logged to /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/prepare-projections_20261231_191910.log.
+2026-12-31 19:19:11 INFO : sipnet version: SIPNET version 2.2.0 (v2.2.0)
+2026-12-31 19:19:11 INFO : R version: Rscript (logger stand-in) version 0.0.0
+[exit status: 0]
+--- logger record of step invocations (Rscript/srun stand-ins) ---
+SRUN --job-name Magic-convert-clim --account=bgat-delta-cpu --partition=cpu --mem=0 --tasks=1 --cpus-per-task=24 --time=01:00:00
+RSCRIPT /tmp/nm-delta-3n0Z6a/after/workflow/01_WRF_nc_to_clim.R
+    --nc_dir /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data_raw/met/wrf_45km [exists]
+    --cells_wanted_file /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/site_info.csv [exists]
+    --sipnet_dir /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data/wrf_45km_sipnet [exists]
+    --start_date 2024-01-01
+    --end_date 2045-12-31
+    --models CESM2
+    --scenario ssp585
+    --n_cores 24
+    --parallel_strategy multisession
+SRUN --job-name Magic-build-events --account=bgat-delta-cpu --partition=cpu --mem=0 --tasks=1 --cpus-per-task=1 --time=04:00:00
+RSCRIPT /tmp/nm-delta-3n0Z6a/after/workflow/02a_build_events.R
+    --site_info_path /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/site_info.csv [exists]
+    --phenology_path /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data_raw/management/phenology [exists]
+    --planting_path /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data_raw/management/planting [exists]
+    --harvest_path /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data_raw/management/harvest [exists]
+    --tillage_path /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data_raw/management/tillage [exists]
+    --irrigation_path /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data_raw/management/irrigation [exists]
+    --fert_path /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data_raw/management/fertilization [exists]
+    --ncc_path /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data_raw/management/ncc [exists]
+    --clean_parquet_dir /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data/management_ensembles [exists]
+    --event_outdir /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data/events [exists]
+    --start_date 2024-01-01
+    --end_date 2045-12-31
+SRUN --job-name Magic-build-xml --account=bgat-delta-cpu --partition=cpu --mem=4GB --tasks=1 --cpus-per-task=1 --time=01:00:00
+RSCRIPT /tmp/nm-delta-3n0Z6a/after/workflow/06_xml_build_proj.R
+    --site_file /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/site_info.csv [exists]
+    --template_file /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/template.xml [exists]
+    --ic_dir /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/IC_files [MISSING]
+    --met_dir /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data/wrf_45km_sipnet [exists]
+    --event_dir /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data/events [exists]
+    --pft_dir /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data_raw/pfts [exists]
+    --sipnet_parameter_file /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/data_raw/sipnet.default.param [exists]
+    --output_file /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/settings.xml [MISSING]
+    --output_dir /tmp/nm-delta-3n0Z6a/mock/work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925/output [exists]
+    --n_ens 20
+    --n_met 1
+    --n_ic 100
+    --n_event 1
+    --start_date 2024-01-01
+    --end_date 2045-12-31
+    --models CESM2
+    --scenario ssp585

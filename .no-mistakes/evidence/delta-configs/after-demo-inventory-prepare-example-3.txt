@@ -1,0 +1,101 @@
+$ ./magic-ensemble prepare-example-3 --config examples/projection/inventory-config.yaml
+magic-ensemble: prepare-example-3 step 1 of 5: workflow/00_stage_external_inputs.sh
+00_stage_external_inputs: Ensuring run directory exists
+00_stage_external_inputs: Run directory: run-inventory
+00_stage_external_inputs: Staging external inputs into run directory
+00_stage_external_inputs: Copying examples/3_rowcrop/template.xml -> run-inventory/template.xml
+00_stage_external_inputs: Copying demo_data_20260909/site_info.csv -> run-inventory/site_info.csv
+00_stage_external_inputs: Copying demo_data_20260909/IC_prep/ -> run-inventory/data/IC_prep/
+00_stage_external_inputs: Copying data_raw/pfts/magic_v1.2/sipnet.default.param -> run-inventory/data_raw/sipnet.default.param
+00_stage_external_inputs: linking data_raw/management/phenology/v2.0 -> run-inventory/data_raw/management/phenology/v2.0
+00_stage_external_inputs: linking data_raw/management/planting/v2.0 -> run-inventory/data_raw/management/planting/v2.0
+00_stage_external_inputs: linking data_raw/management/harvest/v2.0 -> run-inventory/data_raw/management/harvest/v2.0
+00_stage_external_inputs: linking data_raw/management/tillage/v1.0 -> run-inventory/data_raw/management/tillage/v1.0
+00_stage_external_inputs: linking data_raw/management/irrigation/v1.1 -> run-inventory/data_raw/management/irrigation/v1.1
+00_stage_external_inputs: linking data_raw/management/fertilization/v2.0/ -> run-inventory/data_raw/management/fertilization/v2.0/
+00_stage_external_inputs: linking data_raw/management/ncc/v2.0/ -> run-inventory/data_raw/management/ncc/v2.0/
+00_stage_external_inputs: linking data_raw/ERA5_CA_nc -> run-inventory/data_raw/ERA5_CA_nc
+00_stage_external_inputs: linking data_raw/IC/landtrendr_2016_biomass_by_dwr_parcel.parquet -> run-inventory/data_raw/IC/landtrendr_2016_biomass_by_dwr_parcel.parquet
+00_stage_external_inputs: linking demo_data_20260909/pfts -> run-inventory/data_raw/pfts
+00_stage_external_inputs: linking demo_data_20260909/crop2pft.csv -> run-inventory/data_raw/crop2pft.csv
+00_stage_external_inputs: Done.
+magic-ensemble: patching template.xml with dispatch: local-gnu-parallel
+magic-ensemble: ensuring SIPNET binary in /tmp/nm-delta-3n0Z6a/after/run-inventory
+install_sipnet: SIPNET source already present at /tmp/nm-delta-3n0Z6a/after/tools/sipnet_src
+install_sipnet: binary already compiled at /tmp/nm-delta-3n0Z6a/after/tools/sipnet_binaries/sipnet_3ccc41c
+install_sipnet: symlink /tmp/nm-delta-3n0Z6a/after/run-inventory/sipnet.git -> /tmp/nm-delta-3n0Z6a/after/tools/sipnet_binaries/sipnet_3ccc41c
+magic-ensemble: prepare-example-3 step 1 completed
+magic-ensemble: prepare-example-3 step 2 of 5: workflow/01_ERA5_nc_to_clim.R
+2026-12-31 19:17:27 INFO : step 'convert-clim': slurm disabled via step_dispatch_configuration in your config -- running it unwrapped, as configured.
+magic-ensemble: Rscript: /tmp/nm-delta-3n0Z6a/fakebin/Rscript
+[logger] Rscript step recorded
+magic-ensemble: prepare-example-3 step 2 completed
+magic-ensemble: prepare-example-3 step 3 of 5: workflow/02_ic_build.R
+2026-12-31 19:17:27 INFO : step 'build-ic': slurm disabled via step_dispatch_configuration in your config -- running it unwrapped, as configured.
+magic-ensemble: Rscript: /tmp/nm-delta-3n0Z6a/fakebin/Rscript
+[logger] Rscript step recorded
+magic-ensemble: prepare-example-3 step 3 completed
+magic-ensemble: prepare-example-3 step 4 of 5: workflow/02a_build_events.R
+2026-12-31 19:17:28 INFO : step 'build-events': slurm disabled via step_dispatch_configuration in your config -- running it unwrapped, as configured.
+magic-ensemble: Rscript: /tmp/nm-delta-3n0Z6a/fakebin/Rscript
+[logger] Rscript step recorded
+magic-ensemble: prepare-example-3 step 4 completed
+magic-ensemble: prepare-example-3 step 5 of 5: examples/3_rowcrop/03_xml_build.R
+2026-12-31 19:17:28 INFO : step 'build-xml': slurm disabled via step_dispatch_configuration in your config -- running it unwrapped, as configured.
+magic-ensemble: Rscript: /tmp/nm-delta-3n0Z6a/fakebin/Rscript
+[logger] Rscript step recorded
+magic-ensemble: prepare-example-3 step 5 completed
+magic-ensemble: prepare-example-3 finished (5 steps)
+magic-ensemble: output logged to /tmp/nm-delta-3n0Z6a/after/run-inventory/prepare-example-3_20261231_191726.log.
+2026-12-31 19:17:28 INFO : sipnet version: SIPNET version 2.2.0 (v2.2.0)
+2026-12-31 19:17:28 INFO : R version: Rscript (logger stand-in) version 0.0.0
+[exit status: 0]
+--- logger record of step invocations (Rscript/srun stand-ins) ---
+RSCRIPT /tmp/nm-delta-3n0Z6a/after/workflow/01_ERA5_nc_to_clim.R
+    --site_era5_path /tmp/nm-delta-3n0Z6a/after/run-inventory/data_raw/ERA5_CA_nc [exists]
+    --site_info_file /tmp/nm-delta-3n0Z6a/after/run-inventory/site_info.csv [exists]
+    --site_sipnet_met_path /tmp/nm-delta-3n0Z6a/after/run-inventory/data/ERA5_SIPNET [exists]
+    --start_date 2016-01-01
+    --end_date 2023-12-31
+    --n_cores 8
+    --parallel_strategy multisession
+RSCRIPT /tmp/nm-delta-3n0Z6a/after/workflow/02_ic_build.R
+    --site_info_path /tmp/nm-delta-3n0Z6a/after/run-inventory/site_info.csv [exists]
+    --data_dir /tmp/nm-delta-3n0Z6a/after/run-inventory/data/IC_prep [exists]
+    --pft_dir /tmp/nm-delta-3n0Z6a/after/run-inventory/data_raw/pfts [exists]
+    --agb_file /tmp/nm-delta-3n0Z6a/after/run-inventory/data_raw/IC/landtrendr_2016_biomass_by_dwr_parcel.parquet [exists]
+    --ic_outdir /tmp/nm-delta-3n0Z6a/after/run-inventory/IC_files [exists]
+    --ic_ensemble_size 5
+    --run_start_date 2016-01-01
+    --run_LAI_date 2016-07-01
+    --params_read_from_pft SLA,leafC,leafGrowth
+    --additional_params varname=wood_carbon_fraction,distn=norm,parama=0.48,paramb=0.005;varname=soil_c_to_n,distn=norm,parama=10,paramb=2
+RSCRIPT /tmp/nm-delta-3n0Z6a/after/workflow/02a_build_events.R
+    --site_info_path /tmp/nm-delta-3n0Z6a/after/run-inventory/site_info.csv [exists]
+    --phenology_path /tmp/nm-delta-3n0Z6a/after/run-inventory/data_raw/management/phenology/v2.0 [exists]
+    --planting_path /tmp/nm-delta-3n0Z6a/after/run-inventory/data_raw/management/planting/v2.0 [exists]
+    --harvest_path /tmp/nm-delta-3n0Z6a/after/run-inventory/data_raw/management/harvest/v2.0 [exists]
+    --tillage_path /tmp/nm-delta-3n0Z6a/after/run-inventory/data_raw/management/tillage/v1.0 [exists]
+    --irrigation_path /tmp/nm-delta-3n0Z6a/after/run-inventory/data_raw/management/irrigation/v1.1 [exists]
+    --fert_path /tmp/nm-delta-3n0Z6a/after/run-inventory/data_raw/management/fertilization/v2.0/ [exists]
+    --ncc_path /tmp/nm-delta-3n0Z6a/after/run-inventory/data_raw/management/ncc/v2.0/ [exists]
+    --clean_parquet_dir /tmp/nm-delta-3n0Z6a/after/run-inventory/data/management_ensembles [exists]
+    --event_outdir /tmp/nm-delta-3n0Z6a/after/run-inventory/data/events [exists]
+    --start_date 2016-01-01
+    --end_date 2023-12-31
+RSCRIPT /tmp/nm-delta-3n0Z6a/after/examples/3_rowcrop/03_xml_build.R
+    --site_file /tmp/nm-delta-3n0Z6a/after/run-inventory/site_info.csv [exists]
+    --template_file /tmp/nm-delta-3n0Z6a/after/run-inventory/template.xml [exists]
+    --ic_dir /tmp/nm-delta-3n0Z6a/after/run-inventory/IC_files [exists]
+    --met_dir /tmp/nm-delta-3n0Z6a/after/run-inventory/data/ERA5_SIPNET [exists]
+    --event_dir /tmp/nm-delta-3n0Z6a/after/run-inventory/data/events [exists]
+    --pft_dir /tmp/nm-delta-3n0Z6a/after/run-inventory/data_raw/pfts [exists]
+    --sipnet_parameter_file /tmp/nm-delta-3n0Z6a/after/run-inventory/data_raw/sipnet.default.param [exists]
+    --output_file /tmp/nm-delta-3n0Z6a/after/run-inventory/settings.xml [MISSING]
+    --output_dir /tmp/nm-delta-3n0Z6a/after/run-inventory/output [exists]
+    --n_ens 5
+    --n_met 10
+    --n_ic 5
+    --n_event 20
+    --start_date 2016-01-01
+    --end_date 2023-12-31
