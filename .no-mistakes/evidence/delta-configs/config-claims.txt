@@ -1,0 +1,85 @@
+### S4: README says each delta_debug/*_1ens_nvme.yaml = #73 delta_queue copy except run_dir and n_ens: 1
+-- BAU: keys whose parsed value differs (#73 delta_queue/BAU.yaml vs delta_debug/BAU_1ens_nvme.yaml)
+< n_ens = 20
+> n_ens = 1
+< run_dir = /work/hdd/bgat/cblack3/magic/magic-projected-BAU-20260925
+> run_dir = /work/nvme/bgat/cblack3/magic/magic-projected-BAU-20260925-1ens
+-- NBS: keys whose parsed value differs (#73 delta_queue/NBS.yaml vs delta_debug/NBS_1ens_nvme.yaml)
+< n_ens = 20
+> n_ens = 1
+< run_dir = /work/hdd/bgat/cblack3/magic/magic-projected-NBS-20260925
+> run_dir = /work/nvme/bgat/cblack3/magic/magic-projected-NBS-20260925-1ens
+-- SSP585: keys whose parsed value differs (#73 delta_queue/SSP585.yaml vs delta_debug/SSP585_1ens_nvme.yaml)
+< n_ens = 20
+> n_ens = 1
+< run_dir = /work/hdd/bgat/cblack3/magic/magic-projected-SSP585-20260925
+> run_dir = /work/nvme/bgat/cblack3/magic/magic-projected-SSP585-20260925-1ens
+
+### S8a: delta_queue/SSP585.yaml uses BAU's Slurm modes and step limits
+SAME  .workflow_parallelism_mode = "slurm-srun"
+SAME  .pecan_parallelism_mode = "slurm-sbatch"
+SAME  .srun_additional_arguments = "--account=bgat-delta-cpu --partition=cpu --mem=0 --tasks=1 --cpus-per-task=1"
+SAME  .sbatch_additional_arguments = "--account=bgat-delta-cpu --partition=cpu --tasks=1 --cpus-per-task=1 --mem=2GB --time=00:05:00"
+SAME  .step_dispatch_configuration = {"convert-clim":{"slurm":true,"method":"srun","additional_arguments":"--account=bgat-delta-cpu --partition=cpu --mem=0 --tasks=1 --cpus-per-task=24 --time=01:00:00"},"build-ic":{"slurm":true,"method":"srun","additional_arguments":"--account=bgat-delta-cpu --partition=cpu --mem=0 --tasks=1 --cpus-per-task=24 --time=02:00:00"},"build-events":{"slurm":true,"method":"srun","additional_arguments":"--account=bgat-delta-cpu --partition=cpu --mem=0 --tasks=1 --cpus-per-task=1 --time=04:00:00"},"build-xml":{"slurm":true,"method":"srun","additional_arguments":"--account=bgat-delta-cpu --partition=cpu --mem=4GB --tasks=1 --cpus-per-task=1 --time=01:00:00"},"set-up-runs":{"slurm":true,"method":"srun","additional_arguments":"--account=bgat-delta-cpu --partition=cpu --mem=8GB --tasks=1 --cpus-per-task=1 --time=24:00:00"},"run-model":{"slurm":true,"method":"srun","additional_arguments":"--account=bgat-delta-cpu --partition=cpu --mem=2GB --tasks=1 --cpus-per-task=1 --time=12:00:00"}}
+-- the September copy (#73 delta_queue/SSP585.yaml) vs BAU, same keys:
+   .workflow_parallelism_mode: #73 SSP585=local  BAU=slurm-srun
+   .pecan_parallelism_mode: #73 SSP585=local-gnu-parallel  BAU=slurm-sbatch
+-- SSP585_1ens_nvme.yaml (README: kept the local modes):
+   .workflow_parallelism_mode = local
+   .pecan_parallelism_mode = local-gnu-parallel
+
+### S8b: README says SSP585 uses CESM2 only
+   BAU: wrf_models=CESM2,CNRM-ESM2-1,EC-Earth3,EC-Earth3-Veg,FGOALS-g3,MIROC6,MPI-ESM1-2-HR,TaiESM1  n_met_wrf=8  wrf_scenario=ssp370
+   NBS: wrf_models=CESM2,CNRM-ESM2-1,EC-Earth3,EC-Earth3-Veg,FGOALS-g3,MIROC6,MPI-ESM1-2-HR,TaiESM1  n_met_wrf=8  wrf_scenario=ssp370
+   SSP585: wrf_models=CESM2  n_met_wrf=1  wrf_scenario=ssp585
+
+### S7: README says outer sbatch needs >= largest nonzero step --mem (8GB, set-up-runs)
+-- examples/state_scale/delta_queue/BAU.yaml
+   convert-clim  0
+   build-ic  0
+   build-events  0
+   build-xml  4GB
+   set-up-runs  8GB
+   run-model  2GB
+-- examples/state_scale/delta_queue/inventory.yaml
+   convert-clim  0
+   build-ic  0
+   build-events  0
+   build-xml  4GB
+   set-up-runs  8GB
+   run-model  2GB
+-- examples/state_scale/delta_queue/NBS.yaml
+   convert-clim  0
+   build-ic  0
+   build-events  0
+   build-xml  4GB
+   set-up-runs  8GB
+   run-model  2GB
+-- examples/state_scale/delta_queue/SSP585.yaml
+   convert-clim  0
+   build-ic  0
+   build-events  0
+   build-xml  4GB
+   set-up-runs  8GB
+   run-model  2GB
+-- examples/state_scale/delta_debug/BAU_1ens_nvme.yaml
+   convert-clim  0
+   build-ic  0
+   build-events  0
+   build-xml  4GB
+   set-up-runs  8GB
+   run-model  2GB
+-- examples/state_scale/delta_debug/NBS_1ens_nvme.yaml
+   convert-clim  0
+   build-ic  0
+   build-events  0
+   build-xml  4GB
+   set-up-runs  8GB
+   run-model  2GB
+-- examples/state_scale/delta_debug/SSP585_1ens_nvme.yaml
+   convert-clim  0
+   build-ic  0
+   build-events  0
+   build-xml  4GB
+   set-up-runs  8GB
+   run-model  2GB

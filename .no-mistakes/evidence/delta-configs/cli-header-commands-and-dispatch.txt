@@ -1,0 +1,84 @@
+# magic-ensemble driven with the header commands (config copies differ only in run_dir; Rscript is a stub that exits 1)
+# Validation of step_dispatch_configuration runs before the R library check, so reaching 'R library check failed' means validation passed and no step ran.
+
+## S5: header commands from the four delta_queue configs
+$ ./magic-ensemble --config /tmp/nm-delta-test/cli/configs/BAU.yaml prepare-projections
+magic-ensemble: R library check failed: library("future") not available. Install it or activate the correct environment.
+[exit 1]
+
+$ ./magic-ensemble --config /tmp/nm-delta-test/cli/configs/BAU.yaml run-projections
+magic-ensemble: R library check failed: library("PEcAn.SIPNET") not available. Install it or activate the correct environment.
+[exit 1]
+
+$ ./magic-ensemble --config /tmp/nm-delta-test/cli/configs/NBS.yaml prepare-projections
+magic-ensemble: R library check failed: library("future") not available. Install it or activate the correct environment.
+[exit 1]
+
+$ ./magic-ensemble --config /tmp/nm-delta-test/cli/configs/NBS.yaml run-projections
+magic-ensemble: R library check failed: library("PEcAn.SIPNET") not available. Install it or activate the correct environment.
+[exit 1]
+
+$ ./magic-ensemble --config /tmp/nm-delta-test/cli/configs/SSP585.yaml prepare-projections
+magic-ensemble: R library check failed: library("future") not available. Install it or activate the correct environment.
+[exit 1]
+
+$ ./magic-ensemble --config /tmp/nm-delta-test/cli/configs/SSP585.yaml run-projections
+magic-ensemble: R library check failed: library("PEcAn.SIPNET") not available. Install it or activate the correct environment.
+[exit 1]
+
+$ ./magic-ensemble --config /tmp/nm-delta-test/cli/configs/inventory.yaml prepare-example-3
+magic-ensemble: R library check failed: library("future") not available. Install it or activate the correct environment.
+[exit 1]
+
+$ ./magic-ensemble --config /tmp/nm-delta-test/cli/configs/inventory.yaml run-ensembles
+magic-ensemble: R library check failed: library("PEcAn.all") not available. Install it or activate the correct environment.
+[exit 1]
+
+## S5b: the old header form, from the workflows checkout
+$ ./magic-ensemble prepare-projections --config projections.yaml
+magic-ensemble: Config file not found: {run-worktree}/projections.yaml
+[exit 1]
+
+## S6: adversarial edits to the dispatch map
+$ ./magic-ensemble --config /tmp/nm-delta-test/cli/configs/BAU_no_build_events.yaml prepare-projections
+magic-ensemble: step 'build-events' is marked slurm: true in the manifest but has no step_dispatch_configuration entry in your config ($TMP/configs/BAU_no_build_events.yaml). Add one (see workflow_manifest.yaml / magic-ensemble-DEVELOPERS.md) or the manifest cannot dispatch this step.
+[exit 1]
+
+$ ./magic-ensemble --config /tmp/nm-delta-test/cli/configs/BAU_no_run_model.yaml run-projections
+magic-ensemble: step 'run-model' is marked slurm: true in the manifest but has no step_dispatch_configuration entry in your config ($TMP/configs/BAU_no_run_model.yaml). Add one (see workflow_manifest.yaml / magic-ensemble-DEVELOPERS.md) or the manifest cannot dispatch this step.
+[exit 1]
+
+$ ./magic-ensemble --config /tmp/nm-delta-test/cli/configs/BAU_no_build_ic.yaml prepare-projections
+magic-ensemble: R library check failed: library("future") not available. Install it or activate the correct environment.
+[exit 1]
+
+$ ./magic-ensemble --config /tmp/nm-delta-test/cli/configs/BAU_no_build_ic.yaml run-projections
+magic-ensemble: R library check failed: library("PEcAn.SIPNET") not available. Install it or activate the correct environment.
+[exit 1]
+
+$ ./magic-ensemble --config /tmp/nm-delta-test/cli/configs/inventory_no_build_ic.yaml prepare-example-3
+magic-ensemble: step 'build-ic' is marked slurm: true in the manifest but has no step_dispatch_configuration entry in your config ($TMP/configs/inventory_no_build_ic.yaml). Add one (see workflow_manifest.yaml / magic-ensemble-DEVELOPERS.md) or the manifest cannot dispatch this step.
+[exit 1]
+
+$ ./magic-ensemble --config /tmp/nm-delta-test/cli/configs/inventory_no_set_up_runs.yaml run-ensembles
+magic-ensemble: step 'set-up-runs' is marked slurm: true in the manifest but has no step_dispatch_configuration entry in your config ($TMP/configs/inventory_no_set_up_runs.yaml). Add one (see workflow_manifest.yaml / magic-ensemble-DEVELOPERS.md) or the manifest cannot dispatch this step.
+[exit 1]
+
+## Every Rscript call the CLI made during these runs (stub log):
+      5 Rscript -e library("future")
+      1 Rscript -e library("PEcAn.all")
+      4 Rscript -e library("PEcAn.SIPNET")
+## Files created in the disposable run dirs:
+./BAU/prepare-projections_20261231_200308.log
+./BAU/prepare-projections_20261231_200309.log
+./BAU/run-projections_20261231_200308.log
+./BAU/run-projections_20261231_200309.log
+./BAU/run-projections_20261231_200310.log
+./inventory/prepare-example-3_20261231_200309.log
+./inventory/prepare-example-3_20261231_200310.log
+./inventory/run-ensembles_20261231_200309.log
+./inventory/run-ensembles_20261231_200310.log
+./NBS/prepare-projections_20261231_200308.log
+./NBS/run-projections_20261231_200308.log
+./SSP585/prepare-projections_20261231_200308.log
+./SSP585/run-projections_20261231_200309.log

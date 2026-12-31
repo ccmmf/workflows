@@ -1,0 +1,30 @@
+### S1: every YAML in the change parses with mikefarah yq v4.55.1
+PARSES  examples/projection/inventory-config.yaml
+PARSES  examples/projection/projection-config.yaml
+PARSES  examples/state_scale/delta_debug/BAU_1ens_nvme.yaml
+PARSES  examples/state_scale/delta_debug/NBS_1ens_nvme.yaml
+PARSES  examples/state_scale/delta_debug/SSP585_1ens_nvme.yaml
+PARSES  examples/state_scale/delta_queue/BAU.yaml
+PARSES  examples/state_scale/delta_queue/NBS.yaml
+PARSES  examples/state_scale/delta_queue/SSP585.yaml
+PARSES  examples/state_scale/delta_queue/inventory.yaml
+
+### S2: parsed data unchanged by the follow-up (f29ba76 -> HEAD, comments ignored)
+DATA-EQUAL  examples/state_scale/delta_queue/inventory.yaml
+   text lines changed: +5 -5
+DATA-EQUAL  examples/state_scale/delta_queue/BAU.yaml
+   text lines changed: +7 -6
+DATA-EQUAL  examples/state_scale/delta_queue/NBS.yaml
+   text lines changed: +7 -6
+DATA-EQUAL  examples/state_scale/delta_queue/SSP585.yaml
+   text lines changed: +7 -6
+DATA-EQUAL  examples/projection/inventory-config.yaml
+   text lines changed: +6 -0
+DATA-EQUAL  examples/projection/projection-config.yaml
+   text lines changed: +16 -0
+
+### S3: delta_debug/*_1ens_nvme.yaml and raw_notes.md byte-identical to #73 head ec3560d
+IDENTICAL  delta_debug/BAU_1ens_nvme.yaml  sha256=9c4d4832169f9ee3/9c4d4832169f9ee3  blob(here)=d267f7cc133487d7ffbfec151f68322a2455854a blob(ec3560d API)=d267f7cc133487d7ffbfec151f68322a2455854a
+IDENTICAL  delta_debug/NBS_1ens_nvme.yaml  sha256=4132ccb383599a12/4132ccb383599a12  blob(here)=3fd220aa0fa509e55999bc84b6df46b790758b07 blob(ec3560d API)=3fd220aa0fa509e55999bc84b6df46b790758b07
+IDENTICAL  delta_debug/SSP585_1ens_nvme.yaml  sha256=ef624d98788dbea9/ef624d98788dbea9  blob(here)=2504a5f13c31fdd98696b4abe9c1d373525b95ee blob(ec3560d API)=2504a5f13c31fdd98696b4abe9c1d373525b95ee
+IDENTICAL  raw_notes.md  sha256=a6fda51ce1b47d3c/a6fda51ce1b47d3c  blob(here)=ca8de29340f452653c41d36697535d48f2fb3f1a blob(ec3560d API)=ca8de29340f452653c41d36697535d48f2fb3f1a

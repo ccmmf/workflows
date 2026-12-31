@@ -1,0 +1,54 @@
+# S9: projection demo 'Known failure' header, checked with the real magic-ensemble + 00_stage_external_inputs.sh
+# Disposable invocation dir per variant with placeholder input files; Rscript is a stub that records each step's arguments instead of running R.
+
+================ variant: shipped  (paths.ncc_info_path=/fake/path, link_in_place.ncc_info_path=null)
+$ INVOCATION_CWD=$INV ./magic-ensemble prepare-projections --config $CFG/shipped.yaml
+magic-ensemble: prepare-projections step 1 of 4: workflow/00_stage_external_inputs.sh
+magic-ensemble: prepare-projections step 1 completed
+magic-ensemble: prepare-projections step 2 of 4: workflow/01_WRF_nc_to_clim.R
+magic-ensemble: prepare-projections step 2 completed
+magic-ensemble: prepare-projections step 3 of 4: workflow/02a_build_events.R
+magic-ensemble: prepare-projections step 3 completed
+magic-ensemble: prepare-projections step 4 of 4: workflow/06_xml_build_proj.R
+magic-ensemble: prepare-projections step 4 completed
+magic-ensemble: prepare-projections finished (4 steps)
+[exit 0]
+-- --ncc_path passed to build-events:
+   $INV/run-projections//fake/path
+-- does that path exist, and what is in it?
+   DOES NOT EXIST
+
+================ variant: workaround  (paths.ncc_info_path=data_raw/management/ncc/, link_in_place.ncc_info_path=ncc_shards/)
+$ INVOCATION_CWD=$INV ./magic-ensemble prepare-projections --config $CFG/workaround.yaml
+magic-ensemble: prepare-projections step 1 of 4: workflow/00_stage_external_inputs.sh
+00_stage_external_inputs: linking ncc_shards/ -> run-projections/data_raw/management/ncc/
+magic-ensemble: prepare-projections step 1 completed
+magic-ensemble: prepare-projections step 2 of 4: workflow/01_WRF_nc_to_clim.R
+magic-ensemble: prepare-projections step 2 completed
+magic-ensemble: prepare-projections step 3 of 4: workflow/02a_build_events.R
+magic-ensemble: prepare-projections step 3 completed
+magic-ensemble: prepare-projections step 4 of 4: workflow/06_xml_build_proj.R
+magic-ensemble: prepare-projections step 4 completed
+magic-ensemble: prepare-projections finished (4 steps)
+[exit 0]
+-- --ncc_path passed to build-events:
+   $INV/run-projections/data_raw/management/ncc/
+-- does that path exist, and what is in it?
+   exists -> $INV/ncc_shards; contents: part-0.parquet
+
+================ variant: paths_only  (paths.ncc_info_path=/data/ncc/v5, link_in_place.ncc_info_path=null)
+$ INVOCATION_CWD=$INV ./magic-ensemble prepare-projections --config $CFG/paths_only.yaml
+magic-ensemble: prepare-projections step 1 of 4: workflow/00_stage_external_inputs.sh
+magic-ensemble: prepare-projections step 1 completed
+magic-ensemble: prepare-projections step 2 of 4: workflow/01_WRF_nc_to_clim.R
+magic-ensemble: prepare-projections step 2 completed
+magic-ensemble: prepare-projections step 3 of 4: workflow/02a_build_events.R
+magic-ensemble: prepare-projections step 3 completed
+magic-ensemble: prepare-projections step 4 of 4: workflow/06_xml_build_proj.R
+magic-ensemble: prepare-projections step 4 completed
+magic-ensemble: prepare-projections finished (4 steps)
+[exit 0]
+-- --ncc_path passed to build-events:
+   $INV/run-projections//data/ncc/v5
+-- does that path exist, and what is in it?
+   DOES NOT EXIST
