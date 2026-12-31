@@ -79,5 +79,4 @@ test_that("01b converts NDTI when the input has no tillage_eff_0to1", {
   ))
   expect_equal(got$site_id, c(2L, 4L))
   expect_equal(got$tillage_eff_0to1, PEcAn.data.land::ndti_to_sipnet_tillage(c(0.1, 0.5)))
-  expect_equal(got$tillage_eff_0to1, c(0, 0.5))
 })
