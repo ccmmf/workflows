@@ -1,0 +1,35 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.1.4     ✔ readr     2.1.5
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.1     ✔ tibble    3.3.1
+✔ lubridate 1.9.4     ✔ tidyr     1.3.2
+✔ purrr     1.2.1     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+2026-12-31 19:38:38.701803 INFO   [console] : 
+   Getting estimated soil carbon from SoilGrids 250m 
+2026-12-31 19:38:38.720393 INFO   [console] : 
+   using existing soil C file 
+   /tmp/nm-icwood-JHFz/runs/head_1b/cache/soilgrids_soilC_data.csv 
+2026-12-31 19:38:38.722182 INFO   [console] : Soil moisture 
+2026-12-31 19:38:38.723348 INFO   [console] : 
+   using existing soil moisture file 
+   /tmp/nm-icwood-JHFz/runs/head_1b/cache/sm.csv 
+2026-12-31 19:38:38.724974 INFO   [console] : LAI 
+2026-12-31 19:38:38.726001 INFO   [console] : 
+   using existing LAI file 
+   /tmp/nm-icwood-JHFz/runs/head_1b/cache/LAI_bysite.csv 
+2026-12-31 19:38:38.727546 INFO   [console] : 
+   Aboveground biomass from LandTrendr 
+2026-12-31 19:38:38.729619 INFO   [console] : 
+   using existing LandTrendr AGB file 
+   /tmp/nm-icwood-JHFz/runs/head_1b/cache/aboveground_biomass_landtrendr.csv 
+2026-12-31 19:38:38.731122 INFO   [console] : Building IC files 
+2026-12-31 19:38:38.91712 DEBUG  [console] : 
+   Not writing these nonstandard variables to the IC files: AbvGrndBiomass, 
+   SLA, leaf_carbon_fraction, wood_carbon_fraction 
+2026-12-31 19:38:39.160551 INFO   [console] : 
+   IC files written to /tmp/nm-icwood-JHFz/runs/head_1b/IC_files 
+2026-12-31 19:38:39.161016 INFO   [console] : Done 

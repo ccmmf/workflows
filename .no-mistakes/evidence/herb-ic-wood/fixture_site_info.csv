@@ -1,0 +1,5 @@
+"field_id","id","lat","lon","site.pft","name"
+"9000001","woodyBigMap",38.5,-121.5,"grass","woodyBigMap"
+"9000002","grassTinyMap",37.2,-120.8,"grass","grassTinyMap"
+"9000003","mixedMap",36.9,-120.1,"grass","mixedMap"
+"9000004","laiMissing",38.1,-121.9,"grass","laiMissing"

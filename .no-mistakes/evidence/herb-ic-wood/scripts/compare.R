@@ -1,30 +1,52 @@
-args <- commandArgs(TRUE); a <- args[1]; b <- args[2]
-fa <- sort(list.files(a, recursive = TRUE, pattern = "\\.nc$"))
-fb <- sort(list.files(b, recursive = TRUE, pattern = "\\.nc$"))
-stopifnot(identical(fa, fb))
-rd <- function(p) { nc <- ncdf4::nc_open(p); on.exit(ncdf4::nc_close(nc))
-  sapply(names(nc$var), function(v) ncdf4::ncvar_get(nc, v)) }
-rows <- lapply(fa, function(f) {
-  va <- rd(file.path(a, f)); vb <- rd(file.path(b, f))
-  stopifnot(identical(names(va), names(vb)))
-  diffvars <- names(va)[!mapply(identical, va, vb)]
-  data.frame(file = f,
-    bytes_identical = unname(tools::md5sum(file.path(a, f)) == tools::md5sum(file.path(b, f))),
-    changed_vars = paste(diffvars, collapse = ","),
-    map_AbvGrndWood = va[["AbvGrndWood"]], leaf_C = va[["leaf_carbon_content"]],
-    base_wood = va[["wood_carbon_content"]], target_wood = vb[["wood_carbon_content"]],
-    LAI = vb[["LAI"]])
-})
-d <- do.call(rbind, rows)
-d$site <- sub("/.*", "", d$file)
-d$hit <- d$leaf_C > 0 & d$leaf_C >= d$map_AbvGrndWood
-write.csv(d, args[3], row.names = FALSE)
-cat("files:", nrow(d), " byte-identical:", sum(d$bytes_identical), " differ:", sum(!d$bytes_identical), "\n")
-cat("vars changed in differing files:", unique(d$changed_vars[!d$bytes_identical]), "\n")
-cat("differing files == draws where leaf C >= map C (leaf>0):", identical(!d$bytes_identical, d$hit), "\n")
-cat("base wood in hit draws all 0:", all(d$base_wood[d$hit] == 0), "\n")
-cat("target wood == AbvGrndWood in hit draws:", identical(d$target_wood[d$hit], d$map_AbvGrndWood[d$hit]), "\n")
-cat("min target wood in hit draws (kg C m-2):", min(d$target_wood[d$hit]), "\n")
-print(aggregate(cbind(hit, changed = !bytes_identical) ~ site, d, sum))
-s <- d[d$site == "annual_crop", ]
-cat("annual_crop: all wood 0 & leaf 0 & LAI 0 in both:", all(s$base_wood == 0 & s$target_wood == 0 & s$leaf_C == 0 & s$LAI == 0), "\n")
+# Compare IC netCDFs written by the base vs head example IC builds.
+# Oracle (from the PR #89 / follow-up intent, not from the helper):
+#   hit draw = leaf C > 0 and leaf C >= AbvGrndWood (map C)
+#   head wood == map C in hit draws; base wood == 0 there
+#   non-hit draws and every other variable: byte-identical values to base
+args <- commandArgs(trailingOnly = TRUE)
+base <- args[[1]]; head <- args[[2]]; label <- args[[3]]
+read_ic <- function(dir) {
+  fs <- sort(list.files(file.path(dir, "IC_files"), pattern = "\\.nc$", recursive = TRUE, full.names = TRUE))
+  do.call(rbind, lapply(fs, function(f) {
+    nc <- ncdf4::nc_open(f); on.exit(ncdf4::nc_close(nc))
+    v <- sapply(names(nc$var), function(n) as.numeric(ncdf4::ncvar_get(nc, n)))
+    data.frame(file = sub(".*/IC_files/", "", f), t(v), check.names = FALSE)
+  }))
+}
+b <- read_ic(base); h <- read_ic(head)
+stopifnot(identical(b$file, h$file), identical(names(b), names(h)))
+vars <- setdiff(names(b), "file")
+cat("==", label, ":", nrow(h), "IC files, variables:", paste(vars, collapse = ", "), "\n")
+changed_vars <- vars[!vapply(vars, function(v) identical(b[[v]], h[[v]]), logical(1))]
+cat("variables that differ base vs head:", if (length(changed_vars)) paste(changed_vars, collapse = ", ") else "<none>", "\n")
+leaf <- h$leaf_carbon_content; map <- h$AbvGrndWood
+hit <- !is.na(leaf) & !is.na(map) & leaf > 0 & leaf >= map
+diff_draw <- !mapply(identical, b$wood_carbon_content, h$wood_carbon_content)
+site <- sub("/.*", "", h$file)
+print(data.frame(table(site, hit = ifelse(hit, "leaf>=map", "leaf<map/NA"))) |> subset(Freq > 0), row.names = FALSE)
+checks <- c(
+  only_wood_differs = identical(changed_vars, "wood_carbon_content") || length(changed_vars) == 0,
+  some_draws_hit = any(hit),
+  some_draws_not_hit = any(!hit),
+  changed_draws_are_exactly_hit_draws = identical(diff_draw, hit),
+  base_wood_zero_in_hit = all(b$wood_carbon_content[hit] == 0),
+  head_wood_equals_map_in_hit = identical(h$wood_carbon_content[hit], map[hit]),
+  head_wood_positive_in_hit = all(h$wood_carbon_content[hit] > 0),
+  nonhit_wood_unchanged = identical(b$wood_carbon_content[!hit], h$wood_carbon_content[!hit]),
+  leaf_unchanged = identical(b$leaf_carbon_content, h$leaf_carbon_content),
+  map_unchanged = identical(b$AbvGrndWood, h$AbvGrndWood)
+)
+ex <- head(which(hit), 3)
+cat("sample hit draws (file, leaf C, map C, base wood -> head wood):\n")
+print(data.frame(file = h$file[ex], leaf = leaf[ex], map_C = map[ex], base_wood = b$wood_carbon_content[ex], head_wood = h$wood_carbon_content[ex]), row.names = FALSE)
+ex2 <- head(which(!hit & !is.na(leaf)), 2)
+cat("sample non-hit draws:\n")
+print(data.frame(file = h$file[ex2], leaf = leaf[ex2], map_C = map[ex2], base_wood = b$wood_carbon_content[ex2], head_wood = h$wood_carbon_content[ex2]), row.names = FALSE)
+im_b <- read.csv(file.path(base, "cache", "IC_means.csv")); im_h <- read.csv(file.path(head, "cache", "IC_means.csv"))
+checks["IC_means_identical"] <- identical(im_b, im_h)
+na_site <- site == "laiMissing"
+if (any(na_site)) {
+  cat("laiMissing site wood (base | head):", head(b$wood_carbon_content[na_site], 3), "|", head(h$wood_carbon_content[na_site], 3), "\n")
+}
+print(checks)
+if (!all(checks)) { cat("RESULT: FAIL\n"); quit(status = 1) } else cat("RESULT: PASS\n")

@@ -1,0 +1,74 @@
+# Example IC builds: base f0c199f vs head b33214b on synthetic caches (4 sites x 20 draws)
+# invoked as magic-ensemble run_script does: (cd REPO_ROOT && Rscript REPO_ROOT/examples/<ex>/02_ic_build.R --flags)
+
+== example 1b : 80 IC files, variables: LAI, SoilMoistFrac, soil_organic_carbon_content, AbvGrndWood, leaf_carbon_content, wood_carbon_content 
+variables that differ base vs head: wood_carbon_content 
+         site         hit Freq
+   laiMissing leaf<map/NA   20
+     mixedMap leaf<map/NA    8
+  woodyBigMap leaf<map/NA   20
+ grassTinyMap   leaf>=map   20
+     mixedMap   leaf>=map   12
+sample hit draws (file, leaf C, map C, base wood -> head wood):
+                                    file       leaf       map_C base_wood
+  grassTinyMap/IC_site_grassTinyMap_1.nc 0.04196841 0.002165827         0
+ grassTinyMap/IC_site_grassTinyMap_10.nc 0.02742741 0.002021097         0
+ grassTinyMap/IC_site_grassTinyMap_11.nc 0.05958138 0.002036079         0
+   head_wood
+ 0.002165827
+ 0.002021097
+ 0.002036079
+sample non-hit draws:
+                            file       leaf      map_C  base_wood  head_wood
+ mixedMap/IC_site_mixedMap_12.nc 0.01445815 0.05752462 0.04306647 0.04306647
+ mixedMap/IC_site_mixedMap_14.nc 0.02459136 0.06871121 0.04411986 0.04411986
+laiMissing site wood (base | head): NA NA NA | NA NA NA 
+                  only_wood_differs                      some_draws_hit 
+                               TRUE                                TRUE 
+                 some_draws_not_hit changed_draws_are_exactly_hit_draws 
+                               TRUE                                TRUE 
+              base_wood_zero_in_hit         head_wood_equals_map_in_hit 
+                               TRUE                                TRUE 
+          head_wood_positive_in_hit               nonhit_wood_unchanged 
+                               TRUE                                TRUE 
+                     leaf_unchanged                       map_unchanged 
+                               TRUE                                TRUE 
+                 IC_means_identical 
+                               TRUE 
+RESULT: PASS
+
+== example 2a : 80 IC files, variables: LAI, SoilMoistFrac, soil_organic_carbon_content, AbvGrndWood, leaf_carbon_content, wood_carbon_content 
+variables that differ base vs head: wood_carbon_content 
+         site         hit Freq
+   laiMissing leaf<map/NA   20
+     mixedMap leaf<map/NA   13
+  woodyBigMap leaf<map/NA   20
+ grassTinyMap   leaf>=map   20
+     mixedMap   leaf>=map    7
+sample hit draws (file, leaf C, map C, base wood -> head wood):
+                                    file       leaf        map_C base_wood
+  grassTinyMap/IC_site_grassTinyMap_1.nc 0.04533370 0.0016928553         0
+ grassTinyMap/IC_site_grassTinyMap_10.nc 0.03752760 0.0036298157         0
+ grassTinyMap/IC_site_grassTinyMap_11.nc 0.03391091 0.0004484198         0
+    head_wood
+ 0.0016928553
+ 0.0036298157
+ 0.0004484198
+sample non-hit draws:
+                                file leaf      map_C  base_wood  head_wood
+  laiMissing/IC_site_laiMissing_1.nc    0 0.01449472 0.01449472 0.01449472
+ laiMissing/IC_site_laiMissing_10.nc    0 0.02440795 0.02440795 0.02440795
+laiMissing site wood (base | head): 0.01449472 0.02440795 0.02090447 | 0.01449472 0.02440795 0.02090447 
+                  only_wood_differs                      some_draws_hit 
+                               TRUE                                TRUE 
+                 some_draws_not_hit changed_draws_are_exactly_hit_draws 
+                               TRUE                                TRUE 
+              base_wood_zero_in_hit         head_wood_equals_map_in_hit 
+                               TRUE                                TRUE 
+          head_wood_positive_in_hit               nonhit_wood_unchanged 
+                               TRUE                                TRUE 
+                     leaf_unchanged                       map_unchanged 
+                               TRUE                                TRUE 
+                 IC_means_identical 
+                               TRUE 
+RESULT: PASS

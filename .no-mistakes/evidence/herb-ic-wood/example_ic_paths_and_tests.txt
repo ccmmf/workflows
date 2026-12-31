@@ -1,0 +1,17 @@
+# Helper path resolution: unrelated cwd and shebang from the example folder, compared to the repo-root run
+cwd_1b : files 80  identical to head run: TRUE 
+shebang_1b : files 80  identical to head run: TRUE 
+cwd_2a : files 80  identical to head run: TRUE 
+shebang_2a : files 80  identical to head run: TRUE 
+
+# Adversarial: 1b script copied outside the repo (helper unreachable)
+exit=1
+Error in file(filename, "r", encoding = encoding) : 
+  cannot open the connection
+Calls: source -> file
+IC_files written: none
+
+# Rscript -e 'testthat::test_dir("tools/ic_prep/tests")'
+wood_carbon_from_map: ......................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
