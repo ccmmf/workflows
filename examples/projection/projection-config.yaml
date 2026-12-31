@@ -1,7 +1,7 @@
 # Example user-facing config for magic-ensemble.
 # Run with:
-#   ./magic-ensemble prepare-example-2a --config projections.yaml
-#   ./magic-ensemble run-ensembles      --config projections.yaml
+#   ./magic-ensemble prepare-projections --config examples/projection/projection-config.yaml
+#   ./magic-ensemble run-projections     --config examples/projection/projection-config.yaml
 #
 # This file overrides settings in the workflow manifest;
 # Each key here must exactly match the manifest key that it overrides.

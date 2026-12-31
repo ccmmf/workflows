@@ -1,7 +1,7 @@
 # User-facing config for magic-ensemble.
 # Run with:
-#   ./magic-ensemble prepare-example-3a --config inventory-config.yaml
-#   ./magic-ensemble run-ensembles --config inventory-config.yaml
+#   ./magic-ensemble prepare-example-3 --config inventory.yaml
+#   ./magic-ensemble run-ensembles --config inventory.yaml
 #
 # This file overrides settings in the workflow manifest;
 # Each key here must exactly match the manifest key that it overrides.
