@@ -1,0 +1,28 @@
+### A. FIXED 01b (e664b6c), local env where PEcAn.data.land does NOT export ndti_to_sipnet_tillage
+### Input HAS tillage_eff_0to1, v1 column names; includes rows that must be filtered (ndti<0, NA date, Inf ndti, site 99 not in site_info)
+ndti_to_sipnet_tillage exported: FALSE 
+tillage input rows:
+  event_type parcel_id  OGMn_date pct_ndti_change tillage_eff_0to1
+1    tillage         2 2016-02-01              10              0.1
+2    tillage         4 2016-02-01              50              0.2
+3    tillage         6 2016-03-01              80              0.3
+4    tillage         4 2016-04-01              -5              0.9
+5    tillage         2       <NA>              40              0.4
+6    tillage        99 2016-02-01              60              0.6
+7    tillage         6 2016-05-01             Inf              0.7
+$ Rscript 01b-clean-other-events.R --site_info_path=... --harvest_dir=... --planting_dir=... --tillage_dir=... --pheno_dir=... --outdir=...
+Writing harvest output
+Writing planting output
+Writing tillage output
+Writing phenology output
+01b exit=0
+tillage.parquet output:
+  event_type site_id       date tillage_eff_0to1
+1    tillage       2 2016-02-01              0.1
+2    tillage       4 2016-02-01              0.2
+3    tillage       6 2016-03-01              0.3
+'data.frame':	3 obs. of  4 variables:
+ $ event_type      : chr  "tillage" "tillage" "tillage"
+ $ site_id         : int  2 4 6
+ $ date            : Date, format: "2016-02-01" "2016-02-01" ...
+ $ tillage_eff_0to1: num  0.1 0.2 0.3

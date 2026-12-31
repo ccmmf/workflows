@@ -1,0 +1,14 @@
+# Fixed 01b (e664b6c), with disposable lib holding current PEcAn.data.land that exports ndti_to_sipnet_tillage (R_LIBS=/tmp/nm-rlib-amFg)
+$ Rscript -e 'testthat::test_dir("tools/event_prep/tests")'
+✔ | F W  S  OK | Context
+
+⠏ |          0 | 01b-tillage                                                    
+⠋ |          1 | 01b-tillage                                                    
+⠼ |          5 | 01b-tillage                                                    
+✔ |          8 | 01b-tillage [2.1s]
+
+══ Results ═════════════════════════════════════════════════════════════════════
+Duration: 2.1 s
+
+[ FAIL 0 | WARN 0 | SKIP 0 | PASS 8 ]
+exit=0

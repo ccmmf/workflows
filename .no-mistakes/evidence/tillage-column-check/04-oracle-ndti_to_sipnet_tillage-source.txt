@@ -1,0 +1,18 @@
+{
+    if (!is.numeric(no_till_threshold) || length(no_till_threshold) != 
+        1) {
+        PEcAn.logger::logger.severe("no_till_threshold must be a single numeric value.")
+    }
+    if (!is.numeric(slope) || length(slope) != 1 || slope < 0) {
+        PEcAn.logger::logger.severe("slope must be a single non-negative numeric value; got ", 
+            slope, ".")
+    }
+    delta_ndti <- as.numeric(delta_ndti)
+    if (any(delta_ndti < 0, na.rm = TRUE)) {
+        PEcAn.logger::logger.warn("Negative delta_ndti values detected; these will be treated as no-till.")
+    }
+    tillage_eff <- pmin(pmax((delta_ndti - no_till_threshold) * 
+        slope, 0), 1)
+    tillage_eff[is.na(delta_ndti)] <- NA_real_
+    tillage_eff
+}

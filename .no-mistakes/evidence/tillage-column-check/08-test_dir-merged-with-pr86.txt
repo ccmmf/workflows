@@ -1,0 +1,35 @@
+# Merged tree (PR #86 c5491e7 + this change), both test files, local env (ndti_to_sipnet_tillage NOT exported)
+$ Rscript -e 'testthat::test_dir("tools/event_prep/tests")'
+✔ | F W  S  OK | Context
+
+✔ |      1   4 | 01b-tillage [1.2s]
+
+✔ |      1 380 | combine_same_day_harvests
+
+══ Results ═════════════════════════════════════════════════════════════════════
+Duration: 1.8 s
+
+── Skipped tests (2) ───────────────────────────────────────────────────────────
+• PEcAn.data.land::ndti_to_sipnet_tillage() not available (2):
+  'test-01b-tillage.R:75:3', 'test-combine_same_day_harvests.R:129:3'
+
+[ FAIL 0 | WARN 0 | SKIP 2 | PASS 384 ]
+exit=0
+
+# Same merged tree, with disposable lib exporting ndti_to_sipnet_tillage
+✔ | F W  S  OK | Context
+
+✔ |          8 | 01b-tillage [2.2s]
+
+   events_json does not conform to schema: 
+   ~/tmp-istio/RtmpzNjJ7U/file4d17453b11c24/events.json; <root>: 
+   must be object; /0: must have required property 'pecan_events_version'; 
+   <root>: must match exactly one schema in oneOf 
+
+✔ |        386 | combine_same_day_harvests [1.8s]
+
+══ Results ═════════════════════════════════════════════════════════════════════
+Duration: 4.0 s
+
+[ FAIL 0 | WARN 0 | SKIP 0 | PASS 394 ]
+exit=0

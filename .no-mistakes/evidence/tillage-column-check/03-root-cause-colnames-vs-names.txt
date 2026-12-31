@@ -1,0 +1,8 @@
+arrow 21.0.0.1 
+class(open_dataset): FileSystemDataset 
+colnames(open_dataset): c("event_type", "parcel_id", "date", "ndti_pct_change", "tillage_eff_0to1" ) 
+class(query): arrow_dplyr_query 
+colnames(query): NULL 
+names(query): c("event_type", "site_id", "date", "ndti_pct_change", "tillage_eff_0to1" ) 
+old check  '"tillage_eff_0to1" %in% colnames(q)': FALSE 
+fixed check '"tillage_eff_0to1" %in% names(q)': TRUE 

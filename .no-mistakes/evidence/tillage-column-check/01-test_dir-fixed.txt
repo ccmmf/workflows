@@ -1,0 +1,18 @@
+$ git rev-parse --short HEAD
+e664b6c
+$ Rscript -e 'testthat::test_dir("tools/event_prep/tests")'
+✔ | F W  S  OK | Context
+
+⠏ |          0 | 01b-tillage                                                    
+⠋ |          1 | 01b-tillage                                                    
+✔ |      1   4 | 01b-tillage [1.2s]
+
+══ Results ═════════════════════════════════════════════════════════════════════
+Duration: 1.2 s
+
+── Skipped tests (1) ───────────────────────────────────────────────────────────
+• PEcAn.data.land::ndti_to_sipnet_tillage() not available (1):
+  'test-01b-tillage.R:75:3'
+
+[ FAIL 0 | WARN 0 | SKIP 1 | PASS 4 ]
+exit=0

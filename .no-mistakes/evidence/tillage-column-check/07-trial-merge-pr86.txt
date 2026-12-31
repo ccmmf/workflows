@@ -1,0 +1,29 @@
+# Trial 3-way merge of 01b: PR #86 head c5491e7 vs this change e664b6c, base f0c199f
+$ git merge-file -p ours86.R base.R theirs.R
+merge-file exit=0 (0 = no conflicts)
+$ diff base.R merged-01b.R
+6c6,7
+< # outside the simulation date range, filtering to target sites.
+---
+> # outside the simulation date range, filtering to target sites, and combining
+> # same-day harvests into one sequential harvest (combine_same_day_harvests.R).
+57a59,66
+> # Helpers live next to this script; find it from the --file= argument that
+> # Rscript and callr::rscript pass, whatever the working directory.
+> this_file <- function() {
+>   cmd_args <- commandArgs(trailingOnly = FALSE)
+>   normalizePath(sub("^--file=", "", grep("^--file=", cmd_args, value = TRUE)))
+> }
+> source(file.path(dirname(this_file()), "combine_same_day_harvests.R"))
+> 
+103a113,117
+>   dplyr::collect() |>
+>   # SIPNET adds the fractions of same-day harvests against the start-of-day
+>   # pools, so a cut and a stand termination on one date would remove more than
+>   # the plant holds. Apply them in sequence as one harvest instead.
+>   combine_same_day_harvests() |>
+174c188,189
+< if (!"tillage_eff_0to1" %in% colnames(tillage)) {
+---
+> # names(), not colnames(): colnames() of an arrow query is NULL
+> if (!"tillage_eff_0to1" %in% names(tillage)) {
