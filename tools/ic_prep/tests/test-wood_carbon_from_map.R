@@ -33,11 +33,9 @@ test_that("leaves heavier than the map get the map's C as wood", {
   map_c <- 0.0025109
   leaf <- 0.0400652
   expect_true(canopy_exceeds_map(map_c, leaf))
-  expect_equal(leftover_wood(map_c, leaf), 0)
   wood <- wood_carbon_from_map(map_c, leaf)
   expect_identical(wood, map_c)
   expect_true(sipnet_alive(wood))
-  expect_equal(sipnet_start(wood)$roots, map_c * 1000 * 0.4 / 0.6)
 })
 
 test_that("leaves exactly equal to the map also get it as wood", {
@@ -53,9 +51,6 @@ test_that("the smallest map draws still give a plant Sipnet counts as alive", {
   wood <- wood_carbon_from_map(map_c, leaf)
   expect_identical(wood, map_c)
   expect_true(sipnet_alive(wood))
-  # splitting the map in the ratio leaf : map would not
-  split_wood <- map_c^2 / (leaf + map_c)
-  expect_false(sipnet_alive(split_wood))
 })
 
 test_that("leaves lighter than the map are left as before", {

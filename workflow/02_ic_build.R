@@ -460,17 +460,6 @@ ic_samples <- initial_condition_estimated |>
     )
   )
 
-map_wood <- canopy_exceeds_map(
-  ic_samples$AbvGrndWood, ic_samples$leaf_carbon_content
-)
-if (any(map_wood)) {
-  PEcAn.logger::logger.info(
-    "LAI based leaf C was at least the map's aboveground C in", sum(map_wood),
-    "IC draws at", dplyr::n_distinct(ic_samples$site_id[map_wood]),
-    "sites; took the map's C as their wood"
-  )
-}
-
 if ("soil_c_to_n" %in% additional_params$varname) {
   ic_samples$soil_organic_nitrogen_content <-
     ic_samples$soil_organic_carbon_content / ic_samples$soil_c_to_n
