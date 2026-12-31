@@ -1,0 +1,15 @@
+### HEAD 65cd110: Rscript -e testthat::test_file("tools/event_prep/tests/test-01c-fert-ncc.R")
+01c-fert-ncc: .................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+                                                             test nb failed
+1     01c writes fertilization events when there is no NCC folder  5      0
+2 01c writes compost events when there is no fertilization folder  5      0
+3   01c combines fertilization and compost events when both exist  5      0
+4          01c still stops when neither folder has parquet shards  2      0
+  skipped error
+1   FALSE FALSE
+2   FALSE FALSE
+3   FALSE FALSE
+4   FALSE FALSE
+exit status: 0

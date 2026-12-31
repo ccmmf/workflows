@@ -1,0 +1,15 @@
+### documented run command from repo root
+✔ | F W  S  OK | Context
+
+⠏ |          0 | 01c-fert-ncc                                                   
+⠋ |          1 | 01c-fert-ncc                                                   
+⠴ |          6 | 01c-fert-ncc                                                   
+⠋ |         11 | 01c-fert-ncc                                                   
+⠴ |         16 | 01c-fert-ncc                                                   
+✔ |         17 | 01c-fert-ncc [2.6s]
+
+══ Results ═════════════════════════════════════════════════════════════════════
+Duration: 2.6 s
+
+[ FAIL 0 | WARN 0 | SKIP 0 | PASS 17 ]
+exit status: 0

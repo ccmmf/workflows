@@ -1,0 +1,140 @@
+### fert-only-no-ncc-folder [head]  fert_path=in/fert_ens  ncc_path=in/ncc_missing
+  | [1] 0
+  | [1] 2
+  exit status: 0
+  > partitions: event_member_id=ens_002 
+  >   site_id       date nh4_n_kg_m2 no3_n_kg_m2 org_c_kg_m2 org_n_kg_m2
+  > 1       2 2016-04-01       0.001           0           0           0
+  > 2       4 2016-05-01       0.002           0           0           0
+  >   event_member_id
+  > 1         ens_002
+  > 2         ens_002
+
+### fert-only-no-ncc-folder [base]  fert_path=in/fert_ens  ncc_path=in/ncc_missing
+  | Error: IOError: Cannot list directory '/tmp/drive01c.W1Ho/run/in/ncc_missing'. Detail: [errno 2] No such file or directory
+  | Execution halted
+  exit status: 1
+
+### ncc-only-no-fert-folder [head]  fert_path=in/fert_missing  ncc_path=in/ncc_noens
+  | [1] 0
+  | [1] 2
+  exit status: 0
+  > partitions: event_member_id=ens_001 
+  >   site_id       date nh4_n_kg_m2 no3_n_kg_m2 org_c_kg_m2 org_n_kg_m2
+  > 1       2 2016-04-01           0           0         0.1        0.01
+  > 2       4 2016-05-01           0           0         0.2        0.02
+  >   event_member_id
+  > 1         ens_001
+  > 2         ens_001
+
+### ncc-only-no-fert-folder [base]  fert_path=in/fert_missing  ncc_path=in/ncc_noens
+  | Error: IOError: Cannot list directory '/tmp/drive01c.W1Ho/run/in/fert_missing'. Detail: [errno 2] No such file or directory
+  | Execution halted
+  exit status: 1
+
+### fert-only-fake-ncc-path [head]  fert_path=in/fert_ens  ncc_path=/fake/path
+  | [1] 0
+  | [1] 2
+  exit status: 0
+  > partitions: event_member_id=ens_002 
+  >   site_id       date nh4_n_kg_m2 no3_n_kg_m2 org_c_kg_m2 org_n_kg_m2
+  > 1       2 2016-04-01       0.001           0           0           0
+  > 2       4 2016-05-01       0.002           0           0           0
+  >   event_member_id
+  > 1         ens_002
+  > 2         ens_002
+
+### fert-only-fake-ncc-path [base]  fert_path=in/fert_ens  ncc_path=/fake/path
+  | Error: IOError: Cannot list directory '/fake/path'. Detail: [errno 2] No such file or directory
+  | Execution halted
+  exit status: 1
+
+### fert-noens-empty-ncc-dir [head]  fert_path=in/fert_noens  ncc_path=in/ncc_empty
+  | [1] 0
+  | [1] 2
+  exit status: 0
+  > partitions: event_member_id=ens_001 
+  >   site_id       date nh4_n_kg_m2 no3_n_kg_m2 org_c_kg_m2 org_n_kg_m2
+  > 1       2 2016-04-01       0.001           0           0           0
+  > 2       4 2016-05-01       0.002           0           0           0
+  >   event_member_id
+  > 1         ens_001
+  > 2         ens_001
+
+### both-fertens-nccnoens [head]  fert_path=in/fert_ens  ncc_path=in/ncc_noens
+  | [1] 0
+  | [1] 4
+  exit status: 0
+  > partitions: event_member_id=ens_001 event_member_id=ens_002 
+  >   site_id       date nh4_n_kg_m2 no3_n_kg_m2 org_c_kg_m2 org_n_kg_m2
+  > 1       2 2016-04-01       0.000           0         0.1        0.01
+  > 2       4 2016-05-01       0.000           0         0.2        0.02
+  > 3       2 2016-04-01       0.001           0         0.0        0.00
+  > 4       4 2016-05-01       0.002           0         0.0        0.00
+  >   event_member_id
+  > 1         ens_001
+  > 2         ens_001
+  > 3         ens_002
+  > 4         ens_002
+
+### both-fertens-nccnoens [base]  fert_path=in/fert_ens  ncc_path=in/ncc_noens
+  | [1] 0
+  | [1] 4
+  exit status: 0
+  > partitions: event_member_id=ens_001 event_member_id=ens_002 
+  >   site_id       date nh4_n_kg_m2 no3_n_kg_m2 org_c_kg_m2 org_n_kg_m2
+  > 1       2 2016-04-01       0.000           0         0.1        0.01
+  > 2       4 2016-05-01       0.000           0         0.2        0.02
+  > 3       2 2016-04-01       0.001           0         0.0        0.00
+  > 4       4 2016-05-01       0.002           0         0.0        0.00
+  >   event_member_id
+  > 1         ens_001
+  > 2         ens_001
+  > 3         ens_002
+  > 4         ens_002
+
+### both-fertnoens-nccens [head]  fert_path=in/fert_noens  ncc_path=in/ncc_ens
+  | [1] 0
+  | [1] 4
+  exit status: 0
+  > partitions: event_member_id=ens_001 event_member_id=ens_003 
+  >   site_id       date nh4_n_kg_m2 no3_n_kg_m2 org_c_kg_m2 org_n_kg_m2
+  > 1       2 2016-04-01       0.001           0         0.0        0.00
+  > 2       4 2016-05-01       0.002           0         0.0        0.00
+  > 3       2 2016-04-01       0.000           0         0.1        0.01
+  > 4       4 2016-05-01       0.000           0         0.2        0.02
+  >   event_member_id
+  > 1         ens_001
+  > 2         ens_001
+  > 3         ens_003
+  > 4         ens_003
+
+### both-fertnoens-nccens [base]  fert_path=in/fert_noens  ncc_path=in/ncc_ens
+  | [1] 0
+  | [1] 4
+  exit status: 0
+  > partitions: event_member_id=ens_001 event_member_id=ens_003 
+  >   site_id       date nh4_n_kg_m2 no3_n_kg_m2 org_c_kg_m2 org_n_kg_m2
+  > 1       2 2016-04-01       0.001           0         0.0        0.00
+  > 2       4 2016-05-01       0.002           0         0.0        0.00
+  > 3       2 2016-04-01       0.000           0         0.1        0.01
+  > 4       4 2016-05-01       0.000           0         0.2        0.02
+  >   event_member_id
+  > 1         ens_001
+  > 2         ens_001
+  > 3         ens_003
+  > 4         ens_003
+
+### neither-missing-folders [head]  fert_path=in/fert_missing  ncc_path=in/ncc_missing
+  | Error: No fertilization or compost parquet shards found at /tmp/drive01c.W1Ho/run/in/fert_missing or /tmp/drive01c.W1Ho/run/in/ncc_missing
+  | Execution halted
+  exit status: 1
+
+### neither-empty-ncc-dir [head]  fert_path=in/fert_missing  ncc_path=in/ncc_empty
+  | Error: No fertilization or compost parquet shards found at /tmp/drive01c.W1Ho/run/in/fert_missing or /tmp/drive01c.W1Ho/run/in/ncc_empty
+  | Execution halted
+  exit status: 1
+
+### both-inputs output equality, HEAD vs base (cleaning rules unchanged)
+both-fertens-nccnoens : identical columns = TRUE | identical column types = TRUE | identical rows = TRUE | partitions head = event_member_id=ens_001,event_member_id=ens_002 base = event_member_id=ens_001,event_member_id=ens_002 
+both-fertnoens-nccens : identical columns = TRUE | identical column types = TRUE | identical rows = TRUE | partitions head = event_member_id=ens_001,event_member_id=ens_003 base = event_member_id=ens_001,event_member_id=ens_003 

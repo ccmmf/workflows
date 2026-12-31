@@ -1,0 +1,64 @@
+### base f0c199f script with the same new test file (expected: fert only and NCC only fail)
+01c-fert-ncc: 123456789a.......
+
+══ Failed ══════════════════════════════════════════════════════════════════════
+── 1. Failure ('test-01c-fert-ncc.R:61:3'): 01c writes fertilization events when
+Error: IOError: Cannot list directory '~/tmp-istio/Rtmpo0Txk6/filefca6413821255/ncc'. Detail: [errno 2] No such file or directory
+Execution halted is not NULL
+
+`actual` is an integer vector (1)
+`expected` is NULL
+
+── 2. Failure ('test-01c-fert-ncc.R:62:3'): 01c writes fertilization events when
+res$got$site_id not equal to c(2L, 4L).
+target is NULL, current is numeric
+
+── 3. Failure ('test-01c-fert-ncc.R:63:3'): 01c writes fertilization events when
+res$got$date not equal to c("2016-04-01", "2016-05-01").
+target is NULL, current is character
+
+── 4. Failure ('test-01c-fert-ncc.R:64:3'): 01c writes fertilization events when
+res$got$nh4_n_kg_m2 not equal to c(0.001, 0.002).
+target is NULL, current is numeric
+
+── 5. Failure ('test-01c-fert-ncc.R:65:3'): 01c writes fertilization events when
+res$got$event_member_id not equal to c("ens_002", "ens_002").
+target is NULL, current is character
+
+── 6. Failure ('test-01c-fert-ncc.R:71:3'): 01c writes compost events when there
+Error: IOError: Cannot list directory '~/tmp-istio/Rtmpo0Txk6/filefca6423b53515/fert'. Detail: [errno 2] No such file or directory
+Execution halted is not NULL
+
+`actual` is an integer vector (1)
+`expected` is NULL
+
+── 7. Failure ('test-01c-fert-ncc.R:72:3'): 01c writes compost events when there
+res$got$site_id not equal to c(2L, 4L).
+target is NULL, current is numeric
+
+── 8. Failure ('test-01c-fert-ncc.R:73:3'): 01c writes compost events when there
+res$got$date not equal to c("2016-04-01", "2016-05-01").
+target is NULL, current is character
+
+── 9. Failure ('test-01c-fert-ncc.R:74:3'): 01c writes compost events when there
+res$got$org_c_kg_m2 not equal to c(0.1, 0.2).
+target is NULL, current is numeric
+
+── 10. Failure ('test-01c-fert-ncc.R:75:3'): 01c writes compost events when ther
+res$got$event_member_id not equal to c("ens_001", "ens_001").
+target is NULL, current is character
+
+Maximum number of 10 failures reached, some test results may be missing.
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+                                                             test nb failed
+1     01c writes fertilization events when there is no NCC folder  5      5
+2 01c writes compost events when there is no fertilization folder  5      5
+3   01c combines fertilization and compost events when both exist  5      0
+4          01c still stops when neither folder has parquet shards  2      0
+  skipped error
+1   FALSE FALSE
+2   FALSE FALSE
+3   FALSE FALSE
+4   FALSE FALSE
+exit status: 1
