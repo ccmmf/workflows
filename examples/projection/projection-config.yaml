@@ -32,6 +32,7 @@ external_paths:
         template_file: "examples/3_rowcrop/template.xml"
         site_info_file: "demo_data_20260909/site_info.csv"
         ic_prep: "demo_data_20260909/IC_prep/"
+        param_template: "data_raw/pfts/magic_v1.2/sipnet.default.param"
     link_in_place:
         phenology_info_path: "data_raw/proj_mgmt_20260909/phenology_projections"
         planting_info_path: "data_raw/proj_mgmt_20260909/planting_projections"
@@ -63,6 +64,7 @@ paths:
   pft_map: "data_raw/crop2pft.csv"
   wrf_nc_dir: "data_raw/met/wrf_45km"
   met_dir: "data/wrf_45km_sipnet"
+  param_template: "data_raw/sipnet.default.param"
 
 # WRF model info for projections
 wrf_models: "CESM2,CNRM-ESM2-1,EC-Earth3,EC-Earth3-Veg,FGOALS-g3,MIROC6,MPI-ESM1-2-HR,TaiESM1"

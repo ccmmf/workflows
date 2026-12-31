@@ -10,14 +10,14 @@ chris@poolsandfluxes.com
 > [ccmmf/workflows#73](https://github.com/ccmmf/workflows/pull/73). It
 > keeps the four production configs in `delta_queue/`, the 1000-site
 > `site_info.csv`, and `site_info_100.csv` (its first 100 rows, used for the
-> 100-site subsets in `raw_notes.md`). The per-test configs that `raw_notes.md`
-> refers to (`delta_debug/`, `local_debug/`) are not included; they remain in
-> that PR. The configs keep Delta's paths and Slurm arguments. `SSP585.yaml` now
-> uses the same Slurm modes and step limits as `BAU.yaml`; the September copy
-> was still on the local modes that failed in the 1-replicate runs (see
-> `raw_notes.md`). Code on main has changed since September (for example,
-> `02_ic_build.R` now gives sites that start with zero aboveground biomass, the
-> soil and annual crop PFTs, no leaves either,
+> 100-site subsets in `raw_notes.md`). The per-test configs in `delta_debug/`
+> (which `raw_notes.md` refers to) and `local_debug/` are not included; they
+> remain in that PR. The configs keep Delta's paths and Slurm arguments.
+> `SSP585.yaml` now uses the same Slurm modes and step limits as `BAU.yaml`; the
+> September copy was still on the local modes that failed in the 1-replicate
+> runs (see `raw_notes.md`). Code on main has changed since September (for
+> example, `02_ic_build.R` now gives sites that start with zero aboveground
+> biomass, the soil and annual crop PFTs, no leaves either,
 > [#79](https://github.com/ccmmf/workflows/pull/79)), so a rerun will not
 > reproduce the September outputs exactly.
 
@@ -214,14 +214,14 @@ When finished, verify that:
 First copy the end-of-inventory model state into a directory for archiving.
 If desired we could skip this step and edit each projection's config to set 
 `external_paths.link_in_place.prev_inventory_dir` to
-`"[path/to/]magic-inventory-20260925"`, but that would mean we have to leave the
-full inventory uncompressed while the projections run.
+`"[path/to/]magic-inventory-20260925/output"`, but that would mean we have to
+leave the full inventory uncompressed while the projections run.
 Saving restarts separately lets us clear more space in the run
 directory before running the large projections.
 
 ```sh
 ./tools/collect_inventory_restarts_and_samples.R \
-	--rundir "${PROJECT_ROOT}/magic-inventory-20260925" \
+	--rundir "/work/nvme/bgat/cblack3/magic/magic-inventory-20260925/output" \
 	--out "${PROJECT_ROOT}/magic-inventory-end-restarts-20260925"
 ```
 
