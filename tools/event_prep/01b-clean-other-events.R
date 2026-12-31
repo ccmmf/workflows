@@ -3,7 +3,8 @@
 # Adapted from a more generic script maintained as part of PEcAn.
 # Its path in the PEcAn repository is workflows/preprocess-event-parquet/01b-clean-other-events.R.
 # Modifications added here: argument parsing, filtering/rescheduling of events
-# outside the simulation date range, filtering to target sites.
+# outside the simulation date range, filtering to target sites, and combining
+# same-day harvests into one sequential harvest (combine_same_day_harvests.R).
 
 ## ---------------------- parse command-line options --------------------------
 options <- list(
@@ -55,6 +56,14 @@ args <- optparse::OptionParser(option_list = options) |>
 
 ## -------------------------- end option parsing ------------------------------
 
+# Helpers live next to this script; find it from the --file= argument that
+# Rscript and callr::rscript pass, whatever the working directory.
+this_file <- function() {
+  cmd_args <- commandArgs(trailingOnly = FALSE)
+  normalizePath(sub("^--file=", "", grep("^--file=", cmd_args, value = TRUE)))
+}
+source(file.path(dirname(this_file()), "combine_same_day_harvests.R"))
+
 # Convert "parcel_id" columns to "site_id"
 #
 # Most management sources preserve DWR field identity via "parcel_id",
@@ -101,6 +110,11 @@ harvest <- arrow::open_dataset(args$harvest_dir, format = "parquet") |>
     "frac_above_to_litter_0to1",
     "frac_below_to_litter_0to1"
   ) |>
+  dplyr::collect() |>
+  # SIPNET adds the fractions of same-day harvests against the start-of-day
+  # pools, so a cut and a stand termination on one date would remove more than
+  # the plant holds. Apply them in sequence as one harvest instead.
+  combine_same_day_harvests() |>
   arrow::write_parquet(
     file.path(args$outdir, "harvest.parquet"),
     compression = "ZSTD"
