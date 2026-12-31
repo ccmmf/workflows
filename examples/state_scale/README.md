@@ -5,6 +5,22 @@
 Chris Black
 chris@poolsandfluxes.com
 
+> **Status, 2026-12-31.** This is the record of the September 2026 statewide
+> inventory and projection runs on Delta, imported from
+> [ccmmf/workflows#73](https://github.com/ccmmf/workflows/pull/73). It
+> keeps the four production configs in `delta_queue/`, the 1000-site
+> `site_info.csv`, and `site_info_100.csv` (its first 100 rows, used for the
+> 100-site subsets in `raw_notes.md`). The per-test configs that `raw_notes.md`
+> refers to (`delta_debug/`, `local_debug/`) are not included; they remain in
+> that PR. The configs keep Delta's paths and Slurm arguments. `SSP585.yaml` now
+> uses the same Slurm modes and step limits as `BAU.yaml`; the September copy
+> was still on the local modes that failed in the 1-replicate runs (see
+> `raw_notes.md`). Code on main has changed since September (for example,
+> `02_ic_build.R` now gives sites that start with zero aboveground biomass, the
+> soil and annual crop PFTs, no leaves either,
+> [#79](https://github.com/ccmmf/workflows/pull/79)), so a rerun will not
+> reproduce the September outputs exactly.
+
 
 This directory contains the configuration files needed to run the MAGiC
 inventory and projection pipelines on an HPC cluster. The process is shown here
@@ -73,8 +89,7 @@ git clone https://github.com/ccmmf/workflows
 ## The temporary hacks you knew were coming
 
 Here we manually implement a few updates that will be rolled into the steps
-above soon: Fetch updates that are not yet merged into the Conda environment,
-and move aside some QC files in the projection data
+above soon: Fetch updates that are not yet merged into the Conda environment.
 
 ### Update code
 
@@ -90,14 +105,10 @@ Rscript -e '
 '
 ```
 
-Pull changes for projection support in magic-ensemble:
-
-```sh
-cd workflows
-git fetch
-git checkout projections
-cd "$PROJECT_ROOT"
-```
+In September this step also checked out the `projections` branch for
+projection support in magic-ensemble. That branch was merged into main in
+[#67](https://github.com/ccmmf/workflows/pull/67) and deleted, so a checkout of
+main needs no extra step.
 
 ## Run inventory
 
@@ -117,7 +128,7 @@ This will run five scripted steps:
 3. `build-ic`: Build an ensemble of initial condition files for each site
 4. `build-events`: Convert management data from the MAGiC monitoring system into
 	Sipnet event files
-5. 	build-xml`: Construct a PEcAn settings file that will orchestrate ensemble
+5. `build-xml`: Construct a PEcAn settings file that will orchestrate ensemble
 	simulations of all sites
 
 When finished, verify that output directory `magic-inventory-20260925`
@@ -202,7 +213,7 @@ When finished, verify that:
 
 First copy the end-of-inventory model state into a directory for archiving.
 If desired we could skip this step and edit each projection's config to set 
-`external_paths.link.in_place.prev_inventory_dir` to
+`external_paths.link_in_place.prev_inventory_dir` to
 `"[path/to/]magic-inventory-20260925"`, but that would mean we have to leave the
 full inventory uncompressed while the projections run.
 Saving restarts separately lets us clear more space in the run
@@ -230,7 +241,7 @@ the projections) using WRF 8-model ensemble weather projections instead of
 ERA5 10-member reanalysis data, and using management projected by the MAGiC
 scenario system instead of reported by the MAGiC monitoring system.
 
-Verify that both `magic-projected-BAU-20260925` and `magic-projected-NBS-202609235
+Verify that both `magic-projected-BAU-20260925` and `magic-projected-NBS-20260925`
 are created and populated as listed for the inventory.
 
 ### Run projections
