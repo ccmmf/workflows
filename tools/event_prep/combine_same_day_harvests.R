@@ -64,7 +64,7 @@ combine_same_day_harvests <- function(harvest, tol = 1e-4) {
   rb <- harvest$frac_below_removed_0to1
   ta <- harvest$frac_above_to_litter_0to1
   tb <- harvest$frac_below_to_litter_0to1
-  bad <- is.na(ra + rb + ta + tb) | pmin(ra, rb, ta, tb) < -tol |
+  bad <- is.na(ra + rb + ta + tb) | pmin(ra, rb, ta, tb) < 0 |
     ra + ta > 1 + tol | rb + tb > 1 + tol
   if (any(bad)) {
     stop(
@@ -110,7 +110,7 @@ combine_same_day_harvests <- function(harvest, tol = 1e-4) {
         left <- left * max(0, 1 - harvest[[r_col]][j] - harvest[[t_col]][j])
       }
       total <- min(1, round(removed + transferred, 4))
-      removed <- round(removed, 4)
+      removed <- min(total, round(removed, 4))
       out[[r_col]] <- removed
       out[[t_col]] <- round(total - removed, 4)
     }

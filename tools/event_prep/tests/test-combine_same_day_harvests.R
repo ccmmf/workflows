@@ -50,6 +50,9 @@ test_that("inventory rows a hair over 1 pass and are left as they are", {
   out <- suppressMessages(combine_same_day_harvests(rbind(v, harv(285241, "2019-11-17", 0.2061, 0, 0.1335, 0))))
   expect_equal(fracs(out), c(0.6783, 0.9608, 0.3217, 0.0392))
   expect_lte(out$frac_below_removed_0to1 + out$frac_below_to_litter_0to1, 1)
+  # a removal a hair over the whole pool counts as the whole pool, nothing goes negative
+  out <- suppressMessages(combine_same_day_harvests(rbind(harv(1, "2019-11-17", 1.00008, 0, 0, 0), harv(1, "2019-11-17", 0.2, 0, 0, 0))))
+  expect_equal(fracs(out), c(1, 0, 0, 0))
 })
 
 test_that("two partial cuts compound instead of adding", {
@@ -113,6 +116,7 @@ test_that("invalid rows stop instead of being clipped", {
   expect_error(combine_same_day_harvests(harv(1, "2016-01-01", 0.8, 0, 0.3, 0)), "more\\s+than the whole pool")
   expect_error(combine_same_day_harvests(harv(1, "2016-01-01", 0.5, 0, 0.5002, 0)), "more\\s+than the whole pool")
   expect_error(combine_same_day_harvests(harv(1, "2016-01-01", NA, 0, 0, 0)), "missing or negative")
+  expect_error(combine_same_day_harvests(harv(1, "2016-01-01", 0.5, 0, -0.00005, 0)), "missing or negative")
   expect_error(combine_same_day_harvests(data.frame(site_id = 1, date = Sys.Date())), "lacks column")
 })
 
