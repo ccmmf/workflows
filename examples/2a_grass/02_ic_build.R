@@ -337,7 +337,10 @@ initial_condition_estimated <- dplyr::bind_rows(
       lower_bound = 0,
       upper_bound = Inf
     ),
-  AbvGrndBiomass = agb_est |> # NB this assumes AGB ~= AGB woody
+  # The map's aboveground biomass is taken to include the leaves: wood is the
+  # map's C minus the LAI based leaf C, or the map's C where leaf C is at
+  # least that (tools/ic_prep/wood_carbon_from_map.R)
+  AbvGrndBiomass = agb_est |>
     dplyr::select(
       site_id = site_id,
       mean = AGB_median_Mg_ha,

@@ -328,7 +328,10 @@ initial_condition_estimated <- dplyr::bind_rows(
       lower_bound = 0,
       upper_bound = Inf
     ),
-  AbvGrndBiomass = agb_est |> # NB this assumes AGB ~= AGB woody
+  # The map's aboveground biomass is taken to include the leaves: wood is the
+  # map's C minus the LAI based leaf C, or the map's C where leaf C is at
+  # least that (tools/ic_prep/wood_carbon_from_map.R)
+  AbvGrndBiomass = agb_est |>
     dplyr::select(
       site_id = site_id,
       mean = AGB_median_Mg_ha,
@@ -459,6 +462,17 @@ ic_samples <- initial_condition_estimated |>
       AbvGrndWood, leaf_carbon_content
     )
   )
+
+map_as_wood <- canopy_exceeds_map(
+  ic_samples$AbvGrndWood, ic_samples$leaf_carbon_content
+)
+PEcAn.logger::logger.info(
+  "Leaf C was at least the map's aboveground C in", sum(map_as_wood), "of",
+  nrow(ic_samples), "IC draws at",
+  dplyr::n_distinct(ic_samples$site_id[map_as_wood]), "of",
+  dplyr::n_distinct(ic_samples$site_id),
+  "sites; took the map's C as their wood"
+)
 
 if ("soil_c_to_n" %in% additional_params$varname) {
   ic_samples$soil_organic_nitrogen_content <-
