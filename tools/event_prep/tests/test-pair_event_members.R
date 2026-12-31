@@ -29,11 +29,78 @@ test_that("ids sort on their number, not as text", {
   expect_equal(m$irrigation, c("ens_001", "ens_2", "ens_10", "ens_999", "ens_1000"))
 })
 
+test_that("members are matched on their number across event types", {
+  m <- pair_event_members(
+    list(
+      fertilization = c("ens_004", "ens_001", "ens_003"),
+      irrigation = c("irr_ens_003", "irr_ens_004", "irr_ens_001")
+    ),
+    "events"
+  )
+  expect_equal(m$ensemble_id, c("ens_001", "ens_002", "ens_003"))
+  expect_equal(m$fertilization, c("ens_001", "ens_003", "ens_004"))
+  expect_equal(m$irrigation, c("irr_ens_001", "irr_ens_003", "irr_ens_004"))
+})
+
+test_that("event types with different member numbers stop instead of pairing", {
+  ens_ids <- list(
+    fertilization = c("ens_001", "ens_003", "ens_004"),
+    irrigation = c("irr_ens_001", "irr_ens_002", "irr_ens_004")
+  )
+  expect_error(
+    pair_event_members(ens_ids, "events"),
+    "fertilization lacks 2; irrigation lacks 3",
+    fixed = TRUE
+  )
+  expect_error(
+    pair_event_members(
+      list(fertilization = sprintf("ens_%03d", 1:20), irrigation = sprintf("irr_ens_%03d", 1:10)),
+      "events"
+    ),
+    "irrigation lacks 11, 12, 13, 14, 15, 16, 17, 18, 19, 20",
+    fixed = TRUE
+  )
+})
+
+test_that("ids without a member number or sharing one stop before pairing", {
+  expect_error(
+    pair_event_members(
+      list(fertilization = c("ens_001", "ens_002"), irrigation = c("irr_ens_1", "irr_ens_001")),
+      "events"
+    ),
+    "irr_ens_1, irr_ens_001 have no trailing member number or share one",
+    fixed = TRUE
+  )
+  expect_error(
+    pair_event_members(
+      list(fertilization = c("ens_001", "ens_002"), irrigation = c("irr_ens_001", "default")),
+      "events"
+    ),
+    "Cannot match irrigation members"
+  )
+})
+
+test_that("an event type with one member is shared by every events member", {
+  m <- pair_event_members(
+    list(fertilization = sprintf("ens_%03d", 3:1), irrigation = "irr_ens_001"),
+    "events"
+  )
+  expect_equal(m$fertilization, sprintf("ens_%03d", 1:3))
+  expect_equal(m$irrigation, rep("irr_ens_001", 3))
+})
+
 test_that("rebuilding from the same inputs gives each member the same schedules", {
   skip_if_not_installed("callr")
+  skip_if_not_installed("arrow")
+  skip_if_not_installed("PEcAn.data.land")
   skip_if_not(
     exists("get_event_ensemble_ids", asNamespace("PEcAn.data.land")),
-    "PEcAn.data.land without get_event_ensemble_ids()"
+    paste0(
+      "integration test skipped: installed PEcAn.data.land ",
+      utils::packageVersion("PEcAn.data.land"),
+      " has no get_event_ensemble_ids(), so the cleaners and the real ",
+      "DuckDB read were not run"
+    )
   )
   # Raw inputs shaped like the V5.5 shards: 20 members, several sites per shard
   raw <- withr::local_tempdir()

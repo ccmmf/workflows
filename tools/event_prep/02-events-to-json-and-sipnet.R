@@ -5,7 +5,7 @@
 # Adapted from a more generic script maintained as part of PEcAn.
 # Its path in the PEcAn repository is workflows/preprocess-event-parquet/02_events-to-json.R.
 # Modifications added here: argument parsing, site specification via CSV, writing Sipnet event files in same step as validation,
-# and sorting the member ids before pairing them into ensemble members (pair_event_members.R)
+# and pairing members of the event types on their member number, in sorted order (pair_event_members.R)
 
 ## ---------------------- parse command-line options --------------------------
 options <- list(
@@ -57,7 +57,7 @@ source(file.path(dirname(this_file()), "pair_event_members.R"))
 dir.create(args$event_dir, showWarnings = FALSE, recursive = TRUE)
 site_ids <- read.csv(args$site_info_path)$id
 
-# Sorted member ids, so a rebuild gives each ens_NNN the same schedules
+# Members matched on their number and sorted, so a rebuild gives each ens_NNN the same schedules
 events_ensemble_manifest <- PEcAn.data.land::get_event_ensemble_ids(
   parquet_dir = args$parquet_dir
 ) |>
