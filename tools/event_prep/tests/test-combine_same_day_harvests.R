@@ -41,11 +41,12 @@ test_that("the result does not depend on row order", {
   expect_equal(sum(fracs(ab)[c(1, 3)]), 1)
 })
 
-test_that("inventory rows a hair over 1 pass and are left as they are", {
+test_that("inventory rows a hair over 1 pass and come back to exactly 1", {
   # V5.5 woody removal at site 285241, 2019-11-17: below ground adds to 1.00002
   v <- harv(285241, "2019-11-17", 0.715, 0.9608, 0.285, 0.03922)
   expect_silent(out <- combine_same_day_harvests(v))
-  expect_equal(fracs(out), c(0.715, 0.9608, 0.285, 0.03922))
+  expect_equal(fracs(out), c(0.715, 0.9608, 0.285, 0.0392))
+  expect_lte(out$frac_below_removed_0to1 + out$frac_below_to_litter_0to1, 1)
   # with a cut on the same day the combined row comes back to exactly 1
   out <- suppressMessages(combine_same_day_harvests(rbind(v, harv(285241, "2019-11-17", 0.2061, 0, 0.1335, 0))))
   expect_equal(fracs(out), c(0.6783, 0.9608, 0.3217, 0.0392))
@@ -53,6 +54,36 @@ test_that("inventory rows a hair over 1 pass and are left as they are", {
   # a removal a hair over the whole pool counts as the whole pool, nothing goes negative
   out <- suppressMessages(combine_same_day_harvests(rbind(harv(1, "2019-11-17", 1.00008, 0, 0, 0), harv(1, "2019-11-17", 0.2, 0, 0, 0))))
   expect_equal(fracs(out), c(1, 0, 0, 0))
+})
+
+test_that("a single row within the tolerance never adds above 1 once written to JSON", {
+  skip_if_not_installed("jsonlite")
+  # SIPNET stops when removed + transferred > 1 for either pool, compared
+  # exactly on the parsed numbers (src/sipnet/events.c). 0.50004 + 0.50006 is
+  # within 1e-4 of 1, but the 4 decimal events JSON writes it as 0.5 + 0.5001.
+  x <- harv(1, "2018-07-01", 0.50004, 0, 0.50006, 0)
+  expect_silent(out <- combine_same_day_harvests(x))
+  expect_equal(fracs(out), c(0.5, 0, 0.5, 0))
+
+  # Rows alone on their day, each pool adding to between 1 - 1e-4 and 1 + 9e-5
+  set.seed(7)
+  n <- 500
+  ra <- round(stats::runif(n), 5)
+  rb <- round(stats::runif(n), 5)
+  x <- harv(seq_len(n), "2018-07-01", ra, rb,
+    pmax(0, 1 + stats::runif(n, -1e-4, 9e-5) - ra),
+    pmax(0, 1 + stats::runif(n, -1e-4, 9e-5) - rb)
+  )
+  out <- combine_same_day_harvests(x)
+  expect_equal(nrow(out), n)
+  # written as event_parquet_to_json() writes it (4 decimals) and at full precision
+  for (digits in list(4, NA)) {
+    back <- jsonlite::fromJSON(jsonlite::toJSON(out[harvest_fraction_cols], digits = digits))
+    expect_true(all(back$frac_above_removed_0to1 + back$frac_above_to_litter_0to1 <= 1))
+    expect_true(all(back$frac_below_removed_0to1 + back$frac_below_to_litter_0to1 <= 1))
+  }
+  # and each fraction moves by no more than the rounding and the cap at 1
+  expect_true(all(abs(as.matrix(out[harvest_fraction_cols]) - as.matrix(x[harvest_fraction_cols])) <= 1.5e-4))
 })
 
 test_that("two partial cuts compound instead of adding", {
@@ -112,6 +143,26 @@ test_that("two terminating rows warn and still stay within the pool", {
   expect_equal(fracs(out), c(0.715, 0, 0.285, 1))
 })
 
+test_that("many double terminations give a count and a few examples, not a cut off list", {
+  # the older v2.0 statewide harvest has about 1,019 such site dates; R cuts a
+  # warning off at 1000 characters (options("warning.length"))
+  n <- 1019
+  x <- rbind(
+    harv(seq_len(n), "2018-12-31", 0.46, 0, 0.54, 1),
+    harv(seq_len(n), "2018-12-31", 0.715, 0, 0.285, 1)
+  )
+  w <- testthat::capture_warnings(out <- suppressMessages(combine_same_day_harvests(x)))
+  expect_length(w, 1)
+  expect_match(w, "^1019 site-date\\(s\\) have more than one terminating harvest")
+  expect_no_match(w, "truncated")
+  expect_lt(nchar(w), 300)
+  examples <- strsplit(sub("^.*: ", "", w), ", ")[[1]]
+  expect_equal(examples, paste(1:5, "2018-12-31"))
+  # every site date still keeps the larger removal
+  expect_equal(nrow(out), n)
+  expect_true(all(out$frac_above_removed_0to1 == 0.715 & out$frac_above_to_litter_0to1 == 0.285))
+})
+
 test_that("invalid rows stop instead of being clipped", {
   expect_error(combine_same_day_harvests(harv(1, "2016-01-01", 0.8, 0, 0.3, 0)), "more\\s+than the whole pool")
   expect_error(combine_same_day_harvests(harv(1, "2016-01-01", 0.5, 0, 0.5002, 0)), "more\\s+than the whole pool")
@@ -125,11 +176,17 @@ test_that("01b writes one combined harvest and SIPNET gets one harv line", {
   skip_if_not(file.exists(rscript))
   skip_if_not_installed("arrow")
   skip_if_not_installed("optparse")
-  # 01b converts tillage with this PEcAn.data.land function (not in older releases)
+  # Until the tillage column check fix (ccmmf/workflows#87) is merged, 01b
+  # calls PEcAn.data.land::ndti_to_sipnet_tillage() on every run, because its
+  # colnames() check is NULL on an arrow query, so it fails where that function
+  # is missing (older PEcAn.data.land). Drop this skip once #87 is in.
   skip_if_not(
     requireNamespace("PEcAn.data.land", quietly = TRUE) &&
       "ndti_to_sipnet_tillage" %in% getNamespaceExports("PEcAn.data.land"),
-    "PEcAn.data.land::ndti_to_sipnet_tillage() not available"
+    paste(
+      "PEcAn.data.land::ndti_to_sipnet_tillage() not available;",
+      "01b needs it on every run until ccmmf/workflows#87 is merged"
+    )
   )
   d <- withr::local_tempdir()
   for (sub in c("harvest", "planting", "tillage", "phenology")) dir.create(file.path(d, sub))
@@ -177,15 +234,27 @@ test_that("01b writes one combined harvest and SIPNET gets one harv line", {
   expect_equal(nrow(day), 1)
   expect_equal(fracs(day), c(0.274, 0, 0.726, 1))
 
+  # Write the events JSON the way 02-events-to-json-and-sipnet.R does, check it
+  # against the PEcAn events schema, then convert it to the SIPNET events file.
   skip_if_not_installed("PEcAn.SIPNET")
-  skip_if_not_installed("jsonlite")
-  site <- got[got$site_id == 107465, ]
-  ev <- lapply(seq_len(nrow(site)), function(i) {
-    c(list(event_type = "harvest", date = format(site$date[i])), as.list(site[i, harvest_fraction_cols]))
-  })
+  skip_if_not_installed("jsonvalidate")
+  skip_if_not_installed("duckdb")
+  skip_if_not(
+    "event_parquet_to_json" %in% getNamespaceExports("PEcAn.data.land"),
+    "PEcAn.data.land::event_parquet_to_json() not available"
+  )
+  paths <- c(harvest = file.path(out, "harvest.parquet"))
   json <- file.path(d, "events.json")
-  jsonlite::write_json(list(list(site_id = "107465", events = ev)), json, auto_unbox = TRUE, digits = NA)
-  suppressWarnings(suppressMessages(PEcAn.SIPNET::write.events.SIPNET(json, file.path(d, "sipnet"))))
+  manifest <- data.frame(
+    ensemble_id = "ens_001", json_path = json,
+    harvest = PEcAn.data.land::get_event_ensemble_ids(paths)$harvest
+  )
+  # capture.output only takes the progress bar; the function does not validate
+  utils::capture.output(suppressMessages(PEcAn.data.land::event_parquet_to_json(
+    event_paths = paths, events_ensemble_manifest = manifest, site_ids = 107465L
+  )))
+  expect_true(PEcAn.data.land::validate_events_json(json))
+  PEcAn.SIPNET::write.events.SIPNET(json, file.path(d, "sipnet"))
   lines <- readLines(file.path(d, "sipnet", "events-107465.in"))
   expect_equal(trimws(gsub("\\s+", " ", lines)), c("2016 106 harv 0.274 0 0.726 1", "2017 177 harv 0.0996 0 0 0"))
 })
