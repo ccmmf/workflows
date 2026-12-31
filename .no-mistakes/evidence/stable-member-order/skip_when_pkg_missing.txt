@@ -1,0 +1,31 @@
+### user library mirrored without PEcAn.data.land (symlinks in /tmp/nm-lib-PEcAn.data.land-Sq4P)
+PEcAn.data.land installed: FALSE 
+✔ | F W  S  OK | Context
+
+⠏ |          0 | pair_event_members                                             
+⠋ |          1 | pair_event_members                                             
+⠼ |      1  24 | pair_event_members                                             
+✔ |      1  24 | pair_event_members
+
+══ Results ═════════════════════════════════════════════════════════════════════
+── Skipped tests (1) ───────────────────────────────────────────────────────────
+• {PEcAn.data.land} is not installed (1): 'test-pair_event_members.R:95:3'
+
+[ FAIL 0 | WARN 0 | SKIP 1 | PASS 24 ]
+errors: 0  failed: 0  skipped: 1 
+
+### user library mirrored without arrow (symlinks in /tmp/nm-lib-arrow-jJhs)
+arrow installed: FALSE 
+✔ | F W  S  OK | Context
+
+⠏ |          0 | pair_event_members                                             
+⠋ |          1 | pair_event_members                                             
+✔ |      1  24 | pair_event_members
+
+══ Results ═════════════════════════════════════════════════════════════════════
+── Skipped tests (1) ───────────────────────────────────────────────────────────
+• {arrow} is not installed (1): 'test-pair_event_members.R:94:3'
+
+[ FAIL 0 | WARN 0 | SKIP 1 | PASS 24 ]
+errors: 0  failed: 0  skipped: 1 
+

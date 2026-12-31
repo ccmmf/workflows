@@ -1,0 +1,54 @@
+# Upstream PecanProject/pecan modules/data.land/R/event_parquet_to_json.R @ 9e2bb82 exposed in-session via R_PROFILE_USER shim (no install)
+✔ | F W  S  OK | Context
+
+⠏ |          0 | pair_event_members                                             
+⠏ |         20 | pair_event_members                                             
+⠼ | 1       24 | pair_event_members                                             
+✖ | 1       24 | pair_event_members [1.0s]
+────────────────────────────────────────────────────────────────────────────────
+Error ('test-pair_event_members.R:132:3'): rebuilding from the same inputs gives each member the same schedules
+<system_command_status_error/system_command_error/rlib_error_3_0/rlib_error/error/condition>
+Error in `c("(function (command = NULL, args = character(), error_on_status = TRUE, ", 
+"    wd = NULL, echo_cmd = FALSE, echo = FALSE, spinner = FALSE, "
+)`: ! System command 'Rscript' failed
+Backtrace:
+     ▆
+  1. └─callr::rscript(...) at test-pair_event_members.R:132:3
+  2.   └─callr:::run_r(options)
+  3.     ├─base::with(...)
+  4.     └─base::with.default(...)
+  5.       └─base::eval(substitute(expr), data, enclos = parent.frame())
+  6.         └─base::eval(substitute(expr), data, enclos = parent.frame())
+  7.           ├─callr:::with_envvar(...)
+  8.           │ └─base::force(code)
+  9.           ├─base::do.call(...)
+ 10.           └─processx (local) `<fn>`(...)
+ 11.             └─throw(...)
+────────────────────────────────────────────────────────────────────────────────
+
+══ Results ═════════════════════════════════════════════════════════════════════
+Duration: 1.0 s
+
+── Failed tests ────────────────────────────────────────────────────────────────
+Error ('test-pair_event_members.R:132:3'): rebuilding from the same inputs gives each member the same schedules
+<system_command_status_error/system_command_error/rlib_error_3_0/rlib_error/error/condition>
+Error in `c("(function (command = NULL, args = character(), error_on_status = TRUE, ", 
+"    wd = NULL, echo_cmd = FALSE, echo = FALSE, spinner = FALSE, "
+)`: ! System command 'Rscript' failed
+Backtrace:
+     ▆
+  1. └─callr::rscript(...) at test-pair_event_members.R:132:3
+  2.   └─callr:::run_r(options)
+  3.     ├─base::with(...)
+  4.     └─base::with.default(...)
+  5.       └─base::eval(substitute(expr), data, enclos = parent.frame())
+  6.         └─base::eval(substitute(expr), data, enclos = parent.frame())
+  7.           ├─callr:::with_envvar(...)
+  8.           │ └─base::force(code)
+  9.           ├─base::do.call(...)
+ 10.           └─processx (local) `<fn>`(...)
+ 11.             └─throw(...)
+
+[ FAIL 1 | WARN 0 | SKIP 0 | PASS 24 ]
+Error: Test failures
+Execution halted

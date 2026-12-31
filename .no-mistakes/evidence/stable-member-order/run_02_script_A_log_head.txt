@@ -1,0 +1,12 @@
+Writing event files
+================================================================================
+Validating event files and converting to Sipnet .in format
+2026-12-31 19:50:14.971978 ERROR  [PEcAn.data.land::validate_events_json] : 
+   events_json does not conform to schema: 
+   /tmp/nm-upstream-gC2B/events_A/events_ens_001.json; <root>: must be 
+   object; /0/pecan_events_version: must be equal to constant; 
+   /1/pecan_events_version: must be equal to constant; 
+   /2/pecan_events_version: must be equal to constant; 
+   /3/pecan_events_version: must be equal to constant; 
+   /4/pecan_events_version: must be equal to constant; 
+   /5/pecan_events_version: must be equal to constant; 

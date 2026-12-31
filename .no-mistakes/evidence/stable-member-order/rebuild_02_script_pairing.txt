@@ -1,0 +1,22 @@
+JSON files: A = 20  B = 20 
+rebuild A vs B byte-identical per member: 20 of 20 
+events_ens_001.json : sites 24  irrigation from member 1  fertilization from member 1 
+events_ens_002.json : sites 24  irrigation from member 2  fertilization from member 2 
+events_ens_003.json : sites 24  irrigation from member 3  fertilization from member 3 
+events_ens_004.json : sites 24  irrigation from member 4  fertilization from member 4 
+events_ens_005.json : sites 24  irrigation from member 5  fertilization from member 5 
+events_ens_006.json : sites 24  irrigation from member 6  fertilization from member 6 
+events_ens_007.json : sites 24  irrigation from member 7  fertilization from member 7 
+events_ens_008.json : sites 24  irrigation from member 8  fertilization from member 8 
+events_ens_009.json : sites 24  irrigation from member 9  fertilization from member 9 
+events_ens_010.json : sites 24  irrigation from member 10  fertilization from member 10 
+events_ens_011.json : sites 24  irrigation from member 11  fertilization from member 11 
+events_ens_012.json : sites 24  irrigation from member 12  fertilization from member 12 
+events_ens_013.json : sites 24  irrigation from member 13  fertilization from member 13 
+events_ens_014.json : sites 24  irrigation from member 14  fertilization from member 14 
+events_ens_015.json : sites 24  irrigation from member 15  fertilization from member 15 
+events_ens_016.json : sites 24  irrigation from member 16  fertilization from member 16 
+events_ens_017.json : sites 24  irrigation from member 17  fertilization from member 17 
+events_ens_018.json : sites 24  irrigation from member 18  fertilization from member 18 
+events_ens_019.json : sites 24  irrigation from member 19  fertilization from member 19 
+events_ens_020.json : sites 24  irrigation from member 20  fertilization from member 20 

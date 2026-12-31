@@ -1,0 +1,30 @@
+✔ | F W  S  OK | Context
+
+⠏ |          0 | pair_event_members                                             
+⠋ |          1 | pair_event_members                                             
+⠼ |      1  24 | pair_event_members                                             
+✔ |      1  24 | pair_event_members
+
+══ Results ═════════════════════════════════════════════════════════════════════
+── Skipped tests (1) ───────────────────────────────────────────────────────────
+• integration test skipped: installed PEcAn.data.land 1.9.0.9000 has no
+  get_event_ensemble_ids(), so the cleaners and the real DuckDB read were not
+  run (1): 'test-pair_event_members.R:96:3'
+
+[ FAIL 0 | WARN 0 | SKIP 1 | PASS 24 ]
+                                                                  test nb
+1           members pair the same way whatever order the ids arrive in 14
+2                                ids sort on their number, not as text  1
+3               members are matched on their number across event types  3
+4    event types with different member numbers stop instead of pairing  2
+5       ids without a member number or sharing one stop before pairing  2
+6       an event type with one member is shared by every events member  2
+7 rebuilding from the same inputs gives each member the same schedules  1
+  failed skipped error passed
+1      0   FALSE FALSE     14
+2      0   FALSE FALSE      1
+3      0   FALSE FALSE      3
+4      0   FALSE FALSE      2
+5      0   FALSE FALSE      2
+6      0   FALSE FALSE      2
+7      0    TRUE FALSE      0

@@ -1,0 +1,33 @@
+
+=== Review repro: fertilization {1,3,4} vs irrigation {1,2,4} ===
+ERROR: Event types have different member numbers, so their members cannot be paired: fertilization lacks 2; irrigation lacks 3
+
+=== Matched on number, shuffled arrival, different prefixes, ens_1000 after ens_999 ===
+  ensemble_id                  json_path fertilization            harvest
+1     ens_001 events/events_ens_001.json       ens_002 _NO_EVENT_ENSEMBLE
+2     ens_002 events/events_ens_002.json       ens_999 _NO_EVENT_ENSEMBLE
+3     ens_003 events/events_ens_003.json      ens_1000 _NO_EVENT_ENSEMBLE
+    irrigation
+1  irr_ens_002
+2  irr_ens_999
+3 irr_ens_1000
+
+=== Unequal set sizes (fert 1:5, irr 1:3) ===
+ERROR: Event types have different member numbers, so their members cannot be paired: irrigation lacks 4, 5
+
+=== Two ids sharing number 1 (irr_ens_1 and irr_ens_001) ===
+ERROR: Cannot match irrigation members to the other event types: irr_ens_1, irr_ens_001 have no trailing member number or share one.
+
+=== Id with no trailing number (default) ===
+ERROR: Cannot match irrigation members to the other event types: default have no trailing member number or share one.
+
+=== Single constant member (cleaner-inserted irr_ens_001) shared by all ===
+  ensemble_id                  json_path fertilization  irrigation
+1     ens_001 events/events_ens_001.json       ens_001 irr_ens_001
+2     ens_002 events/events_ens_002.json       ens_002 irr_ens_001
+3     ens_003 events/events_ens_003.json       ens_003 irr_ens_001
+
+=== Only one multi-member type plus sentinel: no matching needed ===
+  ensemble_id                  json_path fertilization           planting
+1     ens_001 events/events_ens_001.json        ens_a2 _NO_EVENT_ENSEMBLE
+2     ens_002 events/events_ens_002.json       ens_b10 _NO_EVENT_ENSEMBLE

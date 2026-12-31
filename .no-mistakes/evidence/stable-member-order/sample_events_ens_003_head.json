@@ -1,0 +1,27 @@
+[
+  {
+    "pecan_events_version": "0.1.2",
+    "site_id": "1001",
+    "events": [
+      {
+        "date": "2016-01-01",
+        "nh4_n_kg_m2": 0.0003,
+        "no3_n_kg_m2": 0,
+        "org_c_kg_m2": 0,
+        "org_n_kg_m2": 0,
+        "event_type": "fertilization"
+      },
+      {
+        "date": "2016-01-02",
+        "nh4_n_kg_m2": 0,
+        "no3_n_kg_m2": 0,
+        "org_c_kg_m2": 0.003,
+        "org_n_kg_m2": 0,
+        "event_type": "fertilization"
+      },
+      {
+        "date": "2016-03-01",
+        "nh4_n_kg_m2": 0.0003,
+        "no3_n_kg_m2": 0,
+        "org_c_kg_m2": 0,
+        "o
