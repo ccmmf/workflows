@@ -171,7 +171,8 @@ tillage <- arrow::open_dataset(args$tillage_dir, format = "parquet") |>
     ndti_pct_change >= 0,
     !is.na(date)
   )
-if (!"tillage_eff_0to1" %in% colnames(tillage)) {
+# names(), not colnames(): colnames() of an arrow query is NULL
+if (!"tillage_eff_0to1" %in% names(tillage)) {
   tillage <- tillage |>
     dplyr::collect() |> # arrow can't inline ndti_to_sipnet_tillage()
     dplyr::mutate(
