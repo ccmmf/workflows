@@ -1,0 +1,39 @@
+# SIPNET main SIPNET version 2.2.0 (v2.2.0-22-g41b008e1b2) run on IC files from base (f0c199f) and target (85ac94c) 02_ic_build.R
+# params via PEcAn.SIPNET::write.config.SIPNET (poolinitcond = IC file); met = SIPNET russell_1 smoke clim 2016-2017
+# flags: --no-gdd --nitrogen-cycle --anaerobic --litter-pool --flooding (workflow/template.xml options), events on with empty events.in
+
+=== sip/base/IC_site_grass_lowmap_1/run/r1
+plantWoodInit 0 0 6600 14000 200
+laiInit 0.422752315809234 0 0 5.2 0.2
+exit=7 last_output_row(year day)=2016 1
+[ERROR  ] Non-negative stock constraint violated for plantWoodC (value -0.00000) year 2016 day 1 time  3.001
+
+=== sip/base/IC_site_grass_mixed_3/run/r1
+plantWoodInit 0 0 6600 14000 200
+laiInit 0.448147463812668 0 0 5.2 0.2
+exit=7 last_output_row(year day)=2016 1
+[ERROR  ] Non-negative stock constraint violated for plantWoodC (value -0.00000) year 2016 day 1 time  3.001
+
+=== sip/base/IC_site_woody_bigmap_1/run/r1
+plantWoodInit 4735.51688566552 0 6600 14000 200
+laiInit 0 0 0 5.2 0.2
+exit=0 last_output_row(year day)=2017 365
+(no ERROR lines)
+
+=== sip/target/IC_site_grass_lowmap_1/run/r1
+plantWoodInit 6.4406225533589 0 6600 14000 200
+laiInit 0.422752315809234 0 0 5.2 0.2
+exit=0 last_output_row(year day)=2017 365
+(no ERROR lines)
+
+=== sip/target/IC_site_grass_mixed_3/run/r1
+plantWoodInit 35.2672609393067 0 6600 14000 200
+laiInit 0.448147463812668 0 0 5.2 0.2
+exit=0 last_output_row(year day)=2017 365
+(no ERROR lines)
+
+=== sip/target/IC_site_woody_bigmap_1/run/r1
+plantWoodInit 4735.51688566552 0 6600 14000 200
+laiInit 0 0 0 5.2 0.2
+exit=0 last_output_row(year day)=2017 365
+(no ERROR lines)

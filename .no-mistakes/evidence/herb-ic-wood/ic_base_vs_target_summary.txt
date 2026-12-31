@@ -1,0 +1,12 @@
+files: 80  byte-identical: 48  differ: 32 
+vars changed in differing files: wood_carbon_content 
+differing files == draws where leaf C >= map C (leaf>0): TRUE 
+base wood in hit draws all 0: TRUE 
+target wood == AbvGrndWood in hit draws: TRUE 
+min target wood in hit draws (kg C m-2): 0.000475092 
+          site hit changed
+1  annual_crop   0       0
+2 grass_lowmap  20      20
+3  grass_mixed  12      12
+4 woody_bigmap   0       0
+annual_crop: all wood 0 & leaf 0 & LAI 0 in both: TRUE 
