@@ -1,0 +1,30 @@
+### 06-prev-test-retuned-ndti-shim
+### R_LIBS=/tmp/nm-01b-oV0u/shimlib2  test_dir(/tmp/nm-01b-oV0u/prev/event_prep/tests)
+✔ | F W  S  OK | Context
+
+⠏ |          0 | 01b-tillage                                                    
+⠋ |          1 | 01b-tillage                                                    
+⠼ |          5 | 01b-tillage                                                    
+✖ | 1        7 | 01b-tillage [2.1s]
+────────────────────────────────────────────────────────────────────────────────
+Failure ('test-01b-tillage.R:82:3'): 01b converts NDTI when the input has no tillage_eff_0to1
+got$tillage_eff_0to1 not equal to c(0, 0.5).
+2/2 mismatches (average diff: 0.25)
+[1] 0.1 - 0.0 == 0.1
+[2] 0.9 - 0.5 == 0.4
+────────────────────────────────────────────────────────────────────────────────
+
+══ Results ═════════════════════════════════════════════════════════════════════
+Duration: 2.1 s
+
+── Failed tests ────────────────────────────────────────────────────────────────
+Failure ('test-01b-tillage.R:82:3'): 01b converts NDTI when the input has no tillage_eff_0to1
+got$tillage_eff_0to1 not equal to c(0, 0.5).
+2/2 mismatches (average diff: 0.25)
+[1] 0.1 - 0.0 == 0.1
+[2] 0.9 - 0.5 == 0.4
+
+[ FAIL 1 | WARN 0 | SKIP 0 | PASS 7 ]
+Error: Test failures
+Execution halted
+### exit status: 1

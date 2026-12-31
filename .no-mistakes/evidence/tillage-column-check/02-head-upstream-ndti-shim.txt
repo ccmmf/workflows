@@ -1,0 +1,14 @@
+### 02-head-upstream-ndti-shim
+### R_LIBS=/tmp/nm-01b-oV0u/shimlib  test_dir(tools/event_prep/tests)
+✔ | F W  S  OK | Context
+
+⠏ |          0 | 01b-tillage                                                    
+⠋ |          1 | 01b-tillage                                                    
+⠼ |          5 | 01b-tillage                                                    
+✔ |          7 | 01b-tillage [2.2s]
+
+══ Results ═════════════════════════════════════════════════════════════════════
+Duration: 2.2 s
+
+[ FAIL 0 | WARN 0 | SKIP 0 | PASS 7 ]
+### exit status: 0

@@ -1,0 +1,110 @@
+### 03-base-01b-local-pecan
+### R_LIBS=<unset>  test_dir(/tmp/nm-01b-oV0u/base/event_prep/tests)
+✔ | F W  S  OK | Context
+
+⠏ |          0 | 01b-tillage                                                    
+⠋ |   1      0 | 01b-tillage                                                    
+✖ | 2 1  1   0 | 01b-tillage [1.3s]
+────────────────────────────────────────────────────────────────────────────────
+Warning ('test-01b-tillage.R:65:3'): 01b keeps tillage_eff_0to1 from the input and does not convert NDTI
+running command ''/usr/lib/R/bin/Rscript' /tmp/nm-01b-oV0u/base/event_prep/01b-clean-other-events.R --site_info_path=~/tmp-istio/RtmpeCBwiW/filed8fb71793ac24/site_info.csv --harvest_dir=~/tmp-istio/RtmpeCBwiW/filed8fb71793ac24/harvest --planting_dir=~/tmp-istio/RtmpeCBwiW/filed8fb71793ac24/planting --tillage_dir=~/tmp-istio/RtmpeCBwiW/filed8fb71793ac24/tillage --pheno_dir=~/tmp-istio/RtmpeCBwiW/filed8fb71793ac24/phenology --outdir=~/tmp-istio/RtmpeCBwiW/filed8fb71793ac24/clean 2>&1' had status 1
+Backtrace:
+    ▆
+ 1. └─run_01b_tillage(...) at test-01b-tillage.R:65:3
+ 2.   └─base::system2(...) at test-01b-tillage.R:44:3
+
+Failure ('test-01b-tillage.R:65:3'): 01b keeps tillage_eff_0to1 from the input and does not convert NDTI
+Writing harvest output
+Writing planting output
+Writing tillage output
+Error in `dplyr::mutate()`:
+ℹ In argument: `tillage_eff_0to1 =
+  PEcAn.data.land::ndti_to_sipnet_tillage(.data$ndti_pct_change/100)`.
+Caused by error:
+! 'ndti_to_sipnet_tillage' is not an exported object from 'namespace:PEcAn.data.land'
+Backtrace:
+     ▆
+  1. ├─dplyr::mutate(dplyr::collect(tillage), tillage_eff_0to1 = PEcAn.data.land::ndti_to_sipnet_tillage(.data$ndti_pct_change/100))
+  2. ├─dplyr:::mutate.data.frame(dplyr::collect(tillage), tillage_eff_0to1 = PEcAn.data.land::ndti_to_sipnet_tillage(.data$ndti_pct_change/100))
+  3. │ └─dplyr:::mutate_cols(.data, dplyr_quosures(...), by)
+  4. │   ├─base::withCallingHandlers(...)
+  5. │   └─dplyr:::mutate_col(dots[[i]], data, mask, new_columns)
+  6. │     └─mask$eval_all_mutate(quo)
+  7. │       └─dplyr (local) eval()
+  8. └─base::.handleSimpleError(...)
+  9.   └─dplyr (local) h(simpleError(msg, call))
+ 10.     └─rlang::abort(message, class = error_class, parent = parent, call = error_call)
+Execution halted is not NULL
+
+`actual` is an integer vector (1)
+`expected` is NULL
+Backtrace:
+    ▆
+ 1. └─run_01b_tillage(...) at test-01b-tillage.R:65:3
+ 2.   └─testthat::expect_null(...) at test-01b-tillage.R:53:3
+
+Error ('test-01b-tillage.R:65:3'): 01b keeps tillage_eff_0to1 from the input and does not convert NDTI
+Error: IOError: Failed to open local file '~/tmp-istio/RtmpeCBwiW/filed8fb71793ac24/clean/tillage.parquet'. Detail: [errno 2] No such file or directory
+Backtrace:
+    ▆
+ 1. └─run_01b_tillage(...) at test-01b-tillage.R:65:3
+ 2.   ├─base::as.data.frame(arrow::read_parquet(file.path(out, "tillage.parquet"))) at test-01b-tillage.R:55:3
+ 3.   └─arrow::read_parquet(file.path(out, "tillage.parquet"))
+ 4.     └─arrow:::make_readable_file(file, mmap = mmap)
+ 5.       └─arrow::mmap_open(file)
+ 6.         └─arrow:::io___MemoryMappedFile__Open(path, mode)
+────────────────────────────────────────────────────────────────────────────────
+
+══ Results ═════════════════════════════════════════════════════════════════════
+Duration: 1.4 s
+
+── Skipped tests (1) ───────────────────────────────────────────────────────────
+• PEcAn.data.land::ndti_to_sipnet_tillage() not available (1):
+  'test-01b-tillage.R:75:3'
+
+── Failed tests ────────────────────────────────────────────────────────────────
+Failure ('test-01b-tillage.R:65:3'): 01b keeps tillage_eff_0to1 from the input and does not convert NDTI
+Writing harvest output
+Writing planting output
+Writing tillage output
+Error in `dplyr::mutate()`:
+ℹ In argument: `tillage_eff_0to1 =
+  PEcAn.data.land::ndti_to_sipnet_tillage(.data$ndti_pct_change/100)`.
+Caused by error:
+! 'ndti_to_sipnet_tillage' is not an exported object from 'namespace:PEcAn.data.land'
+Backtrace:
+     ▆
+  1. ├─dplyr::mutate(dplyr::collect(tillage), tillage_eff_0to1 = PEcAn.data.land::ndti_to_sipnet_tillage(.data$ndti_pct_change/100))
+  2. ├─dplyr:::mutate.data.frame(dplyr::collect(tillage), tillage_eff_0to1 = PEcAn.data.land::ndti_to_sipnet_tillage(.data$ndti_pct_change/100))
+  3. │ └─dplyr:::mutate_cols(.data, dplyr_quosures(...), by)
+  4. │   ├─base::withCallingHandlers(...)
+  5. │   └─dplyr:::mutate_col(dots[[i]], data, mask, new_columns)
+  6. │     └─mask$eval_all_mutate(quo)
+  7. │       └─dplyr (local) eval()
+  8. └─base::.handleSimpleError(...)
+  9.   └─dplyr (local) h(simpleError(msg, call))
+ 10.     └─rlang::abort(message, class = error_class, parent = parent, call = error_call)
+Execution halted is not NULL
+
+`actual` is an integer vector (1)
+`expected` is NULL
+Backtrace:
+    ▆
+ 1. └─run_01b_tillage(...) at test-01b-tillage.R:65:3
+ 2.   └─testthat::expect_null(...) at test-01b-tillage.R:53:3
+
+Error ('test-01b-tillage.R:65:3'): 01b keeps tillage_eff_0to1 from the input and does not convert NDTI
+Error: IOError: Failed to open local file '~/tmp-istio/RtmpeCBwiW/filed8fb71793ac24/clean/tillage.parquet'. Detail: [errno 2] No such file or directory
+Backtrace:
+    ▆
+ 1. └─run_01b_tillage(...) at test-01b-tillage.R:65:3
+ 2.   ├─base::as.data.frame(arrow::read_parquet(file.path(out, "tillage.parquet"))) at test-01b-tillage.R:55:3
+ 3.   └─arrow::read_parquet(file.path(out, "tillage.parquet"))
+ 4.     └─arrow:::make_readable_file(file, mmap = mmap)
+ 5.       └─arrow::mmap_open(file)
+ 6.         └─arrow:::io___MemoryMappedFile__Open(path, mode)
+
+[ FAIL 2 | WARN 1 | SKIP 1 | PASS 0 ]
+Error: Test failures
+Execution halted
+### exit status: 1

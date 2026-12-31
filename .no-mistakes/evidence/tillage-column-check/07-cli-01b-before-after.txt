@@ -1,0 +1,114 @@
+===== head-with-col-localpecan :: script={run-worktree}/tools/event_prep/01b-clean-other-events.R  R_LIBS=<unset>  input=with tillage_eff_0to1 column
+INPUT tillage rows:
+  event_type parcel_id       date ndti_pct_change tillage_eff_0to1
+1    tillage         2 2016-02-01              10             0.15
+2    tillage         4 2016-02-01              50             0.35
+3    tillage         7 2016-02-01              80             0.65
+4    tillage         9 2016-02-01              40             0.90
+$ Rscript 01b-clean-other-events.R --site_info_path=... --tillage_dir=... --outdir=/tmp/nm-01b-oV0u/drv/head-with-col-localpecan/clean
+Writing harvest output
+Writing planting output
+Writing tillage output
+Writing phenology output
+exit status: 0
+OUTPUT clean/tillage.parquet:
+ event_type site_id       date tillage_eff_0to1
+    tillage       2 2016-02-01             0.15
+    tillage       4 2016-02-01             0.35
+    tillage       7 2016-02-01             0.65
+
+===== base-with-col-localpecan :: script=/tmp/nm-01b-oV0u/base/event_prep/01b-clean-other-events.R  R_LIBS=<unset>  input=with tillage_eff_0to1 column
+INPUT tillage rows:
+  event_type parcel_id       date ndti_pct_change tillage_eff_0to1
+1    tillage         2 2016-02-01              10             0.15
+2    tillage         4 2016-02-01              50             0.35
+3    tillage         7 2016-02-01              80             0.65
+4    tillage         9 2016-02-01              40             0.90
+$ Rscript 01b-clean-other-events.R --site_info_path=... --tillage_dir=... --outdir=/tmp/nm-01b-oV0u/drv/base-with-col-localpecan/clean
+Writing harvest output
+Writing planting output
+Writing tillage output
+Error in `dplyr::mutate()`:
+ℹ In argument: `tillage_eff_0to1 =
+  PEcAn.data.land::ndti_to_sipnet_tillage(.data$ndti_pct_change/100)`.
+Caused by error:
+! 'ndti_to_sipnet_tillage' is not an exported object from 'namespace:PEcAn.data.land'
+exit status: 1
+OUTPUT: clean/tillage.parquet NOT written
+
+===== head-with-col-upstreamshim :: script={run-worktree}/tools/event_prep/01b-clean-other-events.R  R_LIBS=/tmp/nm-01b-oV0u/shimlib  input=with tillage_eff_0to1 column
+INPUT tillage rows:
+  event_type parcel_id       date ndti_pct_change tillage_eff_0to1
+1    tillage         2 2016-02-01              10             0.15
+2    tillage         4 2016-02-01              50             0.35
+3    tillage         7 2016-02-01              80             0.65
+4    tillage         9 2016-02-01              40             0.90
+$ Rscript 01b-clean-other-events.R --site_info_path=... --tillage_dir=... --outdir=/tmp/nm-01b-oV0u/drv/head-with-col-upstreamshim/clean
+Writing harvest output
+Writing planting output
+Writing tillage output
+Writing phenology output
+exit status: 0
+OUTPUT clean/tillage.parquet:
+ event_type site_id       date tillage_eff_0to1
+    tillage       2 2016-02-01             0.15
+    tillage       4 2016-02-01             0.35
+    tillage       7 2016-02-01             0.65
+
+===== base-with-col-upstreamshim :: script=/tmp/nm-01b-oV0u/base/event_prep/01b-clean-other-events.R  R_LIBS=/tmp/nm-01b-oV0u/shimlib  input=with tillage_eff_0to1 column
+INPUT tillage rows:
+  event_type parcel_id       date ndti_pct_change tillage_eff_0to1
+1    tillage         2 2016-02-01              10             0.15
+2    tillage         4 2016-02-01              50             0.35
+3    tillage         7 2016-02-01              80             0.65
+4    tillage         9 2016-02-01              40             0.90
+$ Rscript 01b-clean-other-events.R --site_info_path=... --tillage_dir=... --outdir=/tmp/nm-01b-oV0u/drv/base-with-col-upstreamshim/clean
+Writing harvest output
+Writing planting output
+Writing tillage output
+Writing phenology output
+exit status: 0
+OUTPUT clean/tillage.parquet:
+ event_type site_id       date tillage_eff_0to1
+    tillage       2 2016-02-01              0.0
+    tillage       4 2016-02-01              0.5
+    tillage       7 2016-02-01              1.0
+
+===== head-no-col-upstreamshim :: script={run-worktree}/tools/event_prep/01b-clean-other-events.R  R_LIBS=/tmp/nm-01b-oV0u/shimlib  input=without tillage_eff_0to1 column
+INPUT tillage rows:
+  event_type parcel_id       date ndti_pct_change
+1    tillage         2 2016-02-01              10
+2    tillage         4 2016-02-01              50
+3    tillage         7 2016-02-01              80
+4    tillage         9 2016-02-01              40
+$ Rscript 01b-clean-other-events.R --site_info_path=... --tillage_dir=... --outdir=/tmp/nm-01b-oV0u/drv/head-no-col-upstreamshim/clean
+Writing harvest output
+Writing planting output
+Writing tillage output
+Writing phenology output
+exit status: 0
+OUTPUT clean/tillage.parquet:
+ event_type site_id       date tillage_eff_0to1
+    tillage       2 2016-02-01              0.0
+    tillage       4 2016-02-01              0.5
+    tillage       7 2016-02-01              1.0
+
+===== head-no-col-localpecan :: script={run-worktree}/tools/event_prep/01b-clean-other-events.R  R_LIBS=<unset>  input=without tillage_eff_0to1 column
+INPUT tillage rows:
+  event_type parcel_id       date ndti_pct_change
+1    tillage         2 2016-02-01              10
+2    tillage         4 2016-02-01              50
+3    tillage         7 2016-02-01              80
+4    tillage         9 2016-02-01              40
+$ Rscript 01b-clean-other-events.R --site_info_path=... --tillage_dir=... --outdir=/tmp/nm-01b-oV0u/drv/head-no-col-localpecan/clean
+Writing harvest output
+Writing planting output
+Writing tillage output
+Error in `dplyr::mutate()`:
+ℹ In argument: `tillage_eff_0to1 =
+  PEcAn.data.land::ndti_to_sipnet_tillage(.data$ndti_pct_change/100)`.
+Caused by error:
+! 'ndti_to_sipnet_tillage' is not an exported object from 'namespace:PEcAn.data.land'
+exit status: 1
+OUTPUT: clean/tillage.parquet NOT written
+
