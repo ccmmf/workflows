@@ -80,37 +80,37 @@ step_dispatch_configuration:
   convert-clim:
     slurm: true
     method: srun
-    additional_arguments: "--account=bgat-delta-cpu --partition=cpu --mem=0 --tasks=1 --cpus-per-task=24"
+    additional_arguments: "--account=bgat-delta-cpu --partition=cpu --mem=0 --tasks=1 --cpus-per-task=24 --time=01:00:00"
   build-ic:
     slurm: true
     method: srun
-    additional_arguments: "--account=bgat-delta-cpu --partition=cpu --mem=0 --tasks=1 --cpus-per-task=24"
+    additional_arguments: "--account=bgat-delta-cpu --partition=cpu --mem=0 --tasks=1 --cpus-per-task=24 --time=02:00:00"
   build-events:
     slurm: true
     method: srun
-    additional_arguments: "--account=bgat-delta-cpu --partition=cpu --mem=0 --tasks=1 --cpus-per-task=1"
+    additional_arguments: "--account=bgat-delta-cpu --partition=cpu --mem=0 --tasks=1 --cpus-per-task=1 --time=04:00:00"
   build-xml:
     slurm: true
     method: srun
-    additional_arguments: "--account=bgat-delta-cpu --partition=cpu --mem=4GB --tasks=1 --cpus-per-task=1"
+    additional_arguments: "--account=bgat-delta-cpu --partition=cpu --mem=4GB --tasks=1 --cpus-per-task=1 --time=01:00:00"
   set-up-runs:
     slurm: true
     method: srun
-    additional_arguments: "--account=bgat-delta-cpu --partition=cpu --mem=8GB --tasks=1 --cpus-per-task=1 --time 24:00:00"
+    additional_arguments: "--account=bgat-delta-cpu --partition=cpu --mem=8GB --tasks=1 --cpus-per-task=1 --time=24:00:00"
   run-model:
     slurm: true
     method: srun
     additional_arguments: "--account=bgat-delta-cpu --partition=cpu --mem=2GB --tasks=1 --cpus-per-task=1 --time=12:00:00"
 
 # Switch dispatch method for parallel execution (local-gnu-parallel, slurm-dispatch, etc.).
-pecan_parallelism_mode: local-gnu-parallel
+pecan_parallelism_mode: slurm-sbatch
 sbatch_additional_arguments: "--account=bgat-delta-cpu --partition=cpu --tasks=1 --cpus-per-task=1 --mem=2GB --time=00:05:00"  # Extra flags for every sbatch call (ensemble-member submission), e.g. "-p node --account=foo".
 
 # Steps the manifest marks eligible for srun-wrapping run under srun
 # automatically when workflow_parallelism_mode is slurm-srun (the default);
 # set to local to force every step to run unwrapped (does not affect
 # pecan_parallelism_mode: slurm-sbatch above).
-workflow_parallelism_mode: local
+workflow_parallelism_mode: slurm-srun
 # --mem=0 requests all memory on the allocated node (documented Slurm
 # behavior, not "unlimited") -- default here to avoid OOM on steps like
 # build-ic; add "-p <partition>" here too if your cluster needs one (no
