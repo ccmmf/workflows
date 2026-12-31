@@ -90,6 +90,16 @@ args <- optparse::OptionParser(option_list = options) |>
 set.seed(6824625)
 library(tidyverse)
 
+# Helpers live in tools/ic_prep/; find them from the --file= argument that
+# Rscript passes, whatever the working directory.
+this_file <- function() {
+  cmd_args <- commandArgs(trailingOnly = FALSE)
+  normalizePath(sub("^--file=", "", grep("^--file=", cmd_args, value = TRUE)))
+}
+source(file.path(
+  dirname(this_file()), "..", "tools", "ic_prep", "wood_carbon_from_map.R"
+))
+
 # Do parallel processing in separate R processes instead of via forking
 # (without this the {furrr} calls inside soilgrids_soilC_extract
 # 	were crashing for me. TODO check if this is machine-specific)
@@ -441,8 +451,25 @@ ic_samples <- initial_condition_estimated |>
       tidyr::replace_na(LAI, 0) / SLA * (leafC / 100)
     ),
     LAI = if_else(force_zero_agb, 0, LAI),
-    wood_carbon_content = pmax(AbvGrndWood - leaf_carbon_content, 0)
+    # Wood is the map's aboveground C left after the leaves. Where the leaves
+    # would take all of it, the map's C is the wood instead, so the plant
+    # starts with living wood and roots and Sipnet does not count it as dead
+    # (see tools/ic_prep/wood_carbon_from_map.R)
+    wood_carbon_content = wood_carbon_from_map(
+      AbvGrndWood, leaf_carbon_content
+    )
   )
+
+map_wood <- canopy_exceeds_map(
+  ic_samples$AbvGrndWood, ic_samples$leaf_carbon_content
+)
+if (any(map_wood)) {
+  PEcAn.logger::logger.info(
+    "LAI based leaf C was at least the map's aboveground C in", sum(map_wood),
+    "IC draws at", dplyr::n_distinct(ic_samples$site_id[map_wood]),
+    "sites; took the map's C as their wood"
+  )
+}
 
 if ("soil_c_to_n" %in% additional_params$varname) {
   ic_samples$soil_organic_nitrogen_content <-
