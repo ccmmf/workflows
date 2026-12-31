@@ -45,7 +45,6 @@ external_paths:
         pft_map: "demo_data_20260909/crop2pft.csv"
         wrf_nc_dir: "data_raw/met/wrf_45km/"
         prev_inventory_dir: "run-inventory/output/"
-        sipnet_binary: "/Users/chrisb/clones/sipnet/sipnet_v2.2.0"
 
     
 
@@ -64,7 +63,6 @@ paths:
   pft_map: "data_raw/crop2pft.csv"
   wrf_nc_dir: "data_raw/met/wrf_45km"
   met_dir: "data/wrf_45km_sipnet"
-  sipnet_binary: "sipnet.git"
 
 # WRF model info for projections
 wrf_models: "CESM2,CNRM-ESM2-1,EC-Earth3,EC-Earth3-Veg,FGOALS-g3,MIROC6,MPI-ESM1-2-HR,TaiESM1"

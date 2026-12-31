@@ -42,7 +42,6 @@ external_paths:
         landtrendr_agb_file: "data_raw/IC/landtrendr_2016_biomass_by_dwr_parcel.parquet"
         pft_dir: "demo_data_20260909/pfts"
         pft_map: "demo_data_20260909/crop2pft.csv"
-        sipnet_binary: "/Users/chrisb/clones/sipnet/sipnet_v2.2.0"
 
     
 
@@ -58,7 +57,6 @@ paths:
   landtrendr_agb_file: "data_raw/IC/landtrendr_2016_biomass_by_dwr_parcel.parquet"
   pft_dir: "data_raw/pfts"
   pft_map: "data_raw/crop2pft.csv"
-  sipnet_binary: "sipnet.git"
 
 # WRF model info for projections
 wrf_models: "CESM2,CNRM-ESM2-1,EC-Earth3,EC-Earth3-Veg,FGOALS-g3,MIROC6,MPI-ESM1-2-HR,TaiESM1"
