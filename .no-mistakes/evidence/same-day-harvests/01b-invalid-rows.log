@@ -1,0 +1,24 @@
+=== 01b on over_tol fixture ===
+Writing harvest output
+Error in combine_same_day_harvests(dplyr::collect(dplyr::select(dplyr::arrange(dplyr::mutate(dplyr::filter(harmonize_siteid(arrow::open_dataset(args$harvest_dir,  : 
+  1 harvest row(s) have missing or negative fractions, or remove more than the whole pool on their own; first: site 2 date 2016-05-01
+Calls: <Anonymous> -> combine_same_day_harvests
+Execution halted
+EXIT STATUS: 1
+harvest.parquet written: no
+=== 01b on negative fixture ===
+Writing harvest output
+Error in combine_same_day_harvests(dplyr::collect(dplyr::select(dplyr::arrange(dplyr::mutate(dplyr::filter(harmonize_siteid(arrow::open_dataset(args$harvest_dir,  : 
+  1 harvest row(s) have missing or negative fractions, or remove more than the whole pool on their own; first: site 2 date 2016-05-01
+Calls: <Anonymous> -> combine_same_day_harvests
+Execution halted
+EXIT STATUS: 1
+harvest.parquet written: no
+=== 01b on missing fixture ===
+Writing harvest output
+Error in combine_same_day_harvests(dplyr::collect(dplyr::select(dplyr::arrange(dplyr::mutate(dplyr::filter(harmonize_siteid(arrow::open_dataset(args$harvest_dir,  : 
+  1 harvest row(s) have missing or negative fractions, or remove more than the whole pool on their own; first: site 2 date 2016-05-01
+Calls: <Anonymous> -> combine_same_day_harvests
+Execution halted
+EXIT STATUS: 1
+harvest.parquet written: no

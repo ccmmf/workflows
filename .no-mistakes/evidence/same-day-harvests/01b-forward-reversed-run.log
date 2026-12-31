@@ -1,0 +1,48 @@
+=== 01b on forward fixture ===
+Writing harvest output
+Combined 4 harvest rows on 2 site-date(s) into one sequential harvest each
+Writing planting output
+Writing tillage output
+Error in `dplyr::mutate()`:
+ℹ In argument: `tillage_eff_0to1 =
+  PEcAn.data.land::ndti_to_sipnet_tillage(.data$ndti_pct_change/100)`.
+Caused by error:
+! 'ndti_to_sipnet_tillage' is not an exported object from 'namespace:PEcAn.data.land'
+Backtrace:
+     ▆
+  1. ├─dplyr::mutate(dplyr::collect(tillage), tillage_eff_0to1 = PEcAn.data.land::ndti_to_sipnet_tillage(.data$ndti_pct_change/100))
+  2. ├─dplyr:::mutate.data.frame(dplyr::collect(tillage), tillage_eff_0to1 = PEcAn.data.land::ndti_to_sipnet_tillage(.data$ndti_pct_change/100))
+  3. │ └─dplyr:::mutate_cols(.data, dplyr_quosures(...), by)
+  4. │   ├─base::withCallingHandlers(...)
+  5. │   └─dplyr:::mutate_col(dots[[i]], data, mask, new_columns)
+  6. │     └─mask$eval_all_mutate(quo)
+  7. │       └─dplyr (local) eval()
+  8. └─base::.handleSimpleError(...)
+  9.   └─dplyr (local) h(simpleError(msg, call))
+ 10.     └─rlang::abort(message, class = error_class, parent = parent, call = error_call)
+Execution halted
+EXIT STATUS: 1
+=== 01b on reversed fixture ===
+Writing harvest output
+Combined 4 harvest rows on 2 site-date(s) into one sequential harvest each
+Writing planting output
+Writing tillage output
+Error in `dplyr::mutate()`:
+ℹ In argument: `tillage_eff_0to1 =
+  PEcAn.data.land::ndti_to_sipnet_tillage(.data$ndti_pct_change/100)`.
+Caused by error:
+! 'ndti_to_sipnet_tillage' is not an exported object from 'namespace:PEcAn.data.land'
+Backtrace:
+     ▆
+  1. ├─dplyr::mutate(dplyr::collect(tillage), tillage_eff_0to1 = PEcAn.data.land::ndti_to_sipnet_tillage(.data$ndti_pct_change/100))
+  2. ├─dplyr:::mutate.data.frame(dplyr::collect(tillage), tillage_eff_0to1 = PEcAn.data.land::ndti_to_sipnet_tillage(.data$ndti_pct_change/100))
+  3. │ └─dplyr:::mutate_cols(.data, dplyr_quosures(...), by)
+  4. │   ├─base::withCallingHandlers(...)
+  5. │   └─dplyr:::mutate_col(dots[[i]], data, mask, new_columns)
+  6. │     └─mask$eval_all_mutate(quo)
+  7. │       └─dplyr (local) eval()
+  8. └─base::.handleSimpleError(...)
+  9.   └─dplyr (local) h(simpleError(msg, call))
+ 10.     └─rlang::abort(message, class = error_class, parent = parent, call = error_call)
+Execution halted
+EXIT STATUS: 1

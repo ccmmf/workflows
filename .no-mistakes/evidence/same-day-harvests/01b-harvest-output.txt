@@ -1,0 +1,16 @@
+--- harvest.parquet written by 01b (forward input order) ---
+  event_type site_id       date frac_above_removed_0to1 frac_below_removed_0to1 frac_above_to_litter_0to1 frac_below_to_litter_0to1
+1    harvest   15499 2016-04-15                  0.2740                  0.0000                    0.0000                   0.00000
+2    harvest  107465 2016-04-15                  0.2740                  0.0000                    0.7260                   1.00000
+3    harvest  107465 2017-06-26                  0.0996                  0.0000                    0.0000                   0.00000
+4    harvest  285241 2016-11-17                  0.7150                  0.9608                    0.2850                   0.03922
+5    harvest  285241 2017-11-17                  0.6783                  0.9608                    0.3217                   0.03920
+
+--- identical to reversed input order: TRUE 
+--- per-pool sums (above, below) ---
+  site_id       date  above   below
+1   15499 2016-04-15 0.2740 0.00000
+2  107465 2016-04-15 1.0000 1.00000
+3  107465 2017-06-26 0.0996 0.00000
+4  285241 2016-11-17 1.0000 1.00002
+5  285241 2017-11-17 1.0000 1.00000

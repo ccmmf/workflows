@@ -1,0 +1,12 @@
+--- events-107465.in written by PEcAn.SIPNET::write.events.SIPNET from clean/harvest.parquet (this change)---
+2026-12-31 15:06:03.551284 INFO   [PEcAn.data.land::validate_events_json] : 
+   events_json file is valid: /tmp/nm-data/sipnet-events/clean/events.json 
+2016  106 harv   0.274 0 0.726 1
+2017  177 harv   0.0996 0 0 0
+--- events-107465.in written by PEcAn.SIPNET::write.events.SIPNET from clean-base/harvest.parquet (base commit f0c199f)---
+2026-12-31 15:06:04.431178 INFO   [PEcAn.data.land::validate_events_json] : 
+   events_json file is valid: 
+   /tmp/nm-data/sipnet-events/clean-base/events.json 
+2016  106 harv   0.274 0 0 0
+2016  106 harv   0 0 1 1
+2017  177 harv   0.0996 0 0 0

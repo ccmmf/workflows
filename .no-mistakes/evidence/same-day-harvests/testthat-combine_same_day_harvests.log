@@ -1,0 +1,15 @@
+⠏ |          0 | combine_same_day_harvests                                      
+⠋ |          1 | combine_same_day_harvests                                      
+⠋ |         71 | combine_same_day_harvests                                      
+⠙ |        162 | combine_same_day_harvests                                      
+⠼ |        245 | combine_same_day_harvests                                      
+⠙ |        332 | combine_same_day_harvests                                      
+⠋ |      1 380 | combine_same_day_harvests                                      
+✔ |      1 380 | combine_same_day_harvests
+
+══ Results ═════════════════════════════════════════════════════════════════════
+── Skipped tests (1) ───────────────────────────────────────────────────────────
+• PEcAn.data.land::ndti_to_sipnet_tillage() not available (1):
+  'test-combine_same_day_harvests.R:129:3'
+
+[ FAIL 0 | WARN 0 | SKIP 1 | PASS 380 ]

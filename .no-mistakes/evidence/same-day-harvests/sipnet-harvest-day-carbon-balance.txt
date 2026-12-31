@@ -1,0 +1,6 @@
+SIPNET main events.out, harvest day 2016-106 (combined row 'harv 0.274 0 0.726 1'):
+2016  106  harv     eventSoilC=1871.33,eventLitterC=0.00,eventLeafC=-117.11,eventWoodC=-1239.11,eventAccountingC=-7.69,eventFineRootC=-459.46,eventCoarseRootC=-421.66,eventOutputC=373.88
+plant C leaving pools = 2245.03
+soil+litter+exported = 2245.21
+imbalance = 0.008%
+exported / above-ground (leaf+wood+accounting) = 0.2741

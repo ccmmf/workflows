@@ -1,0 +1,20 @@
+=== SIPNET main (41b008e) with events from clean-base ===
+2016  106 harv   0.274 0 0 0
+2016  106 harv   0 0 1 1
+2017  177 harv   0.0996 0 0 0
+[INFO   ] Reading config from file sipnet.in
+[INFO   ] Begin reading event data from file events.in
+[INFO   ] Multiple harvest events found for year 2016 day 106; reporting will be combined into one event line
+[ERROR  ] Harvest event(s) at year 2016 day 106 has total above-ground or below-ground removal + transfer fraction > 1.0 (above 1.274, below 1.000)
+SIPNET EXIT STATUS: 3
+sipnet.out rows: 841; last: 2016 105
+=== SIPNET main (41b008e) with events from clean ===
+2016  106 harv   0.274 0 0.726 1
+2017  177 harv   0.0996 0 0 0
+[INFO   ] Reading config from file sipnet.in
+[INFO   ] Begin reading event data from file events.in
+[INFO   ] Plant mortality detected after harvest event: total fraction removed 0.166 total fraction transferred 0.834 on year 2016 day 106 time  0.574; zeroing out biomass pools
+[INFO   ] Leaf on creation 114.6094 exceeds available C 0.0000 (C ratio: 0.0000, N ratio: 1.0000), reducing leaf-on growth by 100.00% on year 2017 day 49 time 0.263
+[WARNING] Harvest event at year 2017 day 177 has no biomass to remove or transfer
+SIPNET EXIT STATUS: 0
+sipnet.out rows: 5849; last: 2017 365
