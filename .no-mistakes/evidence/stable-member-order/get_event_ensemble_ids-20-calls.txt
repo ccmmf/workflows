@@ -1,0 +1,31 @@
+duckdb 2.0.1 | PEcAn.data.land from /tmp/nm-evtest-88tu/lib/PEcAn.data.land 
+Warning message:
+duckdb's dbplyr backend needs dbplyr 2.6.0 or later, but dbplyr 2.5.1 is loaded.
+Translations such as `n_distinct()` will fail.
+Install a newer dbplyr and restart R. 
+raw get_event_ensemble_ids: fertilization 20 distinct orders in 20 calls; first call: ens_019,ens_003,ens_011,ens_013,ens_006,ens_018
+raw get_event_ensemble_ids: harvest        1 distinct orders in 20 calls; first call: _NO_EVENT_ENSEMBLE
+raw get_event_ensemble_ids: irrigation    19 distinct orders in 20 calls; first call: irr_ens_014,irr_ens_015,irr_ens_004,irr_ens_009,irr_ens_003,irr_ens_012
+raw get_event_ensemble_ids: leafoff        1 distinct orders in 20 calls; first call: _NO_EVENT_ENSEMBLE
+raw get_event_ensemble_ids: leafon         1 distinct orders in 20 calls; first call: _NO_EVENT_ENSEMBLE
+raw get_event_ensemble_ids: planting       1 distinct orders in 20 calls; first call: _NO_EVENT_ENSEMBLE
+raw get_event_ensemble_ids: tillage        1 distinct orders in 20 calls; first call: _NO_EVENT_ENSEMBLE
+pair_event_members manifests: 1 distinct in 20 calls
+ ensemble_id                  json_path fertilization            harvest
+     ens_001 events/events_ens_001.json       ens_001 _NO_EVENT_ENSEMBLE
+     ens_002 events/events_ens_002.json       ens_002 _NO_EVENT_ENSEMBLE
+     ens_003 events/events_ens_003.json       ens_003 _NO_EVENT_ENSEMBLE
+     ens_010 events/events_ens_010.json       ens_010 _NO_EVENT_ENSEMBLE
+     ens_020 events/events_ens_020.json       ens_020 _NO_EVENT_ENSEMBLE
+  irrigation            leafoff             leafon           planting
+ irr_ens_001 _NO_EVENT_ENSEMBLE _NO_EVENT_ENSEMBLE _NO_EVENT_ENSEMBLE
+ irr_ens_002 _NO_EVENT_ENSEMBLE _NO_EVENT_ENSEMBLE _NO_EVENT_ENSEMBLE
+ irr_ens_003 _NO_EVENT_ENSEMBLE _NO_EVENT_ENSEMBLE _NO_EVENT_ENSEMBLE
+ irr_ens_010 _NO_EVENT_ENSEMBLE _NO_EVENT_ENSEMBLE _NO_EVENT_ENSEMBLE
+ irr_ens_020 _NO_EVENT_ENSEMBLE _NO_EVENT_ENSEMBLE _NO_EVENT_ENSEMBLE
+            tillage
+ _NO_EVENT_ENSEMBLE
+ _NO_EVENT_ENSEMBLE
+ _NO_EVENT_ENSEMBLE
+ _NO_EVENT_ENSEMBLE
+ _NO_EVENT_ENSEMBLE

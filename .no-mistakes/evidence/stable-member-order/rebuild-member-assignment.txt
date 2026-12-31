@@ -1,0 +1,137 @@
+# Real workflow/02a_build_events.R (01a, 01c, 01b, 02) run on identical synthetic inputs: 6 sites, 20 irrigation + 20 fertilization/compost members
+# Member m encoded in amounts (irrig = m/10 cm + day term; mineral fert = m/10 g/m2; compost org C = m g/m2), recovered from each events-*.in
+# PEcAn.data.land develop @6dcf0f4 + duckdb 2.0.1 in a disposable library
+
+########## BASE commit f0c199f (before fix): two rebuilds ##########
+
+== baseA: 120 .in files; ens -> member carried (irrigation / mineral fert / compost)
+  ens_001: irr 14 | fert 19 | compost 19
+  ens_002: irr 15 | fert 3 | compost 3
+  ens_003: irr 9 | fert 13 | compost 13
+  ens_004: irr 4 | fert 11 | compost 11
+  ens_005: irr 3 | fert 6 | compost 6
+  ens_006: irr 12 | fert 18 | compost 18
+  ens_007: irr 19 | fert 20 | compost 20
+  ens_008: irr 13 | fert 9 | compost 9
+  ens_009: irr 2 | fert 2 | compost 2
+  ens_010: irr 7 | fert 8 | compost 8
+  ens_011: irr 16 | fert 7 | compost 7
+  ens_012: irr 5 | fert 14 | compost 14
+  ens_013: irr 20 | fert 15 | compost 15
+  ens_014: irr 11 | fert 5 | compost 5
+  ens_015: irr 8 | fert 4 | compost 4
+  ens_016: irr 1 | fert 17 | compost 17
+  ens_017: irr 6 | fert 12 | compost 12
+  ens_018: irr 18 | fert 10 | compost 10
+  ens_019: irr 10 | fert 1 | compost 1
+  ens_020: irr 17 | fert 16 | compost 16 
+  ens_k carries member k for irrigation in 12/120 files, mineral fert 0/120, compost 0/120
+  irrigation and fertilization from the same member number: 6/120 files
+
+== baseB: 120 .in files; ens -> member carried (irrigation / mineral fert / compost)
+  ens_001: irr 14 | fert 19 | compost 19
+  ens_002: irr 15 | fert 3 | compost 3
+  ens_003: irr 4 | fert 11 | compost 11
+  ens_004: irr 9 | fert 6 | compost 6
+  ens_005: irr 3 | fert 13 | compost 13
+  ens_006: irr 12 | fert 20 | compost 20
+  ens_007: irr 19 | fert 18 | compost 18
+  ens_008: irr 13 | fert 9 | compost 9
+  ens_009: irr 2 | fert 8 | compost 8
+  ens_010: irr 16 | fert 2 | compost 2
+  ens_011: irr 7 | fert 7 | compost 7
+  ens_012: irr 20 | fert 14 | compost 14
+  ens_013: irr 5 | fert 5 | compost 5
+  ens_014: irr 11 | fert 15 | compost 15
+  ens_015: irr 8 | fert 10 | compost 10
+  ens_016: irr 6 | fert 17 | compost 17
+  ens_017: irr 1 | fert 12 | compost 12
+  ens_018: irr 18 | fert 4 | compost 4
+  ens_019: irr 10 | fert 16 | compost 16
+  ens_020: irr 17 | fert 1 | compost 1 
+  ens_k carries member k for irrigation in 6/120 files, mineral fert 0/120, compost 0/120
+  irrigation and fertilization from the same member number: 12/120 files
+
+== baseA vs baseB: 18 of 120 events-*.in files byte-identical; 18 identical after sorting lines; ens->member assignment identical in 18 of 120 files
+
+########## FIX commit 1051bfc: three rebuilds ##########
+
+== fixA: 120 .in files; ens -> member carried (irrigation / mineral fert / compost)
+  ens_001: irr 1 | fert 1 | compost 1
+  ens_002: irr 2 | fert 2 | compost 2
+  ens_003: irr 3 | fert 3 | compost 3
+  ens_004: irr 4 | fert 4 | compost 4
+  ens_005: irr 5 | fert 5 | compost 5
+  ens_006: irr 6 | fert 6 | compost 6
+  ens_007: irr 7 | fert 7 | compost 7
+  ens_008: irr 8 | fert 8 | compost 8
+  ens_009: irr 9 | fert 9 | compost 9
+  ens_010: irr 10 | fert 10 | compost 10
+  ens_011: irr 11 | fert 11 | compost 11
+  ens_012: irr 12 | fert 12 | compost 12
+  ens_013: irr 13 | fert 13 | compost 13
+  ens_014: irr 14 | fert 14 | compost 14
+  ens_015: irr 15 | fert 15 | compost 15
+  ens_016: irr 16 | fert 16 | compost 16
+  ens_017: irr 17 | fert 17 | compost 17
+  ens_018: irr 18 | fert 18 | compost 18
+  ens_019: irr 19 | fert 19 | compost 19
+  ens_020: irr 20 | fert 20 | compost 20 
+  ens_k carries member k for irrigation in 120/120 files, mineral fert 120/120, compost 120/120
+  irrigation and fertilization from the same member number: 120/120 files
+
+== fixB: 120 .in files; ens -> member carried (irrigation / mineral fert / compost)
+  ens_001: irr 1 | fert 1 | compost 1
+  ens_002: irr 2 | fert 2 | compost 2
+  ens_003: irr 3 | fert 3 | compost 3
+  ens_004: irr 4 | fert 4 | compost 4
+  ens_005: irr 5 | fert 5 | compost 5
+  ens_006: irr 6 | fert 6 | compost 6
+  ens_007: irr 7 | fert 7 | compost 7
+  ens_008: irr 8 | fert 8 | compost 8
+  ens_009: irr 9 | fert 9 | compost 9
+  ens_010: irr 10 | fert 10 | compost 10
+  ens_011: irr 11 | fert 11 | compost 11
+  ens_012: irr 12 | fert 12 | compost 12
+  ens_013: irr 13 | fert 13 | compost 13
+  ens_014: irr 14 | fert 14 | compost 14
+  ens_015: irr 15 | fert 15 | compost 15
+  ens_016: irr 16 | fert 16 | compost 16
+  ens_017: irr 17 | fert 17 | compost 17
+  ens_018: irr 18 | fert 18 | compost 18
+  ens_019: irr 19 | fert 19 | compost 19
+  ens_020: irr 20 | fert 20 | compost 20 
+  ens_k carries member k for irrigation in 120/120 files, mineral fert 120/120, compost 120/120
+  irrigation and fertilization from the same member number: 120/120 files
+
+== fixC: 120 .in files; ens -> member carried (irrigation / mineral fert / compost)
+  ens_001: irr 1 | fert 1 | compost 1
+  ens_002: irr 2 | fert 2 | compost 2
+  ens_003: irr 3 | fert 3 | compost 3
+  ens_004: irr 4 | fert 4 | compost 4
+  ens_005: irr 5 | fert 5 | compost 5
+  ens_006: irr 6 | fert 6 | compost 6
+  ens_007: irr 7 | fert 7 | compost 7
+  ens_008: irr 8 | fert 8 | compost 8
+  ens_009: irr 9 | fert 9 | compost 9
+  ens_010: irr 10 | fert 10 | compost 10
+  ens_011: irr 11 | fert 11 | compost 11
+  ens_012: irr 12 | fert 12 | compost 12
+  ens_013: irr 13 | fert 13 | compost 13
+  ens_014: irr 14 | fert 14 | compost 14
+  ens_015: irr 15 | fert 15 | compost 15
+  ens_016: irr 16 | fert 16 | compost 16
+  ens_017: irr 17 | fert 17 | compost 17
+  ens_018: irr 18 | fert 18 | compost 18
+  ens_019: irr 19 | fert 19 | compost 19
+  ens_020: irr 20 | fert 20 | compost 20 
+  ens_k carries member k for irrigation in 120/120 files, mineral fert 120/120, compost 120/120
+  irrigation and fertilization from the same member number: 120/120 files
+
+== fixA vs fixB: 120 of 120 events-*.in files byte-identical; 120 identical after sorting lines; ens->member assignment identical in 120 of 120 files
+
+== fixA vs fixC: 120 of 120 events-*.in files byte-identical; 120 identical after sorting lines; ens->member assignment identical in 120 of 120 files
+
+########## FIX: 02 invoked directly (Rscript ../tools/event_prep/02-...R from workflow/) vs build A ##########
+
+== fixA vs direct: 120 of 120 events-*.in files byte-identical; 120 identical after sorting lines; ens->member assignment identical in 120 of 120 files

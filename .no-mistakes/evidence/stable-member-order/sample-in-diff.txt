@@ -1,0 +1,26 @@
+### diff baseA vs baseB ens_003/events-2001.in (first 12 lines)
+1,3c1,3
+< 2016  11  fert   0 0 1.3
+< 2016  11  irrig  0.9 0
+< 2016  14  fert   0.1 13 0
+---
+> 2016  11  fert   0 0 1.1
+> 2016  11  irrig  0.4 0
+> 2016  14  fert   0.1 11 0
+6,11c6,11
+< 2016  101  fert   0 0 1.3
+< 2016  101  irrig  0.901 0
+< 2016  104  fert   0.1 13 0
+< 2016  191  fert   0 0 1.3
+< 2016  191  irrig  0.902 0
+< 2016  194  fert   0.1 13 0
+---
+> 2016  101  fert   0 0 1.1
+> 2016  101  irrig  0.401 0
+> 2016  104  fert   0.1 11 0
+> 2016  191  fert   0 0 1.1
+> 2016  191  irrig  0.402 0
+> 2016  194  fert   0.1 11 0
+
+### diff fixA vs fixB ens_003/events-2001.in (whole file)
+(identical)

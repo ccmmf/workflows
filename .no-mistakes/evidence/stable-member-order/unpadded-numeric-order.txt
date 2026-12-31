@@ -1,0 +1,32 @@
+# Unpadded member ids irr_ens_1..irr_ens_12 / ens_1..ens_12 through the real pipeline (fixed commit), two rebuilds
+# Partition dirs on disk (lexical): event_member_id=irr_ens_1 event_member_id=irr_ens_10 event_member_id=irr_ens_11 event_member_id=irr_ens_12 event_member_id=irr_ens_2 event_member_id=irr_ens_3 event_member_id=irr_ens_4 event_member_id=irr_ens_5 event_member_id=irr_ens_6 event_member_id=irr_ens_7 event_member_id=irr_ens_8 event_member_id=irr_ens_9 
+
+== unpadA: 72 .in files; ens -> member carried (irrigation / mineral fert / compost)
+  ens_001: irr 1 | fert 1 | compost 1
+  ens_002: irr 2 | fert 2 | compost 2
+  ens_003: irr 3 | fert 3 | compost 3
+  ens_004: irr 4 | fert 4 | compost 4
+  ens_005: irr 5 | fert 5 | compost 5
+  ens_006: irr 6 | fert 6 | compost 6
+  ens_007: irr 7 | fert 7 | compost 7
+  ens_008: irr 8 | fert 8 | compost 8
+  ens_009: irr 9 | fert 9 | compost 9
+  ens_010: irr 10 | fert 10 | compost 10
+  ens_011: irr 11 | fert 11 | compost 11
+  ens_012: irr 12 | fert 12 | compost 12 
+
+== unpadB: 72 .in files; ens -> member carried (irrigation / mineral fert / compost)
+  ens_001: irr 1 | fert 1 | compost 1
+  ens_002: irr 2 | fert 2 | compost 2
+  ens_003: irr 3 | fert 3 | compost 3
+  ens_004: irr 4 | fert 4 | compost 4
+  ens_005: irr 5 | fert 5 | compost 5
+  ens_006: irr 6 | fert 6 | compost 6
+  ens_007: irr 7 | fert 7 | compost 7
+  ens_008: irr 8 | fert 8 | compost 8
+  ens_009: irr 9 | fert 9 | compost 9
+  ens_010: irr 10 | fert 10 | compost 10
+  ens_011: irr 11 | fert 11 | compost 11
+  ens_012: irr 12 | fert 12 | compost 12 
+
+== unpadA vs unpadB: 72 of 72 events-*.in files byte-identical; 72 identical after sorting lines; ens->member assignment identical in 72 of 72 files
