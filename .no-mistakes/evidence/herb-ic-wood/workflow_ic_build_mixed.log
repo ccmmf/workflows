@@ -1,0 +1,42 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.1.4     ✔ readr     2.1.5
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.1     ✔ tibble    3.3.1
+✔ lubridate 1.9.4     ✔ tidyr     1.3.2
+✔ purrr     1.2.1     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+2026-12-31 19:49:49.050184 INFO   [console] : 
+   Getting estimated soil carbon from SoilGrids 250m 
+2026-12-31 19:49:49.056516 INFO   [console] : 
+   using existing soil C file data/soilgrids_soilC_data.csv 
+2026-12-31 19:49:49.058471 INFO   [console] : Soil moisture 
+2026-12-31 19:49:49.058882 INFO   [console] : 
+   using existing soil moisture file data/sm.csv 
+2026-12-31 19:49:49.060268 INFO   [console] : LAI 
+2026-12-31 19:49:49.060704 INFO   [console] : 
+   using existing LAI file data/LAI_bysite.csv 
+2026-12-31 19:49:49.06199 INFO   [console] : 
+   Aboveground biomass from LandTrendr 
+2026-12-31 19:49:49.06248 INFO   [console] : 
+   using existing LandTrendr AGB file 
+   data/aboveground_biomass_landtrendr.csv 
+2026-12-31 19:49:49.064074 INFO   [console] : Building IC files 
+Warning message:
+There was 1 warning in `mutate()`.
+ℹ In argument: `samp = purrr::map(data$pft_path, sample_pft)`.
+ℹ In row 4.
+Caused by warning in `.f()`:
+! leafGrowth is zero inpfts/annual. Assuming annual crop that starts wth zero AGB. 
+2026-12-31 19:49:49.322878 INFO   [console] : 
+   Leaf C was at least the map's aboveground C in 30 of 80 IC draws at 2 of 
+   4 sites; took the map's C as their wood 
+2026-12-31 19:49:49.324335 DEBUG  [console] : 
+   Not writing these nonstandard variables to the IC files: AbvGrndBiomass, 
+   SLA, leafC, leafGrowth, wood_carbon_fraction, soil_c_to_n, 
+   force_zero_agb 
+2026-12-31 19:49:49.590576 INFO   [console] : 
+   IC files written to IC_files 
+2026-12-31 19:49:49.591036 INFO   [console] : Done 

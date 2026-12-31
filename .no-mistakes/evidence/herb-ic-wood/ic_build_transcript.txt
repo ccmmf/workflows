@@ -1,0 +1,66 @@
+# workflow/02_ic_build.R @2d7453f on synthetic caches (4 sites x 20 draws: woody high AGB, grass straddling leaf C, grass far below leaf C, bare annual leafGrowth=0)
+## log line, mixed fixture
+   Leaf C was at least the map's aboveground C in 30 of 80 IC draws at 2 of 
+   4 sites; took the map's C as their wood 
+## independent count from the written IC files, mixed fixture
+IC files: 80 
+Independent count from IC files: leaf C > 0 and leaf C >= AbvGrndWood in 30 of 80 draws at 2 of 4 sites
+hits by site:
+
+siteA siteB siteC siteD 
+    0    10    20     0 
+hit draws with wood == AbvGrndWood: 30 of 30 
+non-hit draws with wood == max(AbvGrndWood - leaf, 0) (tol 1e-12): 50 of 50 
+draws with wood <= 0 but leaf > 0: 0 
+bare annual siteD: max AbvGrndWood 0 max leaf 0 max wood 0 
+
+## log line, zero fixture (all sites high AGB)
+   Leaf C was at least the map's aboveground C in 0 of 80 IC draws at 0 of 
+   4 sites; took the map's C as their wood 
+## independent count from the written IC files, zero fixture
+IC files: 80 
+Independent count from IC files: leaf C > 0 and leaf C >= AbvGrndWood in 0 of 80 draws at 0 of 4 sites
+hits by site:
+
+siteA siteB siteC siteD 
+    0     0     0     0 
+hit draws with wood == AbvGrndWood: 0 of 0 
+non-hit draws with wood == max(AbvGrndWood - leaf, 0) (tol 1e-12): 80 of 80 
+draws with wood <= 0 but leaf > 0: 0 
+bare annual siteD: max AbvGrndWood 0 max leaf 0 max wood 0 
+
+## base f0c199f workflow vs head on the mixed fixture
+'Leaf C was' lines in base log: 0
+run_wf_base/IC_files vs fx_mixed/IC_files: 80 IC files, 50 byte-identical, 30 with changed values
+variables that changed: wood_carbon_content 
+changed files that are leaf>=map draws, base wood 0 -> head wood = map C: 30 of 30 
+
+## b33214b workflow (before the log line) vs head: log line must not change IC files
+'Leaf C was' lines in b33214b log: 0
+run_wf_b332/IC_files vs fx_mixed/IC_files: 80 IC files, 80 byte-identical, 0 with changed values
+variables that changed: none 
+changed files that are leaf>=map draws, base wood 0 -> head wood = map C: 0 of 0 
+
+## examples/2a_grass/02_ic_build.R (3 sites x 20 draws)
+exit codes: all 0; 'Leaf C was' lines in head log: 0
+run_ex_2a_grass_b33214b/IC_files vs run_ex_2a_grass_2d7453f/IC_files: 60 IC files, 60 byte-identical, 0 with changed values
+variables that changed: none 
+changed files that are leaf>=map draws, base wood 0 -> head wood = map C: 0 of 0 
+run_ex_2a_grass_f0c199f/IC_files vs run_ex_2a_grass_2d7453f/IC_files: 60 IC files, 32 byte-identical, 28 with changed values
+variables that changed: wood_carbon_content 
+changed files that are leaf>=map draws, base wood 0 -> head wood = map C: 28 of 28 
+
+## examples/1b_statewide_woody/02_ic_build.R (3 sites x 20 draws)
+exit codes: all 0; 'Leaf C was' lines in head log: 0
+run_ex_1b_statewide_woody_b33214b/IC_files vs run_ex_1b_statewide_woody_2d7453f/IC_files: 60 IC files, 60 byte-identical, 0 with changed values
+variables that changed: none 
+changed files that are leaf>=map draws, base wood 0 -> head wood = map C: 0 of 0 
+run_ex_1b_statewide_woody_f0c199f/IC_files vs run_ex_1b_statewide_woody_2d7453f/IC_files: 60 IC files, 29 byte-identical, 31 with changed values
+variables that changed: wood_carbon_content 
+changed files that are leaf>=map draws, base wood 0 -> head wood = map C: 31 of 31 
+
+## tools/ic_prep/tests
+wood_carbon_from_map: ......................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+expectations: 22 failed: 0 errors: 0 skipped: 0 
