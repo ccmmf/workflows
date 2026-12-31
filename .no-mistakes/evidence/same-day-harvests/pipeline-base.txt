@@ -1,0 +1,64 @@
+######## base ########
+== harvest.parquet written by 01b ==
+ site_id       date frac_above_removed_0to1 frac_below_removed_0to1
+       2 2016-07-01                 0.50004                  0.0000
+       2 2017-04-25                 0.71500                  0.9608
+       2 2017-04-25                 0.20610                  0.0000
+       3 2016-12-31                 0.46000                  0.0000
+       3 2016-12-31                 0.71500                  0.0000
+  107465 2016-04-15                 0.27400                  0.0000
+  107465 2016-04-15                 0.00000                  0.0000
+  107465 2017-06-26                 0.09960                  0.0000
+  285241 2016-11-17                 0.71500                  0.9608
+ frac_above_to_litter_0to1 frac_below_to_litter_0to1
+                   0.50006                   0.00000
+                   0.28500                   0.03920
+                   0.13350                   0.00000
+                   0.54000                   1.00000
+                   0.28500                   1.00000
+                   0.00000                   0.00000
+                   1.00000                   1.00000
+                   0.00000                   0.00000
+                   0.28500                   0.03922
+max above sum: 1.0001  max below sum: 1.0000199999999999 
+== events.json valid against PEcAn events schema v0.1.2: TRUE ==
+JSON site 2 2016-07-01: 0.5 0 0.5001 0
+JSON site 2 2017-04-25: 0.715 0.9608 0.285 0.0392
+JSON site 2 2017-04-25: 0.2061 0 0.1335 0
+JSON site 3 2016-12-31: 0.46 0 0.54 1
+JSON site 3 2016-12-31: 0.715 0 0.285 1
+JSON site 107465 2016-04-15: 0.274 0 0 0
+JSON site 107465 2016-04-15: 0 0 1 1
+JSON site 107465 2017-06-26: 0.0996 0 0 0
+JSON site 285241 2016-11-17: 0.715 0.9608 0.285 0.0392
+2026-12-31 19:58:13.384438 ERROR  [PEcAn.data.land::validate_events_json] : 
+   events_json does not conform to schema: 
+   /tmp/nm-sdh-CnR7/out_base/events.json; <root>: must be object; 
+   /0/pecan_events_version: must be equal to constant; 
+   /1/pecan_events_version: must be equal to constant; 
+   /2/pecan_events_version: must be equal to constant; 
+   /3/pecan_events_version: must be equal to constant; <root>: must match 
+   exactly one schema in oneOf 
+== events-107465.in ==
+2016  106 harv   0.274 0 0 0
+2016  106 harv   0 0 1 1
+2017  177 harv   0.0996 0 0 0
+== events-2.in ==
+2016  183 harv   0.5 0 0.5001 0
+2017  115 harv   0.715 0.9608 0.285 0.0392
+2017  115 harv   0.2061 0 0.1335 0
+== events-285241.in ==
+2016  322 harv   0.715 0.9608 0.285 0.0392
+== events-3.in ==
+2016  366 harv   0.46 0 0.54 1
+2016  366 harv   0.715 0 0.285 1
+######## SIPNET main (/tmp/nm-sdh-CnR7/sipnet @ 41b008e) on base events ########
+SIPNET main exit status for events-107465: 3
+[ERROR  ] Harvest event(s) at year 2016 day 106 has total above-ground or below-ground removal + transfer fraction > 1.0 (above 1.274, below 1.000)
+SIPNET main exit status for events-285241: 0
+  events.out: 2016  322  plantdeath  harvestFracRemoved=0.81,harvestFracTransferred=0.19,totalWoodC=-0.02,totalRootC=-0.04
+  events.out: 2016  322  harv     eventSoilC=371.93,eventLitterC=0.00,eventLeafC=0.00,eventWoodC=-1201.30,eventAccountingC=0.68,eventFineRootC=-375.93,eventCoarseRootC=-383.02,eventOutputC=1587.58
+SIPNET main exit status for events-2: 3
+[ERROR  ] invalid harvest newEvent for year 2016 day 183; above and below must each add to 1 or less
+SIPNET main exit status for events-3: 3
+[ERROR  ] Harvest event(s) at year 2016 day 366 has total above-ground or below-ground removal + transfer fraction > 1.0 (above 2.000, below 2.000)

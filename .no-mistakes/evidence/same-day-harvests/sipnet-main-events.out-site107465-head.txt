@@ -1,0 +1,5 @@
+year  day  type     param_name=delta[,param_name=delta,...]
+2016   47  leafon   leafOnCreation=114.61,leafOnCreationFromWood=86.11
+2016  106  plantdeath  harvestFracRemoved=0.17,harvestFracTransferred=0.83,totalWoodC=0.60,totalRootC=0.20
+2016  106  harv     eventSoilC=1871.33,eventLitterC=0.00,eventLeafC=-117.11,eventWoodC=-1239.11,eventAccountingC=-7.69,eventFineRootC=-459.46,eventCoarseRootC=-421.66,eventOutputC=373.88
+2017  177  harv     eventSoilC=0.00,eventLitterC=0.00,eventLeafC=0.00,eventWoodC=0.00,eventAccountingC=0.00,eventFineRootC=0.00,eventCoarseRootC=0.00,eventOutputC=0.00

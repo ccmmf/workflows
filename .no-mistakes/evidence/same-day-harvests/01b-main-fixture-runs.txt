@@ -1,0 +1,51 @@
+===== 01b at head (with #87 one-line tillage fix) =====
+Writing harvest output
+Combined 6 harvest rows on 3 site-date(s) into one sequential harvest each
+Warning message:
+1 site-date(s) have more than one terminating harvest; the first (largest removal) is used. Site date: 3 2016-12-31 
+Writing planting output
+Writing tillage output
+Writing phenology output
+01b exit status: 0
+===== 01b at prev (with #87 one-line tillage fix) =====
+Writing harvest output
+Combined 6 harvest rows on 3 site-date(s) into one sequential harvest each
+Warning message:
+In combine_same_day_harvests(dplyr::collect(dplyr::select(dplyr::arrange(dplyr::mutate(dplyr::filter(harmonize_siteid(arrow::open_dataset(args$harvest_dir,  :
+  1 site-date(s) have more than one terminating harvest; the first (largest removal) is used: 3 2016-12-31
+Writing planting output
+Writing tillage output
+Writing phenology output
+01b exit status: 0
+===== 01b at base (with #87 one-line tillage fix) =====
+Writing harvest output
+Writing planting output
+Writing tillage output
+Writing phenology output
+01b exit status: 0
+===== unmodified worktree 01b (no #87 fix) =====
+Writing harvest output
+Combined 6 harvest rows on 3 site-date(s) into one sequential harvest each
+Warning message:
+1 site-date(s) have more than one terminating harvest; the first (largest removal) is used. Site date: 3 2016-12-31 
+Writing planting output
+Writing tillage output
+Error in `dplyr::mutate()`:
+ℹ In argument: `tillage_eff_0to1 =
+  PEcAn.data.land::ndti_to_sipnet_tillage(.data$ndti_pct_change/100)`.
+Caused by error:
+! 'ndti_to_sipnet_tillage' is not an exported object from 'namespace:PEcAn.data.land'
+Backtrace:
+     ▆
+  1. ├─dplyr::mutate(dplyr::collect(tillage), tillage_eff_0to1 = PEcAn.data.land::ndti_to_sipnet_tillage(.data$ndti_pct_change/100))
+  2. ├─dplyr:::mutate.data.frame(dplyr::collect(tillage), tillage_eff_0to1 = PEcAn.data.land::ndti_to_sipnet_tillage(.data$ndti_pct_change/100))
+  3. │ └─dplyr:::mutate_cols(.data, dplyr_quosures(...), by)
+  4. │   ├─base::withCallingHandlers(...)
+  5. │   └─dplyr:::mutate_col(dots[[i]], data, mask, new_columns)
+  6. │     └─mask$eval_all_mutate(quo)
+  7. │       └─dplyr (local) eval()
+  8. └─base::.handleSimpleError(...)
+  9.   └─dplyr (local) h(simpleError(msg, call))
+ 10.     └─rlang::abort(message, class = error_class, parent = parent, call = error_call)
+Execution halted
+01b exit status: 1

@@ -1,0 +1,33 @@
+===== 01b (HEAD) on 'overpool' fixture =====
+Writing harvest output
+Error in combine_same_day_harvests(dplyr::collect(dplyr::select(dplyr::arrange(dplyr::mutate(dplyr::filter(harmonize_siteid(arrow::open_dataset(args$harvest_dir,  : 
+  1 harvest row(s) have missing or negative fractions, or remove more than the whole pool on their own; first: site 2 date 2016-07-01
+Calls: <Anonymous> -> combine_same_day_harvests
+Execution halted
+01b exit status: 1
+===== 01b (HEAD) on 'negative' fixture =====
+Writing harvest output
+Error in combine_same_day_harvests(dplyr::collect(dplyr::select(dplyr::arrange(dplyr::mutate(dplyr::filter(harmonize_siteid(arrow::open_dataset(args$harvest_dir,  : 
+  1 harvest row(s) have missing or negative fractions, or remove more than the whole pool on their own; first: site 2 date 2016-07-01
+Calls: <Anonymous> -> combine_same_day_harvests
+Execution halted
+01b exit status: 1
+===== 01b (HEAD) on 'manyterm' fixture =====
+Writing harvest output
+Combined 2038 harvest rows on 1019 site-date(s) into one sequential harvest each
+Warning message:
+1019 site-date(s) have more than one terminating harvest; the first (largest removal) is used. First 5 (site date): 1 2016-12-31, 2 2016-12-31, 3 2016-12-31, 4 2016-12-31, 5 2016-12-31 
+Writing planting output
+Writing tillage output
+Writing phenology output
+01b exit status: 0
+===== 01b (prev commit 15cc2a2) on 'manyterm' fixture, for comparison =====  (log lines cut to 400 chars here; the full prev warning ends in "[... truncated]")
+Writing harvest output
+Combined 2038 harvest rows on 1019 site-date(s) into one sequential harvest each
+Warning message:
+In combine_same_day_harvests(dplyr::collect(dplyr::select(dplyr::arrange(dplyr::mutate(dplyr::filter(harmonize_siteid(arrow::open_dataset(args$harvest_dir,  :
+  1019 site-date(s) have more than one terminating harvest; the first (largest removal) is used: 1 2016-12-31, 2 2016-12-31, 3 2016-12-31, 4 2016-12-31, 5 2016-12-31, 6 2016-12-31, 7 2016-12-31, 8 2016-12-31, 9 2016-12-31, 10 2016-12-31, 11 2016-12-31, 12 2016-12-31, 13 2016-12-31, 14 2016-12-31, 15 2016-12-31, 16 2016-12-31, 17 2016-12-31, 18 2016-12-31, 19 2016-12-31, 20 2016-12-31, 21 2016-12-3
+Writing planting output
+Writing tillage output
+Writing phenology output
+01b exit status: 0

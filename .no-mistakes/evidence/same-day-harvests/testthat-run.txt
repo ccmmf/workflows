@@ -1,0 +1,22 @@
+✔ | F W  S  OK | Context
+
+⠏ |          0 | combine_same_day_harvests                                      
+⠹ |          3 | combine_same_day_harvests                                      
+⠸ |         44 | combine_same_day_harvests                                      
+⠋ |        131 | combine_same_day_harvests                                      
+⠏ |        220 | combine_same_day_harvests                                      
+⠋ |        311 | combine_same_day_harvests                                      
+⠼ |        385 | combine_same_day_harvests                                      
+⠦ |      1 396 | combine_same_day_harvests                                      
+✔ |      1 396 | combine_same_day_harvests
+
+══ Results ═════════════════════════════════════════════════════════════════════
+Duration: 1.0 s
+
+── Skipped tests (1) ───────────────────────────────────────────────────────────
+• PEcAn.data.land::ndti_to_sipnet_tillage() not available; 01b needs it on
+  every run until ccmmf/workflows#87 is merged (1):
+  'test-combine_same_day_harvests.R:183:3'
+
+[ FAIL 0 | WARN 0 | SKIP 1 | PASS 396 ]
+exit=0

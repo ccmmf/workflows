@@ -1,0 +1,29 @@
+######## fuzz through 01b at head ########
+fuzz input rows: 1488  days: 731  rows summing > 1 at full precision: above 403 below 415 
+Combined 1247 harvest rows on 490 site-date(s) into one sequential harvest each
+Warning message:
+119 site-date(s) have more than one terminating harvest; the first (largest removal) is used. First 5 (site date): 2 2016-01-03, 2 2016-01-04, 2 2016-01-14, 2 2016-01-15, 2 2016-01-26 
+01b exit status: 0
+== events.json valid against PEcAn events schema v0.1.2: TRUE ==
+harv lines in 4-dp events-2.in (via JSON): 731
+-- SIPNET main on 4-decimal events (JSON path) --
+SIPNET main exit status for events-2: 0
+-- SIPNET main on full-precision events (%.17g from parquet) --
+parquet rows for site: 731  exact double sums > 1: above 0 below 0  any negative: FALSE 
+SIPNET main exit status for events-2: 0
+######## fuzz through 01b at prev ########
+fuzz input rows: 1488  days: 731  rows summing > 1 at full precision: above 403 below 415 
+Combined 1247 harvest rows on 490 site-date(s) into one sequential harvest each
+Warning message:
+In combine_same_day_harvests(dplyr::collect(dplyr::select(dplyr::arrange(dplyr::mutate(dplyr::filter(harmonize_siteid(arrow::open_dataset(args$harvest_dir,  :
+  119 site-date(s) have more than one terminating harvest; the first (largest removal) is used: 2 2016-01-03, 2 2016-01-04, 2 2016-01-14, 2 2016-01-15, 2 2016-01-26, 2 2016-01-28, 2 2016-02-01, 2 2016-03-07, 2 2016-03-08, 2 2016-03-11, 2 2016-03-15, 2 2016-03-17, 2 2016-04-07, 2 2016-04-09, 2 2016-04-15, 2 2016-04-16, 2 2016-04-17, 2 2016-04-23, 2 2016-05-07, 2 2016-05-09, 2 2016-05-16, 2 2016-05-17, 2 2016-05-21, 2 2016-05-22, 2 2016-05-31, 2 2016-06-16, 2 2016-06-17, 2 2016-06-26, 2 2016-06-28, 2 2016-06-30, 2 2016-07-08, 2 2016-08-10, 2 2016-08-13, 2 2016-08-15, 2 2016-08-18, 2 2016-08-21, 2 2016-08-24, 2 2016-08-25, 2 2016-08-26, 2 2016-08-30, 2 2016-09-02, 2 2016-09-05, 2 2016-09-07, 2 2016-09-10, 2 2016-09-14, 2 2016-09-23, 2 2016-09-26, 2 2016-09-27, 2 2016-10-03, 2 2016-10-07, 2 2016-10-14, 2 2016-10-18, 2 2016-10-25, 2 2016-11-07, 2 2016-11-11, 2 2016-11-13, 2 2016-11-15, 2 2016-11-18, 2 2016-11-20, 2 2016-11-29, 2 2016-12-01, 2 2016-12-06, 2 2016-12-14, 2 2016-12-15, 2 2016-12- [... truncated]
+01b exit status: 0
+== events.json valid against PEcAn events schema v0.1.2: TRUE ==
+harv lines in 4-dp events-2.in (via JSON): 731
+-- SIPNET main on 4-decimal events (JSON path) --
+SIPNET main exit status for events-2: 3
+[ERROR  ] invalid harvest newEvent for year 2016 day 6; above and below must each add to 1 or less
+-- SIPNET main on full-precision events (%.17g from parquet) --
+parquet rows for site: 731  exact double sums > 1: above 68 below 69  any negative: FALSE 
+SIPNET main exit status for events-2: 3
+[ERROR  ] invalid harvest newEvent for year 2016 day 1; above and below must each add to 1 or less

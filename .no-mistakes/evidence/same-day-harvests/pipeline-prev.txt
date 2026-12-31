@@ -1,0 +1,55 @@
+######## prev ########
+== harvest.parquet written by 01b ==
+ site_id       date frac_above_removed_0to1 frac_below_removed_0to1
+       2 2016-07-01                 0.50004                  0.0000
+       2 2017-04-25                 0.67830                  0.9608
+       3 2016-12-31                 0.71500                  0.0000
+  107465 2016-04-15                 0.27400                  0.0000
+  107465 2017-06-26                 0.09960                  0.0000
+  285241 2016-11-17                 0.71500                  0.9608
+ frac_above_to_litter_0to1 frac_below_to_litter_0to1
+                   0.50006                   0.00000
+                   0.32170                   0.03920
+                   0.28500                   1.00000
+                   0.72600                   1.00000
+                   0.00000                   0.00000
+                   0.28500                   0.03922
+max above sum: 1.0001  max below sum: 1.0000199999999999 
+== events.json valid against PEcAn events schema v0.1.2: TRUE ==
+JSON site 2 2016-07-01: 0.5 0 0.5001 0
+JSON site 2 2017-04-25: 0.6783 0.9608 0.3217 0.0392
+JSON site 3 2016-12-31: 0.715 0 0.285 1
+JSON site 107465 2016-04-15: 0.274 0 0.726 1
+JSON site 107465 2017-06-26: 0.0996 0 0 0
+JSON site 285241 2016-11-17: 0.715 0.9608 0.285 0.0392
+2026-12-31 19:58:11.990043 ERROR  [PEcAn.data.land::validate_events_json] : 
+   events_json does not conform to schema: 
+   /tmp/nm-sdh-CnR7/out_prev/events.json; <root>: must be object; 
+   /0/pecan_events_version: must be equal to constant; 
+   /1/pecan_events_version: must be equal to constant; 
+   /2/pecan_events_version: must be equal to constant; 
+   /3/pecan_events_version: must be equal to constant; <root>: must match 
+   exactly one schema in oneOf 
+== events-107465.in ==
+2016  106 harv   0.274 0 0.726 1
+2017  177 harv   0.0996 0 0 0
+== events-2.in ==
+2016  183 harv   0.5 0 0.5001 0
+2017  115 harv   0.6783 0.9608 0.3217 0.0392
+== events-285241.in ==
+2016  322 harv   0.715 0.9608 0.285 0.0392
+== events-3.in ==
+2016  366 harv   0.715 0 0.285 1
+######## SIPNET main (/tmp/nm-sdh-CnR7/sipnet @ 41b008e) on prev events ########
+SIPNET main exit status for events-107465: 0
+  events.out: 2016  106  plantdeath  harvestFracRemoved=0.17,harvestFracTransferred=0.83,totalWoodC=0.60,totalRootC=0.20
+  events.out: 2016  106  harv     eventSoilC=1871.33,eventLitterC=0.00,eventLeafC=-117.11,eventWoodC=-1239.11,eventAccountingC=-7.69,eventFineRootC=-459.46,eventCoarseRootC=-421.66,eventOutputC=373.88
+  events.out: 2017  177  harv     eventSoilC=0.00,eventLitterC=0.00,eventLeafC=0.00,eventWoodC=0.00,eventAccountingC=0.00,eventFineRootC=0.00,eventCoarseRootC=0.00,eventOutputC=0.00
+SIPNET main exit status for events-285241: 0
+  events.out: 2016  322  plantdeath  harvestFracRemoved=0.81,harvestFracTransferred=0.19,totalWoodC=-0.02,totalRootC=-0.04
+  events.out: 2016  322  harv     eventSoilC=371.93,eventLitterC=0.00,eventLeafC=0.00,eventWoodC=-1201.30,eventAccountingC=0.68,eventFineRootC=-375.93,eventCoarseRootC=-383.02,eventOutputC=1587.58
+SIPNET main exit status for events-2: 3
+[ERROR  ] invalid harvest newEvent for year 2016 day 183; above and below must each add to 1 or less
+SIPNET main exit status for events-3: 0
+  events.out: 2016  366  plantdeath  harvestFracRemoved=0.44,harvestFracTransferred=0.56,totalWoodC=-0.02,totalRootC=-0.04
+  events.out: 2016  366  harv     eventSoilC=1085.46,eventLitterC=0.00,eventLeafC=0.00,eventWoodC=-1195.54,eventAccountingC=0.50,eventFineRootC=-366.29,eventCoarseRootC=-378.58,eventOutputC=854.44

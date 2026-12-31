@@ -1,0 +1,74 @@
+[
+  {
+    "pecan_events_version": "0.1.2",
+    "site_id": "2",
+    "events": [
+      {
+        "event_type": "harvest",
+        "date": "2016-07-01",
+        "frac_above_removed_0to1": 0.5,
+        "frac_below_removed_0to1": 0,
+        "frac_above_to_litter_0to1": 0.5,
+        "frac_below_to_litter_0to1": 0
+      },
+      {
+        "event_type": "harvest",
+        "date": "2017-04-25",
+        "frac_above_removed_0to1": 0.6783,
+        "frac_below_removed_0to1": 0.9608,
+        "frac_above_to_litter_0to1": 0.3217,
+        "frac_below_to_litter_0to1": 0.0392
+      }
+    ]
+  },
+  {
+    "pecan_events_version": "0.1.2",
+    "site_id": "3",
+    "events": [
+      {
+        "event_type": "harvest",
+        "date": "2016-12-31",
+        "frac_above_removed_0to1": 0.715,
+        "frac_below_removed_0to1": 0,
+        "frac_above_to_litter_0to1": 0.285,
+        "frac_below_to_litter_0to1": 1
+      }
+    ]
+  },
+  {
+    "pecan_events_version": "0.1.2",
+    "site_id": "107465",
+    "events": [
+      {
+        "event_type": "harvest",
+        "date": "2016-04-15",
+        "frac_above_removed_0to1": 0.274,
+        "frac_below_removed_0to1": 0,
+        "frac_above_to_litter_0to1": 0.726,
+        "frac_below_to_litter_0to1": 1
+      },
+      {
+        "event_type": "harvest",
+        "date": "2017-06-26",
+        "frac_above_removed_0to1": 0.0996,
+        "frac_below_removed_0to1": 0,
+        "frac_above_to_litter_0to1": 0,
+        "frac_below_to_litter_0to1": 0
+      }
+    ]
+  },
+  {
+    "pecan_events_version": "0.1.2",
+    "site_id": "285241",
+    "events": [
+      {
+        "event_type": "harvest",
+        "date": "2016-11-17",
+        "frac_above_removed_0to1": 0.715,
+        "frac_below_removed_0to1": 0.9608,
+        "frac_above_to_litter_0to1": 0.285,
+        "frac_below_to_litter_0to1": 0.0392
+      }
+    ]
+  }
+]
