@@ -1,6 +1,7 @@
 # Wood carbon for the IC files from the biomass map and the LAI based leaves.
 #
-# Sourced by workflow/02_ic_build.R; tests in tests/.
+# Sourced by workflow/02_ic_build.R and by the IC builds in
+# examples/1b_statewide_woody and examples/2a_grass; tests in tests/.
 #
 # Arguments, one element per IC draw:
 #   abvgrnd_carbon: aboveground C from the biomass map (kg C m-2), which the
