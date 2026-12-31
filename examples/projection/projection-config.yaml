@@ -7,11 +7,17 @@
 # with ncc_info_path set to "/fake/path" (under paths: below), because
 # tools/event_prep/01c-clean-fert-ncc.R opens the NCC dataset even when it
 # found no NCC parquet shards. Until 01c only opens the datasets it found,
-# point ncc_info_path at a real folder of NCC parquet shards.
+# add ncc_info_path under external_paths.link_in_place pointing at a real
+# folder of NCC parquet shards, and set paths.ncc_info_path to a path inside
+# run_dir such as "data_raw/management/ncc/", as inventory-config.yaml does.
+# Changing only paths.ncc_info_path does not work: paths: values are always
+# joined onto run_dir.
 #
 # Data: data_raw/pfts/magic_v1.2/ is synced from s3://carb/pfts/magic_v1.2
 # (see examples/state_scale/README.md). The repo does not record where
 # demo_data_20260909/ or data_raw/proj_mgmt_20260909/ come from.
+# examples/projection/site_info.csv is not read by this config (it copies
+# demo_data_20260909/site_info.csv); the repo does not record how they relate.
 #
 # This file overrides settings in the workflow manifest;
 # Each key here must exactly match the manifest key that it overrides.

@@ -6,6 +6,8 @@
 # Data: data_raw/pfts/magic_v1.2/ is synced from s3://carb/pfts/magic_v1.2
 # (see examples/state_scale/README.md). The repo does not record where
 # demo_data_20260909/ comes from.
+# examples/projection/site_info.csv is not read by this config (it copies
+# demo_data_20260909/site_info.csv); the repo does not record how they relate.
 #
 # This file overrides settings in the workflow manifest;
 # Each key here must exactly match the manifest key that it overrides.
