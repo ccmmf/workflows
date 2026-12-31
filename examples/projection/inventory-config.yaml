@@ -3,6 +3,10 @@
 #   ./magic-ensemble prepare-example-3 --config examples/projection/inventory-config.yaml
 #   ./magic-ensemble run-ensembles     --config examples/projection/inventory-config.yaml
 #
+# Data: data_raw/pfts/magic_v1.2/ is synced from s3://carb/pfts/magic_v1.2
+# (see examples/state_scale/README.md). The repo does not record where
+# demo_data_20260909/ comes from.
+#
 # This file overrides settings in the workflow manifest;
 # Each key here must exactly match the manifest key that it overrides.
 

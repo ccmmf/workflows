@@ -1,7 +1,7 @@
 # User-facing config for magic-ensemble.
-# Run with:
-#   ./magic-ensemble prepare-example-3 --config inventory.yaml
-#   ./magic-ensemble run-ensembles --config inventory.yaml
+# Run from the workflows checkout, with CONFIGS set as in ../README.md:
+#   ./magic-ensemble --config ${CONFIGS}/inventory.yaml prepare-example-3
+#   ./magic-ensemble --config ${CONFIGS}/inventory.yaml run-ensembles
 #
 # This file overrides settings in the workflow manifest;
 # Each key here must exactly match the manifest key that it overrides.
@@ -70,8 +70,8 @@ use_apptainer: false
 
 
 # Steps the manifest marks slurm: true for prepare-example-3 (convert-clim,
-# build-ic, build-events, build-xml) must each have a matching entry below
-# or the CLI fails fast.
+# build-ic, build-events, build-xml) and run-ensembles (set-up-runs,
+# run-model) must each have a matching entry below or the CLI fails fast.
 step_dispatch_configuration:
   convert-clim:
     slurm: true

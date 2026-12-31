@@ -1,7 +1,7 @@
 # User-facing config for magic-ensemble.
-# Run with:
-#   ./magic-ensemble prepare-projections --config projections.yaml
-#   ./magic-ensemble run-projections --config projections.yaml
+# Run from the workflows checkout, with CONFIGS set as in ../README.md:
+#   ./magic-ensemble --config ${CONFIGS}/NBS.yaml prepare-projections
+#   ./magic-ensemble --config ${CONFIGS}/NBS.yaml run-projections
 #
 # This file overrides settings in the workflow manifest;
 # Each key here must exactly match the manifest key that it overrides.
@@ -73,9 +73,10 @@ n_workers: 24
 use_apptainer: false
 
 
-# Steps the manifest marks slurm: true for prepare-example-3 (convert-clim,
-# build-ic, build-events, build-xml) must each have a matching entry below
-# or the CLI fails fast.
+# Steps the manifest marks slurm: true for prepare-projections (convert-clim,
+# build-events, build-xml) and run-projections (set-up-runs, run-model) must
+# each have a matching entry below or the CLI fails fast. The build-ic entry
+# is left over from the inventory config; projections do not run that step.
 step_dispatch_configuration:
   convert-clim:
     slurm: true

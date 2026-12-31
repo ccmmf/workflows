@@ -8,18 +8,35 @@ chris@poolsandfluxes.com
 > **Status, 2026-12-31.** This is the record of the September 2026 statewide
 > inventory and projection runs on Delta, imported from
 > [ccmmf/workflows#73](https://github.com/ccmmf/workflows/pull/73). It
-> keeps the four production configs in `delta_queue/`, the 1000-site
+> keeps the four full-size configs in `delta_queue/`, the 1000-site
 > `site_info.csv`, and `site_info_100.csv` (its first 100 rows, used for the
-> 100-site subsets in `raw_notes.md`). The per-test configs in `delta_debug/`
-> (which `raw_notes.md` refers to) and `local_debug/` are not included; they
-> remain in that PR. The configs keep Delta's paths and Slurm arguments.
-> `SSP585.yaml` now uses the same Slurm modes and step limits as `BAU.yaml`; the
-> September copy was still on the local modes that failed in the 1-replicate
-> runs (see `raw_notes.md`). Code on main has changed since September (for
-> example, `02_ic_build.R` now gives sites that start with zero aboveground
-> biomass, the soil and annual crop PFTs, no leaves either,
-> [#79](https://github.com/ccmmf/workflows/pull/79)), so a rerun will not
-> reproduce the September outputs exactly.
+> 100-site subsets in `raw_notes.md`).
+>
+> `inventory.yaml` produced the September inventory. The three scenario
+> configs were only prepared with `prepare-projections`; their full-size
+> `run-projections` is listed as not yet run below "End completed work" in
+> `raw_notes.md`.
+>
+> The 1-replicate projection outputs came from the three
+> `delta_debug/*_1ens_nvme.yaml` configs, kept here unchanged from #73. They
+> are identical to the September queue configs (the `delta_queue/` copies in
+> #73) except for `run_dir` and `n_ens: 1`. `SSP585_1ens_nvme.yaml` kept the
+> local modes and ran only after its `settings.xml` was edited by hand to
+> submit runs through Slurm; `raw_notes.md` has that edit and the other hand
+> steps the three runs needed.
+>
+> The other per-test configs in `delta_debug/`, `local_debug/` and
+> `site_info_10.csv` (used under "Debugging segment config time" in
+> `raw_notes.md`) are not included; they remain in #73. The configs keep
+> Delta's paths and Slurm arguments. `delta_queue/SSP585.yaml` now uses the
+> same Slurm modes and step limits as `BAU.yaml`; the September copy was still
+> on the local modes.
+>
+> Code on main has changed since September, so a rerun will not reproduce the
+> September outputs exactly. For example, since
+> [#79](https://github.com/ccmmf/workflows/pull/79), `02_ic_build.R` gives
+> soil and annual crop sites, which already started with zero aboveground
+> biomass, no leaves either.
 
 
 This directory contains the configuration files needed to run the MAGiC
@@ -44,6 +61,13 @@ export PROJECT_ROOT=/work/hdd/bgat/cblack3/magic/
 export CONFIGS=/work/hdd/bgat/cblack3/magic/magic-ensemble-configs-20260925/delta_queue
 cd "$PROJECT_ROOT"
 ```
+
+`raw_notes.md` runs each `magic-ensemble` command inside an outer `sbatch`
+job. If you do that, give the outer job at least as much memory as the largest
+nonzero `--mem` in the config's `step_dispatch_configuration` (8GB for
+`set-up-runs` here, so `sbatch --mem=8GB`). With less, the `srun` steps inside
+it hang, logging "step creation still disabled, retrying (Requested nodes are
+busy)"; this is what held up the 1-replicate projection runs in `raw_notes.md`.
 
 ## Download input data
 
@@ -235,14 +259,16 @@ Now set up the new run directories.
 
 
 This works much like the inventory preparation step. It runs four of the five
-steps of the `prepare` command used for the inventory, skipping `build-ic`
-(we will use the final state of the inventory runs as the initial condition for
-the projections) using WRF 8-model ensemble weather projections instead of
-ERA5 10-member reanalysis data, and using management projected by the MAGiC
-scenario system instead of reported by the MAGiC monitoring system.
+steps of `prepare-example-3`, the command used for the inventory, skipping
+`build-ic` (we will use the final state of the inventory runs as the initial
+condition for the projections) using WRF 8-model ensemble weather projections
+(SSP585 uses CESM2 only) instead of ERA5 10-member reanalysis data, and using
+management projected by the MAGiC scenario system instead of reported by the
+MAGiC monitoring system.
 
-Verify that both `magic-projected-BAU-20260925` and `magic-projected-NBS-20260925`
-are created and populated as listed for the inventory.
+Verify that `magic-projected-BAU-20260925`, `magic-projected-NBS-20260925` and
+`magic-projected-SSP585-20260925` are created and populated as listed for the
+inventory.
 
 ### Run projections
 

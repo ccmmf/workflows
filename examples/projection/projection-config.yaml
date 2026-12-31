@@ -3,6 +3,16 @@
 #   ./magic-ensemble prepare-projections --config examples/projection/projection-config.yaml
 #   ./magic-ensemble run-projections     --config examples/projection/projection-config.yaml
 #
+# Known failure: on current main, prepare-projections stops at build-events
+# with ncc_info_path set to "/fake/path" (under paths: below), because
+# tools/event_prep/01c-clean-fert-ncc.R opens the NCC dataset even when it
+# found no NCC parquet shards. Until 01c only opens the datasets it found,
+# point ncc_info_path at a real folder of NCC parquet shards.
+#
+# Data: data_raw/pfts/magic_v1.2/ is synced from s3://carb/pfts/magic_v1.2
+# (see examples/state_scale/README.md). The repo does not record where
+# demo_data_20260909/ or data_raw/proj_mgmt_20260909/ come from.
+#
 # This file overrides settings in the workflow manifest;
 # Each key here must exactly match the manifest key that it overrides.
 
