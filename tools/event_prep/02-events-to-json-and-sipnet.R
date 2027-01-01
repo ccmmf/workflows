@@ -4,7 +4,8 @@
 
 # Adapted from a more generic script maintained as part of PEcAn.
 # Its path in the PEcAn repository is workflows/preprocess-event-parquet/02_events-to-json.R.
-# Modifications added here: argument parsing, site specification via CSV, writing Sipnet event files in same step as validation
+# Modifications added here: argument parsing, site specification via CSV, writing Sipnet event files in same step as validation,
+# and pairing members of the event types on their member number, in sorted order (pair_event_members.R)
 
 ## ---------------------- parse command-line options --------------------------
 options <- list(
@@ -45,20 +46,22 @@ args <- optparse::OptionParser(option_list = options) |>
 ## -------------------------- end option parsing ------------------------------
 
 
+# Helpers live next to this script; find it from the --file= argument that
+# Rscript and callr::rscript pass, whatever the working directory.
+this_file <- function() {
+  cmd_args <- commandArgs(trailingOnly = FALSE)
+  normalizePath(sub("^--file=", "", grep("^--file=", cmd_args, value = TRUE)))
+}
+source(file.path(dirname(this_file()), "pair_event_members.R"))
+
 dir.create(args$event_dir, showWarnings = FALSE, recursive = TRUE)
 site_ids <- read.csv(args$site_info_path)$id
 
-ens_ids <- PEcAn.data.land::get_event_ensemble_ids(parquet_dir = args$parquet_dir)
-
-events_ensemble_manifest <- dplyr::as_tibble(ens_ids) |>
-  dplyr::mutate(
-    ensemble_id = sprintf("ens_%03d", dplyr::row_number()),
-    json_path = file.path(
-      .env$args$event_dir,
-      sprintf("events_%s.json", .data$ensemble_id)
-    )
-  ) |>
-  dplyr::relocate("ensemble_id", "json_path")
+# Members matched on their number and sorted, so a rebuild gives each ens_NNN the same schedules
+events_ensemble_manifest <- PEcAn.data.land::get_event_ensemble_ids(
+  parquet_dir = args$parquet_dir
+) |>
+  pair_event_members(args$event_dir)
 
 events_files <- PEcAn.data.land::event_parquet_to_json(
   parquet_dir = args$parquet_dir,

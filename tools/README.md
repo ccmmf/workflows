@@ -12,6 +12,7 @@ See each script file for a more detailed description, but briefly they are:
 
 * `compress_output.sh`: Pack up workflow output into a tarball for delivery/archiving.
 * `create_input_tarball.sh`: Creates `cccmmf_phase_1b_input_artifacts.tgz`. TODO: update to be phase-agnostic
+* `event_prep/pair_event_members.R`: Sourced by `event_prep/02-events-to-json-and-sipnet.R` to pair the member ids of each event type into numbered events members, matched on the trailing member number and sorted so a rebuild gives each member the same schedules; stops when event types have different member numbers (rule in the file header). Tests: `Rscript -e 'testthat::test_dir("tools/event_prep/tests")'` from the repo root.
 * `ERA5_met_extract.R`: Converts raw ERA5 to PEcAn standard met files
 * `install_sipnet.sh`, `install_pecan.sh`: What the names say
 * `make_site_info_csv.R`: Regenerates `site_info.csv` from design points
