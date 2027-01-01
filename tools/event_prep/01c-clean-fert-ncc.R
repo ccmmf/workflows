@@ -75,16 +75,15 @@ if (!has_fert && !has_ncc) {
        args$fert_path, " or ", args$ncc_path)
 }
 
-# If no ens_id provided, insert a constant
-fert <- arrow::open_dataset(args$fert_path)
-fert_ensid_clause <- "ens_id"
-if (!"ens_id" %in% colnames(fert)) {
-  fert_ensid_clause <- "'ens_001'"
+# If no ens_id provided, insert a constant. Open only the datasets found
+# above: arrow::open_dataset() errors on a folder that does not exist
+fert_ensid_clause <- "'ens_001'"
+if (has_fert && "ens_id" %in% colnames(arrow::open_dataset(args$fert_path))) {
+  fert_ensid_clause <- "ens_id"
 }
-ncc <- arrow::open_dataset(args$ncc_path)
-ncc_ensid_clause <- "ens_id"
-if (!"ens_id" %in% colnames(ncc)) {
-  ncc_ensid_clause <- "'ens_001'"
+ncc_ensid_clause <- "'ens_001'"
+if (has_ncc && "ens_id" %in% colnames(arrow::open_dataset(args$ncc_path))) {
+  ncc_ensid_clause <- "ens_id"
 }
 
 fert_select <- glue::glue("
